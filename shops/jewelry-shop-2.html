@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Jewelry | Exquisite Collections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'luxe-gold': '#C6A96C',
+                        'luxe-black': '#1A1A1A',
+                        'luxe-dark': '#2D2D2D',
+                        'luxe-cream': '#F9F5F0',
+                        'luxe-navy': '#1E2A3A',
+                    },
+                    fontFamily: {
+                        heading: ['Cinzel', 'serif'],
+                        body: ['Cormorant Garamond', 'serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F9F5F0;
+            color: #1A1A1A;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-pattern {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1599643478517-a313f0523a9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            background-attachment: fixed;
+        }
+        
+        .jewelry-card {
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        
+        .jewelry-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .jewelry-card img {
+            transition: transform 0.7s ease;
+        }
+        
+        .jewelry-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .collection-item {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .collection-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+        
+        .collection-item:hover::before {
+            opacity: 1;
+        }
+        
+        .collection-content {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 2;
+        }
+        
+        .collection-item:hover .collection-content {
+            bottom: 0;
+            opacity: 1;
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #C6A96C;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-luxe {
+            background: linear-gradient(to right, #C6A96C, #D4AF37);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-luxe:hover {
+            background: linear-gradient(to right, #D4AF37, #C6A96C);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(198, 169, 108, 0.3);
+        }
+        
+        .diamond-shape {
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+        
+        .ring-spin {
+            animation: spin 20s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1E2A3A 0%, #2D2D2D 100%);
+        }
+        
+        .subscribe-bg {
+            background: url('https://images.unsplash.com/photo-1588444837495-c6cea5c4c5b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .counter {
+            transition: all 0.5s ease;
+        }
+        
+        .flip-card {
+            perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="font-body">
+    <!-- Header/Navigation -->
+    <header class="bg-luxe-dark text-luxe-cream fixed w-full z-50 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-luxe-gold font-heading">LUXE<span class="text-luxe-cream">JEWELRY</span></h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#" class="nav-link hover:text-luxe-gold transition duration-300">Home</a>
+                    <a href="#collections" class="nav-link hover:text-luxe-gold transition duration-300">Collections</a>
+                    <a href="#products" class="nav-link hover:text-luxe-gold transition duration-300">Products</a>
+                    <a href="#about" class="nav-link hover:text-luxe-gold transition duration-300">About</a>
+                    <a href="#contact" class="nav-link hover:text-luxe-gold transition duration-300">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="hover:text-luxe-gold transition duration-300">
+                        <i class="fas fa-search"></i>
+                    </a>
+                    <a href="#" class="hover:text-luxe-gold transition duration-300 relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="absolute -top-2 -right-2 bg-luxe-gold text-luxe-dark text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </a>
+                    <a href="#" class="hover:text-luxe-gold transition duration-300">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <button class="md:hidden text-luxe-gold">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern pt-32 pb-24 text-luxe-cream text-center">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="mb-6 flex justify-center">
+                    <div class="diamond-shape bg-luxe-gold w-3 h-3 mx-2"></div>
+                    <div class="diamond-shape bg-luxe-gold w-3 h-3 mx-2"></div>
+                    <div class="diamond-shape bg-luxe-gold w-3 h-3 mx-2"></div>
+                </div>
+                <h2 class="text-4xl md:text-6xl font-heading font-bold mb-6 animate-float">Timeless Elegance</h2>
+                <p class="text-xl md:text-2xl max-w-2xl mx-auto mb-10 font-light">Crafting exquisite jewelry that tells your unique story with unparalleled artistry.</p>
+                <div class="flex justify-center space-x-4">
+                    <a href="#collections" class="btn-luxe text-luxe-dark px-8 py-3 rounded-full font-medium">Explore Collections</a>
+                    <a href="#products" class="border border-luxe-gold text-luxe-gold hover:bg-luxe-gold hover:text-luxe-dark px-8 py-3 rounded-full transition duration-300 font-medium">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section id="collections" class="py-20 gradient-bg text-luxe-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-heading font-bold mb-4">Featured Collections</h2>
+                <div class="flex justify-center">
+                    <div class="w-20 h-0.5 bg-luxe-gold"></div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="collection-item rounded-lg overflow-hidden h-96">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Engagement Rings" class="w-full h-full object-cover">
+                    <div class="collection-content">
+                        <h3 class="text-2xl font-heading font-bold">Engagement</h3>
+                        <p class="mb-4">Symbolize your eternal love with our diamond rings</p>
+                        <a href="#" class="text-luxe-gold hover:text-luxe-cream font-medium">View Collection <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <div class="collection-item rounded-lg overflow-hidden h-96">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Necklaces" class="w-full h-full object-cover">
+                    <div class="collection-content">
+                        <h3 class="text-2xl font-heading font-bold">Necklaces</h3>
+                        <p class="mb-4">Elegant pieces that complement your style</p>
+                        <a href="#" class="text-luxe-gold hover:text-luxe-cream font-medium">View Collection <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <div class="collection-item rounded-lg overflow-hidden h-96">
+                    <img src="https://images.unsplash.com/photo-1622434641406-a158123450f9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Bracelets" class="w-full h-full object-cover">
+                    <div class="collection-content">
+                        <h3 class="text-2xl font-heading font-bold">Bracelets</h3>
+                        <p class="mb-4">Delicate designs for every occasion</p>
+                        <a href="#" class="text-luxe-gold hover:text-luxe-cream font-medium">View Collection <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-20 bg-luxe-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-heading font-bold mb-4">Bestselling Pieces</h2>
+                <p class="text-luxe-dark max-w-2xl mx-auto">Our most cherished pieces, adored by customers worldwide for their exceptional craftsmanship and design.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="jewelry-card rounded-lg overflow-hidden shadow-lg bg-white">
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://images.unsplash.com/photo-1599643478517-a313f0523a9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Diamond Ring" class="w-full h-64 object-cover">
+                            </div>
+                            <div class="flip-card-back bg-luxe-dark flex items-center justify-center">
+                                <button class="btn-luxe text-luxe-dark px-6 py-2 rounded-full">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-heading font-bold text-lg">Eternal Diamond Ring</h3>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-luxe-gold">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-xs text-gray-600 ml-2">(42)</span>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="font-bold text-luxe-gold text-lg">$1,250</span>
+                            <button class="bg-luxe-dark text-luxe-cream px-3 py-2 rounded hover:bg-luxe-gold transition duration-300">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="jewelry-card rounded-lg overflow-hidden shadow-lg bg-white">
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ad3e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Gold Necklace" class="w-full h-64 object-cover">
+                            </div>
+                            <div class="flip-card-back bg-luxe-dark flex items-center justify-center">
+                                <button class="btn-luxe text-luxe-dark px-6 py-2 rounded-full">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-heading font-bold text-lg">Delicate Gold Necklace</h3>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-luxe-gold">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-xs text-gray-600 ml-2">(28)</span>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="font-bold text-luxe-gold text-lg">$890</span>
+                            <button class="bg-luxe-dark text-luxe-cream px-3 py-2 rounded hover:bg-luxe-gold transition duration-300">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="jewelry-card rounded-lg overflow-hidden shadow-lg bg-white">
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://images.unsplash.com/photo-1588444837495-c6cea5c4c5b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Pearl Bracelet" class="w-full h-64 object-cover">
+                            </div>
+                            <div class="flip-card-back bg-luxe-dark flex items-center justify-center">
+                                <button class="btn-luxe text-luxe-dark px-6 py-2 rounded-full">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-heading font-bold text-lg">Pearl Elegance Bracelet</h3>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-luxe-gold">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-xs text-gray-600 ml-2">(15)</span>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="font-bold text-luxe-gold text-lg">$720</span>
+                            <button class="bg-luxe-dark text-luxe-cream px-3 py-2 rounded hover:bg-luxe-gold transition duration-300">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="jewelry-card rounded-lg overflow-hidden shadow-lg bg-white">
+                    <div class="flip-card h-64">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <img src="https://images.unsplash.com/photo-1594576722512-582d5577a4b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Diamond Earrings" class="w-full h-64 object-cover">
+                            </div>
+                            <div class="flip-card-back bg-luxe-dark flex items-center justify-center">
+                                <button class="btn-luxe text-luxe-dark px-6 py-2 rounded-full">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-heading font-bold text-lg">Diamond Stud Earrings</h3>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-luxe-gold">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-xs text-gray-600 ml-2">(37)</span>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="font-bold text-luxe-gold text-lg">$1,050</span>
+                            <button class="bg-luxe-dark text-luxe-cream px-3 py-2 rounded hover:bg-luxe-gold transition duration-300">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block border border-luxe-dark text-luxe-dark hover:bg-luxe-dark hover:text-luxe-cream px-8 py-3 rounded-full transition duration-300 font-medium">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 gradient-bg text-luxe-cream">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 relative">
+                    <img src="https://images.unsplash.com/photo-1606760227093-3cbfa859e3fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Jewelry Crafting" class="rounded-lg shadow-lg w-full">
+                    <div class="absolute -bottom-6 -right-6 bg-luxe-gold p-6 rounded-lg shadow-lg hidden md:block">
+                        <div class="text-center">
+                            <span class="block text-3xl font-heading font-bold">25+</span>
+                            <span class="block">Years of Excellence</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-heading font-bold mb-6">Our Story</h2>
+                    <p class="mb-4">Since 1998, Luxe Jewelry has been creating exquisite, handcrafted jewelry that celebrates life's most precious moments. Our master artisans combine time-honored techniques with contemporary design to create pieces of enduring beauty.</p>
+                    <p class="mb-6">Each creation is meticulously crafted with attention to detail, using only the finest ethically sourced gemstones and precious metals. We believe that jewelry is not just an accessory, but a reflection of your personal journey and cherished memories.</p>
+                    <a href="#" class="btn-luxe text-luxe-dark px-6 py-3 rounded-full font-medium">Discover Our Craft</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-luxe-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-heading font-bold mb-4">What Our Clients Say</h2>
+                <div class="flex justify-center">
+                    <div class="w-20 h-0.5 bg-luxe-gold"></div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white rounded-lg p-6 shadow-lg">
+                    <div class="flex text-luxe-gold mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="italic mb-4">"The craftsmanship of my engagement ring is exceptional. I receive compliments every time I wear it!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 mr-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Sarah Johnson" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <p class="text-sm text-gray-600">New York</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white rounded-lg p-6 shadow-lg">
+                    <div class="flex text-luxe-gold mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="italic mb-4">"I've purchased multiple pieces from Luxe Jewelry and the quality is consistently outstanding. Their customer service is exceptional too."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 mr-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Michael Thompson" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Michael Thompson</h4>
+                            <p class="text-sm text-gray-600">Los Angeles</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white rounded-lg p-6 shadow-lg">
+                    <div class="flex text-luxe-gold mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="italic mb-4">"The necklace I bought for my wife's birthday was even more beautiful in person. She absolutely loves it!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 mr-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="James Wilson" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">James Wilson</h4>
+                            <p class="text-sm text-gray-600">Chicago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="subscribe-bg py-16 text-luxe-cream">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-2xl mx-auto bg-luxe-dark bg-opacity-80 rounded-lg p-8">
+                <h2 class="text-3xl font-heading font-bold mb-4">Join Our Newsletter</h2>
+                <p class="mb-8">Subscribe to receive updates on new collections, exclusive offers, and styling tips.</p>
+                
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-full text-luxe-dark focus:outline-none focus:ring-2 focus:ring-luxe-gold">
+                    <button type="submit" class="btn-luxe text-luxe-dark px-6 py-3 rounded-full font-medium">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-luxe-dark text-luxe-cream py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-heading font-bold mb-4">LUXE<span class="text-luxe-gold">JEWELRY</span></h3>
+                    <p class="mb-4">Creating timeless jewelry pieces that celebrate life's special moments.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-luxe-cream hover:text-luxe-gold transition duration-300"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-luxe-cream hover:text-luxe-gold transition duration-300"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-luxe-cream hover:text-luxe-gold transition duration-300"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="text-luxe-cream hover:text-luxe-gold transition duration-300"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">Engagement Rings</a></li>
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">Necklaces</a></li>
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">Bracelets</a></li>
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">Earrings</a></li>
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">Collections</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">About Us</a></li>
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">Careers</a></li>
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">Press</a></li>
+                        <li><a href="#" class="hover:text-luxe-gold transition duration-300">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <address class="not-italic">
+                        <p class="mb-2"><i class="fas fa-map-marker-alt mr-2 text-luxe-gold"></i> 123 Jewelry Avenue</p>
+                        <p class="mb-2"><i class="fas fa-phone mr-2 text-luxe-gold"></i> (123) 456-7890</p>
+                        <p class="mb-2"><i class="fas fa-envelope mr-2 text-luxe-gold"></i> info@luxejewelry.com</p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2023 Luxe Jewelry. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

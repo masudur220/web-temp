@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Measurement Converter — Responsive Single File</title>
+
+  <!-- Tailwind Play CDN (good for demos) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4f46e5',
+            accent: '#06b6d4',
+            warm: '#f97316'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* small extra polish */
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      backdrop-filter: blur(6px) saturate(120%);
+      -webkit-backdrop-filter: blur(6px) saturate(120%);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .floating-card {
+      transform: translateY(0);
+      transition: transform 0.28s cubic-bezier(.2,.9,.2,1), box-shadow 0.28s;
+    }
+    .floating-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(79,70,229,0.12); }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 antialiased">
+  <div class="max-w-6xl mx-auto p-6">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-accent p-2 shadow-lg">
+          <!-- simple logo -->
+          <svg viewBox="0 0 24 24" fill="none" class="w-full h-full text-white">
+            <rect width="24" height="24" rx="6" fill="currentColor" opacity="0.08" />
+            <path d="M7 12h10M12 7v10" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl font-semibold tracking-tight">Measurement Converter</h1>
+          <p class="text-slate-300 text-sm">Convert length, weight, temperature, volume & area — responsive, animated & beautiful.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-700/30 hover:bg-slate-700/40 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="text-sm">Theme</span>
+        </button>
+        <a href="#how" class="text-sm text-slate-300 hover:text-white">How it works</a>
+      </div>
+    </header>
+
+    <!-- Main grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Left column: hero + quick conversions -->
+      <section class="lg:col-span-2">
+        <div class="glass rounded-2xl p-6 floating-card">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-bold">Quick Convert</h2>
+              <p class="text-slate-300 mt-1">Pick a measurement type and convert between units instantly.</p>
+            </div>
+            <div class="flex gap-2 items-center">
+              <div class="px-3 py-2 rounded-lg bg-slate-700/30 text-sm">Accuracy: <strong id="precisionLabel">4</strong> dp</div>
+              <input id="precision" type="range" min="0" max="8" value="4" class="w-36" />
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- converter card template repeated -->
+            <div class="p-4 rounded-xl bg-gradient-to-br from-slate-800/40 to-slate-800/30 border border-slate-700 floating-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-semibold">Length</h3>
+                  <p class="text-sm text-slate-400">m, km, cm, mm, ft, in, yd, mile</p>
+                </div>
+                <svg class="w-10 h-10 opacity-60" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <input id="lengthInput" class="w-full bg-slate-900/40 rounded-lg p-3 text-lg outline-none" inputmode="decimal" placeholder="Value" />
+                </div>
+                <div class="flex gap-2">
+                  <select id="lengthFrom" class="w-1/2 bg-slate-900/40 rounded-lg p-3">
+                    <option value="m">m</option>
+                    <option value="km">km</option>
+                    <option value="cm">cm</option>
+                    <option value="mm">mm</option>
+                    <option value="ft">ft</option>
+                    <option value="in">in</option>
+                    <option value="yd">yd</option>
+                    <option value="mile">mile</option>
+                  </select>
+                  <select id="lengthTo" class="w-1/2 bg-slate-900/40 rounded-lg p-3">
+                    <option value="km">km</option>
+                    <option value="m">m</option>
+                    <option value="cm">cm</option>
+                    <option value="mm">mm</option>
+                    <option value="ft">ft</option>
+                    <option value="in">in</option>
+                    <option value="yd">yd</option>
+                    <option value="mile">mile</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2 flex items-center gap-3">
+                  <button id="lengthSwap" class="px-3 py-2 rounded-lg bg-primary/80 hover:bg-primary transition">Swap</button>
+                  <button id="lengthConvert" class="px-3 py-2 rounded-lg bg-accent/90 hover:bg-accent transition">Convert</button>
+                  <div class="flex-1"></div>
+                  <div class="text-slate-300 text-sm">Result:</div>
+                  <div id="lengthResult" class="ml-2 font-mono text-lg">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-gradient-to-br from-slate-800/40 to-slate-800/30 border border-slate-700 floating-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-semibold">Weight</h3>
+                  <p class="text-sm text-slate-400">kg, g, lb, oz, tonne</p>
+                </div>
+                <svg class="w-10 h-10 opacity-60" viewBox="0 0 24 24" fill="none"><path d="M12 6v12M6 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="weightInput" class="w-full bg-slate-900/40 rounded-lg p-3 text-lg" inputmode="decimal" placeholder="Value" />
+                <div class="flex gap-2">
+                  <select id="weightFrom" class="w-1/2 bg-slate-900/40 rounded-lg p-3">
+                    <option value="kg">kg</option>
+                    <option value="g">g</option>
+                    <option value="lb">lb</option>
+                    <option value="oz">oz</option>
+                    <option value="tonne">tonne</option>
+                  </select>
+                  <select id="weightTo" class="w-1/2 bg-slate-900/40 rounded-lg p-3">
+                    <option value="g">g</option>
+                    <option value="kg">kg</option>
+                    <option value="lb">lb</option>
+                    <option value="oz">oz</option>
+                    <option value="tonne">tonne</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2 flex items-center gap-3">
+                  <button id="weightSwap" class="px-3 py-2 rounded-lg bg-primary/80">Swap</button>
+                  <button id="weightConvert" class="px-3 py-2 rounded-lg bg-accent/90">Convert</button>
+                  <div class="flex-1"></div>
+                  <div class="text-slate-300 text-sm">Result:</div>
+                  <div id="weightResult" class="ml-2 font-mono text-lg">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-gradient-to-br from-slate-800/40 to-slate-800/30 border border-slate-700 floating-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-semibold">Temperature</h3>
+                  <p class="text-sm text-slate-400">°C, °F, K</p>
+                </div>
+                <svg class="w-10 h-10 opacity-60" viewBox="0 0 24 24" fill="none"><path d="M12 3v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>
+              </div>
+
+              <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="tempInput" class="w-full bg-slate-900/40 rounded-lg p-3 text-lg" inputmode="decimal" placeholder="Value" />
+                <div class="flex gap-2">
+                  <select id="tempFrom" class="w-1/2 bg-slate-900/40 rounded-lg p-3">
+                    <option value="C">°C</option>
+                    <option value="F">°F</option>
+                    <option value="K">K</option>
+                  </select>
+                  <select id="tempTo" class="w-1/2 bg-slate-900/40 rounded-lg p-3">
+                    <option value="F">°F</option>
+                    <option value="C">°C</option>
+                    <option value="K">K</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2 flex items-center gap-3">
+                  <button id="tempSwap" class="px-3 py-2 rounded-lg bg-primary/80">Swap</button>
+                  <button id="tempConvert" class="px-3 py-2 rounded-lg bg-accent/90">Convert</button>
+                  <div class="flex-1"></div>
+                  <div class="text-slate-300 text-sm">Result:</div>
+                  <div id="tempResult" class="ml-2 font-mono text-lg">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-gradient-to-br from-slate-800/40 to-slate-800/30 border border-slate-700 floating-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-semibold">Volume</h3>
+                  <p class="text-sm text-slate-400">L, mL, m³, fl oz, gal</p>
+                </div>
+                <svg class="w-10 h-10 opacity-60" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="volumeInput" class="w-full bg-slate-900/40 rounded-lg p-3 text-lg" inputmode="decimal" placeholder="Value" />
+                <div class="flex gap-2">
+                  <select id="volumeFrom" class="w-1/2 bg-slate-900/40 rounded-lg p-3">
+                    <option value="L">L</option>
+                    <option value="mL">mL</option>
+                    <option value="m3">m³</option>
+                    <option value="floz">fl oz</option>
+                    <option value="gal">gal</option>
+                  </select>
+                  <select id="volumeTo" class="w-1/2 bg-slate-900/40 rounded-lg p-3">
+                    <option value="mL">mL</option>
+                    <option value="L">L</option>
+                    <option value="m3">m³</option>
+                    <option value="floz">fl oz</option>
+                    <option value="gal">gal</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2 flex items-center gap-3">
+                  <button id="volumeSwap" class="px-3 py-2 rounded-lg bg-primary/80">Swap</button>
+                  <button id="volumeConvert" class="px-3 py-2 rounded-lg bg-accent/90">Convert</button>
+                  <div class="flex-1"></div>
+                  <div class="text-slate-300 text-sm">Result:</div>
+                  <div id="volumeResult" class="ml-2 font-mono text-lg">—</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Extra utilities -->
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <div class="glass rounded-xl p-4 flex-1">
+            <h4 class="font-semibold">Batch conversions</h4>
+            <p class="text-sm text-slate-400">Paste comma-separated values to convert same units in one go (e.g. "1, 2.5, 10")</p>
+            <div class="mt-3 flex gap-2">
+              <input id="batchInput" class="flex-1 bg-slate-900/40 rounded-lg p-3" placeholder="1, 2.5, 10" />
+              <button id="batchConvert" class="px-4 py-2 rounded-lg bg-primary/80">Convert</button>
+            </div>
+            <div id="batchOutput" class="mt-3 font-mono text-sm text-slate-200"></div>
+          </div>
+
+          <div class="glass rounded-xl p-4 w-72">
+            <h4 class="font-semibold">Design tips</h4>
+            <ul class="text-sm text-slate-400 mt-2 list-disc ml-4">
+              <li>Clear grouping of units</li>
+              <li>Immediate feedback on input</li>
+              <li>Accessible controls, large touch targets</li>
+            </ul>
+            <div class="mt-4 flex gap-2">
+              <button id="downloadBtn" class="flex-1 px-3 py-2 rounded-lg bg-accent/90">Download HTML</button>
+              <button id="resetBtn" class="px-3 py-2 rounded-lg bg-warm/90">Reset</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right column: visual + about -->
+      <aside class="space-y-4">
+        <div class="glass rounded-2xl p-4 floating-card">
+          <div class="flex items-start gap-4">
+            <img src="https://images.unsplash.com/photo-1581092795365-3f90a1f0f5f4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="math illustration" class="w-20 h-20 rounded-lg object-cover shadow"/>
+            <div>
+              <h3 class="font-semibold">Why this design?</h3>
+              <p class="text-slate-300 text-sm mt-1">Focused cards, subtle gradients, and micro-interactions that guide the user's attention to inputs and results.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-4 floating-card">
+          <h3 class="font-semibold">Shortcuts</h3>
+          <ul class="text-sm text-slate-300 mt-2 list-none space-y-2">
+            <li class="flex items-center gap-2"><span class="inline-block w-8 text-center">⌘/Ctrl</span> + <span class="inline-block w-8 text-center">K</span> to focus search</li>
+            <li class="flex items-center gap-2"><span class="inline-block w-8 text-center">⇧</span> + <span class="inline-block w-8 text-center">Enter</span> to quick convert</li>
+            <li class="flex items-center gap-2">Tap result to copy</li>
+          </ul>
+        </div>
+
+        <div id="how" class="glass rounded-2xl p-4 floating-card text-sm text-slate-300">
+          <h3 class="font-semibold">How it works</h3>
+          <p class="mt-2">Units are converted by converting the input to a common base unit (e.g., meters for length) and then to the destination unit. Temperature uses direct formulae.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="mt-8 text-center text-slate-400 text-sm">Made with ❤️ • Tailwind CDN • Single-file demo</footer>
+  </div>
+
+  <script>
+    // Utility: round to precision
+    function round(v, p) { return Number.isFinite(v) ? parseFloat(v.toFixed(p)) : NaN; }
+
+    // Conversion maps (base units: meters, kilograms, liters)
+    const lengthToMeter = {
+      m: 1, km: 1000, cm: 0.01, mm: 0.001, ft: 0.3048, in: 0.0254, yd: 0.9144, mile: 1609.344
+    };
+    const weightToKg = { kg:1, g: 0.001, lb: 0.45359237, oz: 0.028349523125, tonne: 1000 };
+    const volumeToLiter = { L:1, mL:0.001, m3:1000, floz:0.0295735295625, gal:3.785411784 };
+
+    // length handlers
+    const precisionInput = document.getElementById('precision');
+    const precisionLabel = document.getElementById('precisionLabel');
+    precisionInput.addEventListener('input', ()=> precisionLabel.textContent = precisionInput.value);
+
+    function convertLength(){
+      const v = parseFloat(document.getElementById('lengthInput').value);
+      const from = document.getElementById('lengthFrom').value;
+      const to = document.getElementById('lengthTo').value;
+      const p = parseInt(precisionInput.value);
+      if (isNaN(v)) { document.getElementById('lengthResult').textContent = '—'; return; }
+      const meters = v * lengthToMeter[from];
+      const out = meters / lengthToMeter[to];
+      document.getElementById('lengthResult').textContent = round(out, p);
+    }
+    document.getElementById('lengthConvert').addEventListener('click', convertLength);
+    document.getElementById('lengthSwap').addEventListener('click', ()=>{ swap('lengthFrom','lengthTo'); convertLength(); });
+
+    // weight
+    function convertWeight(){
+      const v = parseFloat(document.getElementById('weightInput').value);
+      const from = document.getElementById('weightFrom').value;
+      const to = document.getElementById('weightTo').value;
+      const p = parseInt(precisionInput.value);
+      if (isNaN(v)) { document.getElementById('weightResult').textContent = '—'; return; }
+      const kg = v * weightToKg[from];
+      const out = kg / weightToKg[to];
+      document.getElementById('weightResult').textContent = round(out, p);
+    }
+    document.getElementById('weightConvert').addEventListener('click', convertWeight);
+    document.getElementById('weightSwap').addEventListener('click', ()=>{ swap('weightFrom','weightTo'); convertWeight(); });
+
+    // temperature
+    function convertTemp(){
+      const v = parseFloat(document.getElementById('tempInput').value);
+      const from = document.getElementById('tempFrom').value;
+      const to = document.getElementById('tempTo').value;
+      const p = parseInt(precisionInput.value);
+      if (isNaN(v)) { document.getElementById('tempResult').textContent = '—'; return; }
+      let c;
+      if (from === 'C') c = v;
+      if (from === 'F') c = (v - 32) * (5/9);
+      if (from === 'K') c = v - 273.15;
+      let out;
+      if (to === 'C') out = c;
+      if (to === 'F') out = c * (9/5) + 32;
+      if (to === 'K') out = c + 273.15;
+      document.getElementById('tempResult').textContent = round(out, p);
+    }
+    document.getElementById('tempConvert').addEventListener('click', convertTemp);
+    document.getElementById('tempSwap').addEventListener('click', ()=>{ swap('tempFrom','tempTo'); convertTemp(); });
+
+    // volume
+    function convertVolume(){
+      const v = parseFloat(document.getElementById('volumeInput').value);
+      const from = document.getElementById('volumeFrom').value;
+      const to = document.getElementById('volumeTo').value;
+      const p = parseInt(precisionInput.value);
+      if (isNaN(v)) { document.getElementById('volumeResult').textContent = '—'; return; }
+      const liters = v * volumeToLiter[from];
+      const out = liters / volumeToLiter[to];
+      document.getElementById('volumeResult').textContent = round(out, p);
+    }
+    document.getElementById('volumeConvert').addEventListener('click', convertVolume);
+    document.getElementById('volumeSwap').addEventListener('click', ()=>{ swap('volumeFrom','volumeTo'); convertVolume(); });
+
+    // swap helper
+    function swap(a,b){ const A = document.getElementById(a); const B = document.getElementById(b); const t = A.value; A.value = B.value; B.value = t; }
+
+    // batch conversion (example: use length fields for demo)
+    document.getElementById('batchConvert').addEventListener('click', ()=>{
+      const raw = document.getElementById('batchInput').value.trim();
+      if (!raw) return document.getElementById('batchOutput').textContent = '';
+      const parts = raw.split(',').map(s=>parseFloat(s.trim())).filter(x=>!isNaN(x));
+      const from = document.getElementById('lengthFrom').value;
+      const to = document.getElementById('lengthTo').value;
+      const p = parseInt(precisionInput.value);
+      const out = parts.map(v=> round((v * lengthToMeter[from]) / lengthToMeter[to], p));
+      document.getElementById('batchOutput').textContent = out.join(', ');
+    });
+
+    // reset
+    document.getElementById('resetBtn').addEventListener('click', ()=> location.reload());
+
+    // download HTML: create blob from current DOM (simple copy of outerHTML) — handy for demo
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'measurement-converter.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // keyboard shortcuts & small niceties
+    document.addEventListener('keydown', (e)=>{
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
+        e.preventDefault(); document.getElementById('lengthInput').focus();
+      }
+      if (e.shiftKey && e.key === 'Enter'){
+        // quick convert all types
+        convertLength(); convertWeight(); convertTemp(); convertVolume();
+      }
+    });
+
+    // copy result on click
+    ['lengthResult','weightResult','tempResult','volumeResult'].forEach(id=>{
+      const el = document.getElementById(id);
+      el.addEventListener('click', ()=>{
+        const text = el.textContent;
+        if (!text || text === '—') return;
+        navigator.clipboard?.writeText(text).then(()=>{
+          el.classList.add('text-accent-500');
+          setTimeout(()=> el.classList.remove('text-accent-500'), 800);
+        }).catch(()=>{});
+      });
+    });
+
+    // theme toggle: simple invert background (demo)
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      document.body.classList.toggle('bg-slate-900');
+      document.body.classList.toggle('bg-white');
+      document.body.classList.toggle('text-slate-900');
+      document.body.classList.toggle('text-slate-100');
+    });
+
+    // small progressive enhancement: auto convert on enter within inputs
+    ['lengthInput','weightInput','tempInput','volumeInput'].forEach(id=>{
+      document.getElementById(id).addEventListener('keydown', (e)=>{ if (e.key === 'Enter') { e.preventDefault(); document.getElementById(id.replace('Input','Convert')+'')?.click(); } });
+    });
+
+  </script>
+</body>
+</html>

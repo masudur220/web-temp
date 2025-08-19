@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Ray | Professional Singer</title>
+    <meta name="description" content="Official website of Luna Ray - Singer, Songwriter, Performer">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#9f7aea',
+                        secondary: '#f687b3',
+                        dark: '#1a202c',
+                        darker: '#0f172a',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-pattern {
+            background-image: radial-gradient(circle at 25% 50%, rgba(159, 122, 234, 0.1) 0%, rgba(26, 32, 44, 1) 70%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #9f7aea, #f687b3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .music-player {
+            background: linear-gradient(145deg, #1a202c, #0f172a);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            height: calc(100% - 24px);
+            width: 2px;
+            background: rgba(159, 122, 234, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-dark text-gray-200 min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-darker bg-opacity-90 backdrop-blur-sm z-50 border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold gradient-text">Luna Ray</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-primary transition">Home</a>
+                    <a href="#about" class="hover:text-primary transition">About</a>
+                    <a href="#music" class="hover:text-primary transition">Music</a>
+                    <a href="#videos" class="hover:text-primary transition">Videos</a>
+                    <a href="#tour" class="hover:text-primary transition">Tour</a>
+                    <a href="#contact" class="hover:text-primary transition">Contact</a>
+                </div>
+                <button class="md:hidden focus:outline-none" id="menu-toggle">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="md:hidden hidden py-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="hover:text-primary transition">Home</a>
+                    <a href="#about" class="hover:text-primary transition">About</a>
+                    <a href="#music" class="hover:text-primary transition">Music</a>
+                    <a href="#videos" class="hover:text-primary transition">Videos</a>
+                    <a href="#tour" class="hover:text-primary transition">Tour</a>
+                    <a href="#contact" class="hover:text-primary transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-pattern min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-6 py-20 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Hi, I'm <span class="gradient-text">Luna Ray</span></h1>
+                <h2 class="text-2xl md:text-3xl font-semibold mb-8">Singer & Songwriter</h2>
+                <p class="text-lg mb-8 text-gray-300 max-w-lg">Creating music that touches the soul. My new album "Midnight Echoes" is out now!</p>
+                <div class="flex space-x-4">
+                    <a href="#music" class="bg-primary hover:bg-purple-700 text-white px-6 py-3 rounded-full font-medium transition">Listen Now</a>
+                    <a href="#tour" class="border border-primary text-primary hover:bg-primary hover:bg-opacity-10 px-6 py-3 rounded-full font-medium transition">Tour Dates</a>
+                </div>
+                <div class="mt-8 flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-spotify text-2xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-apple text-2xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-youtube text-2xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition"><i class="fab fa-instagram text-2xl"></i></a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Luna Ray singing" 
+                         class="rounded-full w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-primary border-opacity-30 shadow-2xl">
+                    <div class="absolute -bottom-5 -right-5 bg-darker p-4 rounded-lg shadow-xl music-player">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                 alt="Album Cover" 
+                                 class="w-12 h-12 rounded">
+                            <div>
+                                <p class="text-sm font-medium">Now Playing</p>
+                                <p class="text-xs text-gray-400">Midnight Echoes</p>
+                            </div>
+                            <button class="text-primary ml-4">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-darker">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center"><span class="gradient-text">About</span> Me</h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" 
+                         alt="Luna Ray portrait" 
+                         class="rounded-lg w-64 h-80 object-cover shadow-xl">
+                </div>
+                <div class="md:w-2/3 md:pl-12">
+                    <h3 class="text-2xl font-semibold mb-4">My Story</h3>
+                    <p class="text-gray-300 mb-6">Born and raised in New Orleans, Luna Ray discovered her passion for music at an early age. Growing up in a family of musicians, she was exposed to a rich tapestry of sounds that would later influence her unique style.</p>
+                    <p class="text-gray-300 mb-6">After graduating from Berklee College of Music, Luna embarked on her professional journey, quickly gaining recognition for her soulful voice and heartfelt lyrics. Her debut album "Whispers in the Dark" reached #3 on the Billboard charts.</p>
+                    <p class="text-gray-300 mb-8">With over 10 million streams worldwide and performances at major festivals, Luna continues to captivate audiences with her powerful vocals and authentic storytelling.</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                        <div class="bg-dark p-4 rounded-lg">
+                            <h4 class="text-primary font-bold text-xl">50+</h4>
+                            <p class="text-gray-400 text-sm">Shows Performed</p>
+                        </div>
+                        <div class="bg-dark p-4 rounded-lg">
+                            <h4 class="text-primary font-bold text-xl">10M+</h4>
+                            <p class="text-gray-400 text-sm">Streams Worldwide</p>
+                        </div>
+                        <div class="bg-dark p-4 rounded-lg">
+                            <h4 class="text-primary font-bold text-xl">3</h4>
+                            <p class="text-gray-400 text-sm">Albums Released</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold mb-4">My Journey</h3>
+                    <div class="relative">
+                        <div class="space-y-8">
+                            <div class="timeline-item relative pl-8">
+                                <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <h4 class="font-semibold">2015 - Berklee College of Music</h4>
+                                <p class="text-gray-400 text-sm">Graduated with honors in Vocal Performance</p>
+                            </div>
+                            <div class="timeline-item relative pl-8">
+                                <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <h4 class="font-semibold">2017 - Debut Album Release</h4>
+                                <p class="text-gray-400 text-sm">"Whispers in the Dark" reaches #3 on Billboard</p>
+                            </div>
+                            <div class="timeline-item relative pl-8">
+                                <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <h4 class="font-semibold">2020 - World Tour</h4>
+                                <p class="text-gray-400 text-sm">Performed in 15 countries across 3 continents</p>
+                            </div>
+                            <div class="timeline-item relative pl-8">
+                                <div class="absolute left-0 top-0 w-4 h-4 rounded-full bg-primary"></div>
+                                <h4 class="font-semibold">2023 - Midnight Echoes</h4>
+                                <p class="text-gray-400 text-sm">Latest album release with critical acclaim</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section id="music" class="py-20 bg-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">My <span class="gradient-text">Music</span></h2>
+            
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex rounded-full bg-darker p-1">
+                    <button class="px-4 py-2 rounded-full bg-primary text-white">Albums</button>
+                    <button class="px-4 py-2 rounded-full hover:text-primary transition">Singles</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Album 1 -->
+                <div class="bg-darker rounded-lg overflow-hidden shadow-xl hover:shadow-2xl transition">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Midnight Echoes Album" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Midnight Echoes</h3>
+                        <p class="text-gray-400 mb-4">2023 • 12 Tracks</p>
+                        <p class="text-gray-300 mb-6">Luna's latest album exploring themes of love, loss, and self-discovery under the moonlight.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="#" class="text-primary hover:underline">Listen Now</a>
+                            <div class="flex space-x-2">
+                                <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-spotify"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-apple"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Album 2 -->
+                <div class="bg-darker rounded-lg overflow-hidden shadow-xl hover:shadow-2xl transition">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Urban Whispers Album" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Urban Whispers</h3>
+                        <p class="text-gray-400 mb-4">2020 • 10 Tracks</p>
+                        <p class="text-gray-300 mb-6">A fusion of soul, jazz, and contemporary R&B that captures the essence of city life.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="#" class="text-primary hover:underline">Listen Now</a>
+                            <div class="flex space-x-2">
+                                <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-spotify"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-apple"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Album 3 -->
+                <div class="bg-darker rounded-lg overflow-hidden shadow-xl hover:shadow-2xl transition">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Whispers in the Dark Album" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Whispers in the Dark</h3>
+                        <p class="text-gray-400 mb-4">2017 • 8 Tracks</p>
+                        <p class="text-gray-300 mb-6">Luna's debut album that introduced her soulful voice to the world.</p>
+                        <div class="flex justify-between items-center">
+                            <a href="#" class="text-primary hover:underline">Listen Now</a>
+                            <div class="flex space-x-2">
+                                <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-spotify"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-apple"></i></a>
+                                <a href="#" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-semibold mb-8 text-center">Popular <span class="gradient-text">Singles</span></h3>
+            
+            <div class="bg-darker rounded-lg overflow-hidden shadow-lg max-w-3xl mx-auto">
+                <!-- Single 1 -->
+                <div class="p-4 hover:bg-gray-900 transition flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-gray-500 w-8 text-center">01</span>
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Single Cover" 
+                             class="w-12 h-12 rounded ml-4">
+                        <div class="ml-4">
+                            <h4 class="font-medium">Midnight Echoes</h4>
+                            <p class="text-sm text-gray-400">Luna Ray • Midnight Echoes</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-gray-400 mr-4">3:42</span>
+                        <button class="text-primary"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Single 2 -->
+                <div class="p-4 hover:bg-gray-900 transition flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-gray-500 w-8 text-center">02</span>
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Single Cover" 
+                             class="w-12 h-12 rounded ml-4">
+                        <div class="ml-4">
+                            <h4 class="font-medium">City Lights</h4>
+                            <p class="text-sm text-gray-400">Luna Ray • Urban Whispers</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-gray-400 mr-4">4:15</span>
+                        <button class="text-primary"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Single 3 -->
+                <div class="p-4 hover:bg-gray-900 transition flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-gray-500 w-8 text-center">03</span>
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Single Cover" 
+                             class="w-12 h-12 rounded ml-4">
+                        <div class="ml-4">
+                            <h4 class="font-medium">Whisper My Name</h4>
+                            <p class="text-sm text-gray-400">Luna Ray • Whispers in the Dark</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-gray-400 mr-4">3:28</span>
+                        <button class="text-primary"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Single 4 -->
+                <div class="p-4 hover:bg-gray-900 transition flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-gray-500 w-8 text-center">04</span>
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Single Cover" 
+                             class="w-12 h-12 rounded ml-4">
+                        <div class="ml-4">
+                            <h4 class="font-medium">Rainy Nights</h4>
+                            <p class="text-sm text-gray-400">Luna Ray • Urban Whispers</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="text-gray-400 mr-4">5:02</span>
+                        <button class="text-primary"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="py-20 bg-darker">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Music <span class="gradient-text">Videos</span></h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <!-- Video 1 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-xl hover:shadow-2xl transition">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Video thumbnail" 
+                         class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <button class="bg-primary rounded-full w-16 h-16 flex items-center justify-center">
+                            <i class="fas fa-play text-2xl"></i>
+                        </button>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
+                        <h3 class="text-xl font-bold">Midnight Echoes</h3>
+                        <p class="text-gray-300">Official Music Video</p>
+                    </div>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="group relative overflow-hidden rounded-lg shadow-xl hover:shadow-2xl transition">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Video thumbnail" 
+                         class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <button class="bg-primary rounded-full w-16 h-16 flex items-center justify-center">
+                            <i class="fas fa-play text-2xl"></i>
+                        </button>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
+                        <h3 class="text-xl font-bold">City Lights</h3>
+                        <p class="text-gray-300">Live Performance</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#" class="inline-flex items-center text-primary hover:underline">
+                    View All Videos
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Section -->
+    <section id="tour" class="py-20 bg-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Upcoming <span class="gradient-text">Tour</span> Dates</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Tour Date 1 -->
+                <div class="bg-darker rounded-lg overflow-hidden shadow-lg mb-6">
+                    <div class="md:flex">
+                        <div class="md:w-1/4 bg-primary p-6 flex flex-col items-center justify-center">
+                            <p class="text-2xl font-bold">15</p>
+                            <p class="text-lg">June</p>
+                            <p class="mt-2">2024</p>
+                        </div>
+                        <div class="md:w-2/4 p-6">
+                            <h3 class="text-xl font-bold mb-2">The Midnight Tour</h3>
+                            <p class="text-gray-300 mb-2"><i class="fas fa-map-marker-alt mr-2"></i>Madison Square Garden, New York</p>
+                            <p class="text-gray-400"><i class="fas fa-clock mr-2"></i>Doors open at 7:00 PM</p>
+                        </div>
+                        <div class="md:w-1/4 p-6 flex items-center justify-center">
+                            <button class="bg-primary hover:bg-purple-700 text-white px-6 py-2 rounded-full font-medium transition">Get Tickets</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tour Date 2 -->
+                <div class="bg-darker rounded-lg overflow-hidden shadow-lg mb-6">
+                    <div class="md:flex">
+                        <div class="md:w-1/4 bg-primary p-6 flex flex-col items-center justify-center">
+                            <p class="text-2xl font-bold">22</p>
+                            <p class="text-lg">June</p>
+                            <p class="mt-2">2024</p>
+                        </div>
+                        <div class="md:w-2/4 p-6">
+                            <h3 class="text-xl font-bold mb-2">The Midnight Tour</h3>
+                            <p class="text-gray-300 mb-2"><i class="fas fa-map-marker-alt mr-2"></i>Staples Center, Los Angeles</p>
+                            <p class="text-gray-400"><i class="fas fa-clock mr-2"></i>Doors open at 6:30 PM</p>
+                        </div>
+                        <div class="md:w-1/4 p-6 flex items-center justify-center">
+                            <button class="bg-primary hover:bg-purple-700 text-white px-6 py-2 rounded-full font-medium transition">Get Tickets</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tour Date 3 -->
+                <div class="bg-darker rounded-lg overflow-hidden shadow-lg mb-6">
+                    <div class="md:flex">
+                        <div class="md:w-1/4 bg-primary p-6 flex flex-col items-center justify-center">
+                            <p class="text-2xl font-bold">05</p>
+                            <p class="text-lg">July</p>
+                            <p class="mt-2">2024</p>
+                        </div>
+                        <div class="md:w-2/4 p-6">
+                            <h3 class="text-xl font-bold mb-2">The Midnight Tour</h3>
+                            <p class="text-gray-300 mb-2"><i class="fas fa-map-marker-alt mr-2"></i>United Center, Chicago</p>
+                            <p class="text-gray-400"><i class="fas fa-clock mr-2"></i>Doors open at 7:00 PM</p>
+                        </div>
+                        <div class="md:w-1/4 p-6 flex items-center justify-center">
+                            <button class="bg-primary hover:bg-purple-700 text-white px-6 py-2 rounded-full font-medium transition">Get Tickets</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tour Date 4 -->
+                <div class="bg-darker rounded-lg overflow-hidden shadow-lg">
+                    <div class="md:flex">
+                        <div class="md:w-1/4 bg-primary p-6 flex flex-col items-center justify-center">
+                            <p class="text-2xl font-bold">18</p>
+                            <p class="text-lg">July</p>
+                            <p class="mt-2">2024</p>
+                        </div>
+                        <div class="md:w-2/4 p-6">
+                            <h3 class="text-xl font-bold mb-2">The Midnight Tour</h3>
+                            <p class="text-gray-300 mb-2"><i class="fas fa-map-marker-alt mr-2"></i>Royal Albert Hall, London</p>
+                            <p class="text-gray-400"><i class="fas fa-clock mr-2"></i>Doors open at 6:00 PM</p>
+                        </div>
+                        <div class="md:w-1/4 p-6 flex items-center justify-center">
+                            <button class="bg-primary hover:bg-purple-700 text-white px-6 py-2 rounded-full font-medium transition">Get Tickets</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-400 mb-4">Want to be notified about new tour dates?</p>
+                <div class="max-w-md mx-auto flex">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-2 rounded-l-full bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-primary">
+                    <button class="bg-primary hover:bg-purple-700 text-white px-6 py-2 rounded-r-full font-medium transition">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-darker">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Get In <span class="gradient-text">Touch</span></h2>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-12 md:mb-0 md:pr-8">
+                    <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-20 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Email</h4>
+                                <p class="text-gray-400">hello@lunaray.com</p>
+                                <p class="text-gray-400">bookings@lunaray.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-20 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Phone</h4>
+                                <p class="text-gray-400">+1 (555) 123-4567</p>
+                                <p class="text-gray-400">Management: Sarah Johnson</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary bg-opacity-20 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Office</h4>
+                                <p class="text-gray-400">123 Music Row</p>
+                                <p class="text-gray-400">Nashville, TN 37203</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold mt-12 mb-6">Follow Me</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-800 hover:bg-primary w-12 h-12 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-primary w-12 h-12 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-primary w-12 h-12 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-primary w-12 h-12 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-primary w-12 h-12 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-spotify text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <form class="bg-dark p-8 rounded-lg shadow-xl">
+                        <h3 class="text-2xl font-semibold mb-6">Send a Message</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-gray-300 mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 rounded bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-300 mb-2">Your Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 rounded bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-300 mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 rounded bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-300 mb-2">Your Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-2 rounded bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="bg-primary hover:bg-purple-700 text-white px-6 py-3 rounded-full font-medium transition w-full md:w-auto">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-gradient-to-r from-primary to-secondary">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Join My Newsletter</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Get exclusive updates, early access to tickets, and behind-the-scenes content.</p>
+            
+            <div class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-l-full bg-white text-gray-900 focus:outline-none">
+                <button class="bg-black text-white px-6 py-3 rounded-r-full font-medium hover:bg-gray-900 transition">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold gradient-text">Luna Ray</a>
+                    <p class="text-gray-500 mt-2">© 2023 Luna Ray. All rights reserved.</p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0 text-center md:text-left">
+                    <a href="#" class="text-gray-400 hover:text-primary transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition">Cookie Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition">Sitemap</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 mb-4 md:mb-0">Designed with <i class="fas fa-heart text-red-500"></i> for music lovers</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-primary transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-primary transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-primary transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-primary transition"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-primary transition"><i class="fab fa-spotify"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Change navbar style on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>

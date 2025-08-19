@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savory Delights | Fine Dining Experience</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E63946',
+                        secondary: '#F1FAEE',
+                        accent: '#A8DADC',
+                        dark: '#1D3557',
+                        neutral: '#457B9D'
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background: linear-gradient(rgba(29, 53, 87, 0.8), rgba(29, 53, 87, 0.8)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .menu-item-card {
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .animate-bounce-slow {
+            animation: bounce 5s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+        
+        .food-category {
+            transition: all 0.3s ease;
+        }
+        
+        .food-category:hover {
+            background-color: #A8DADC;
+            color: #1D3557;
+        }
+    </style>
+</head>
+<body class="font-body bg-secondary text-dark">
+    <!-- Header/Navigation -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-2xl md:text-3xl font-heading font-bold text-primary">Savory<span class="text-accent">Delights</span></h1>
+            </div>
+            
+            <!-- Mobile menu button -->
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-primary focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-10">
+                <a href="#" class="hover:text-primary transition duration-300">Home</a>
+                <a href="#menu" class="hover:text-primary transition duration-300">Menu</a>
+                <a href="#about" class="hover:text-primary transition duration-300">About</a>
+                <a href="#testimonials" class="hover:text-primary transition duration-300">Testimonials</a>
+                <a href="#contact" class="hover:text-primary transition duration-300">Contact</a>
+            </nav>
+            
+            <div class="hidden md:flex items-center space-x-4">
+                <button class="bg-primary text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition duration-300">Reserve Table</button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4">
+            <a href="#" class="block py-2 hover:text-primary">Home</a>
+            <a href="#menu" class="block py-2 hover:text-primary">Menu</a>
+            <a href="#about" class="block py-2 hover:text-primary">About</a>
+            <a href="#testimonials" class="block py-2 hover:text-primary">Testimonials</a>
+            <a href="#contact" class="block py-2 hover:text-primary">Contact</a>
+            <button class="mt-4 bg-primary text-white px-6 py-2 rounded-full w-full">Reserve Table</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern pt-32 pb-20 text-white">
+        <div class="container mx-auto px-4 flex flex-col items-center text-center">
+            <h2 class="text-4xl md:text-6xl font-heading font-bold mb-6">Experience Culinary Excellence</h2>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl">Where every dish tells a story and every flavor takes you on a journey</p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button class="bg-primary text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-opacity-90 transition duration-300">View Our Menu</button>
+                <button class="bg-white text-primary px-8 py-3 rounded-full text-lg font-semibold hover:bg-opacity-90 transition duration-300">Book a Table</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cmVzdGF1cmFudCUyMGludGVyaW9yfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=80" alt="Restaurant Interior" class="rounded-lg shadow-xl">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-6">Our Story</h2>
+                    <p class="text-lg mb-4">Founded in 2010, Savory Delights began as a small family-owned bistro with a passion for creating memorable dining experiences through exquisite cuisine and warm hospitality.</p>
+                    <p class="text-lg mb-6">Today, we continue that tradition by sourcing the finest local ingredients and crafting dishes that blend traditional techniques with innovative flavors.</p>
+                    <button class="border-2 border-primary text-primary px-6 py-2 rounded-full hover:bg-primary hover:text-white transition duration-300">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 bg-secondary">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center text-primary mb-4">Our Specialties</h2>
+            <p class="text-center text-lg mb-12 max-w-2xl mx-auto">Discover our chef's carefully crafted menu featuring the finest ingredients and innovative flavors</p>
+            
+            <!-- Menu Categories -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="food-category bg-primary text-white px-6 py-2 rounded-full">Starters</button>
+                <button class="food-category bg-accent text-dark px-6 py-2 rounded-full">Main Course</button>
+                <button class="food-category bg-accent text-dark px-6 py-2 rounded-full">Desserts</button>
+                <button class="food-category bg-accent text-dark px-6 py-2 rounded-full">Drinks</button>
+            </div>
+            
+            <!-- Menu Items -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Item 1 -->
+                <div class="menu-item-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8ZGVsaWNpb3VzJTIwZm9vZHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Truffle Pasta" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Truffle Mushroom Pasta</h3>
+                            <span class="text-primary font-bold">$24</span>
+                        </div>
+                        <p class="text-gray-600">Handmade pasta with wild mushrooms and black truffle cream sauce</p>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="menu-item-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGdvdXJtZXQlMjBmb29kfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=80" alt="Grilled Salmon" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Grilled Atlantic Salmon</h3>
+                            <span class="text-primary font-bold">$28</span>
+                        </div>
+                        <p class="text-gray-600">Fresh salmon with lemon herb butter, seasonal vegetables and roasted potatoes</p>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="menu-item-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGZvb2QlMjBwbGF0ZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Beef Tenderloin" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Prime Beef Tenderloin</h3>
+                            <span class="text-primary font-bold">$36</span>
+                        </div>
+                        <p class="text-gray-600">8oz grass-fed beef with red wine reduction, truffle mashed potatoes and asparagus</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-primary text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-opacity-90 transition duration-300">View Full Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center text-primary mb-4">What Our Guests Say</h2>
+            <p class="text-center text-lg mb-12 max-w-2xl mx-auto">Don't just take our word for it - hear from our delighted customers</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-secondary p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">"The dining experience was exceptional! Every dish was a masterpiece of flavor and presentation. The service was impeccable."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah Johnson">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Sarah Johnson</h4>
+                            <p class="text-sm text-gray-600">Food Critic</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-secondary p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">"I've been to many fine dining restaurants, but Savory Delights stands out with their creative dishes and warm atmosphere."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Michael Chen</h4>
+                            <p class="text-sm text-gray-600">Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-secondary p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">"Perfect place for a romantic dinner. The ambiance, food, and service were all exceptional. We'll definitely be back for our anniversary."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Jessica Williams">
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Jessica Williams</h4>
+                            <p class="text-sm text-gray-600">First-time Visitor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Make a Reservation</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Book your table now and experience the exceptional cuisine and atmosphere at Savory Delights</p>
+            <button class="bg-white text-primary px-8 py-3 rounded-full text-lg font-semibold hover:bg-opacity-90 transition duration-300 animate-bounce-slow">Reserve Now</button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-6">Contact Us</h2>
+                    <div class="mb-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-map-marker-alt text-primary text-xl mr-4"></i>
+                            <p>123 Gourmet Avenue, Culinary District, 10001</p>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-phone text-primary text-xl mr-4"></i>
+                            <p>(555) 123-4567</p>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-envelope text-primary text-xl mr-4"></i>
+                            <p>info@savorydelights.com</p>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-clock text-primary text-xl mr-4"></i>
+                            <p>Monday-Saturday: 5PM-11PM<br>Sunday: 11AM-9PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 md:pl-12">
+                    <form class="bg-secondary p-8 rounded-lg shadow-md">
+                        <div class="mb-4">
+                            <label for="name" class="block mb-2">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block mb-2">Your Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block mb-2">Your Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        <button type="submit" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition duration-300">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-2xl font-heading font-bold text-primary mb-4">Savory<span class="text-accent">Delights</span></h3>
+                    <p class="max-w-xs">Experience the art of fine dining with our exquisite cuisine and impeccable service.</p>
+                </div>
+                
+                <div class="mb-8 md:mb-0">
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul>
+                        <li class="mb-2"><a href="#" class="hover:text-primary transition duration-300">Home</a></li>
+                        <li class="mb-2"><a href="#menu" class="hover:text-primary transition duration-300">Menu</a></li>
+                        <li class="mb-2"><a href="#about" class="hover:text-primary transition duration-300">About Us</a></li>
+                        <li class="mb-2"><a href="#contact" class="hover:text-primary transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-primary text-xl transition duration-300"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white hover:text-primary text-xl transition duration-300"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white hover:text-primary text-xl transition duration-300"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white hover:text-primary text-xl transition duration-300"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="text-lg font-semibold mb-4">Subscribe to Our Newsletter</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg focus:outline-none text-dark">
+                            <button class="bg-primary px-4 py-2 rounded-r-lg hover:bg-opacity-90 transition duration-300">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p>&copy; 2023 Savory Delights. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white p-3 rounded-full shadow-lg hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        // Back to top button
+        window.addEventListener('scroll', function() {
+            var backToTopButton = document.getElementById('back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        document.getElementById('back-to-top').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Simple animation on scroll
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.menu-item-card, .testimonial-card');
+            
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                
+                // If element is in viewport
+                if(position.top < window.innerHeight && position.bottom >= 0) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // Initialize elements with opacity 0 for animation
+        document.querySelectorAll('.menu-item-card, .testimonial-card').forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        // Trigger scroll once to check initial viewport items
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>

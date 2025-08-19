@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Greenfield Academy — Excellence in Learning</title>
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom color palette and small utilities */
+    :root{
+      --brand-green:#0f9d58;
+      --brand-dark:#0b3b2e;
+      --accent:#ffd166;
+    }
+    /* Smooth fade-up animation for sections */
+    .reveal{opacity:0; transform: translateY(18px); transition: all .65s cubic-bezier(.2,.9,.2,1);}
+    .reveal.active{opacity:1; transform: translateY(0)}
+    /* Soft glass card */
+    .glass{background: rgba(255,255,255,0.6); backdrop-filter: blur(6px);}
+    /* Simple focus ring for accessibility */
+    .focus-ring:focus{outline:2px solid rgba(15,157,88,0.18); outline-offset:3px}
+  </style>
+</head>
+<body class="antialiased text-gray-800 bg-gradient-to-br from-white via-slate-50 to-slate-100">
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 backdrop-blur-sm bg-white/60 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <!-- Logo -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-green-500 to-green-700 text-white font-bold">GA</div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-semibold">Greenfield Academy</span>
+              <span class="text-xs text-gray-500">Inspiring curious minds</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#about" class="hover:text-green-700 transition">About</a>
+          <a href="#programs" class="hover:text-green-700 transition">Programs</a>
+          <a href="#admissions" class="hover:text-green-700 transition">Admissions</a>
+          <a href="#events" class="hover:text-green-700 transition">Events</a>
+          <a href="#contact" class="hover:text-green-700 transition">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#apply" class="hidden md:inline-block bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-2 rounded-lg shadow hover:scale-105 transform transition">Apply Now</a>
+          <!-- Mobile menu button -->
+          <button id="nav-toggle" class="md:hidden p-2 focus-ring rounded-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden border-t bg-white/80">
+      <div class="px-4 pt-4 pb-6 space-y-3">
+        <a href="#about" class="block">About</a>
+        <a href="#programs" class="block">Programs</a>
+        <a href="#admissions" class="block">Admissions</a>
+        <a href="#events" class="block">Events</a>
+        <a href="#contact" class="block">Contact</a>
+        <a href="#apply" class="block bg-green-600 text-white text-center py-2 rounded-lg">Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="mt-8">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div class="reveal">
+          <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">Where Curiosity Meets Learning</h1>
+          <p class="mt-4 text-gray-600">Greenfield Academy provides a caring environment, strong academics, and diverse extracurriculars to shape confident lifelong learners.</p>
+          <div class="mt-6 flex gap-4">
+            <a href="#admissions" class="inline-block px-5 py-3 rounded-lg bg-gradient-to-r from-green-500 to-green-600 text-white font-medium shadow hover:scale-105 transform transition">Admissions</a>
+            <a href="#programs" class="inline-block px-5 py-3 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition">Our Programs</a>
+          </div>
+
+          <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div class="flex items-center gap-3 p-3 glass rounded-lg">
+              <!-- icon -->
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>
+                <div class="text-sm font-semibold">Experienced Teachers</div>
+                <div class="text-xs text-gray-500">Personalized learning</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 glass rounded-lg">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="1.5"/></svg>
+              <div>
+                <div class="text-sm font-semibold">STEM Labs</div>
+                <div class="text-xs text-gray-500">Hands-on projects</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 glass rounded-lg">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18" stroke-width="1.5"/><path d="M7 11h10" stroke-width="1.5"/><path d="M10 15h4" stroke-width="1.5"/></svg>
+              <div>
+                <div class="text-sm font-semibold">Clubs & Sports</div>
+                <div class="text-xs text-gray-500">Holistic development</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="reveal">
+          <!-- Hero image -->
+          <div class="w-full rounded-2xl overflow-hidden shadow-lg">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="students in class" class="w-full h-80 object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="reveal">
+            <h2 class="text-2xl font-bold">About Greenfield Academy</h2>
+            <p class="mt-4 text-gray-600">Founded in 1998, Greenfield Academy embraces curiosity, creativity and critical thinking. Our mission is to develop well-rounded students who contribute positively to their communities.</p>
+            <ul class="mt-4 space-y-2">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-1 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 13l4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>CBSE &amp; Local Board curricula</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-1 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 13l4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>After-school clubs and sports</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal">
+            <div class="grid grid-cols-2 gap-4">
+              <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh" alt="kids playing" class="w-full h-40 object-cover rounded-xl shadow-sm">
+              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl" alt="teacher and students" class="w-full h-40 object-cover rounded-xl shadow-sm">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs" class="mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h3 class="text-xl font-semibold">Programs</h3>
+        <p class="text-gray-600 mt-2">A range of programs for different age groups with an emphasis on project-based learning.</p>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card -->
+          <div class="reveal p-5 rounded-xl shadow-sm glass">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-semibold">Early Years</h4>
+                <p class="text-xs text-gray-500">Play-based learning (3-5 yrs)</p>
+              </div>
+              <div class="text-3xl">🌟</div>
+            </div>
+            <p class="mt-3 text-sm text-gray-600">Fostering language, motor skills and social development through guided play.</p>
+          </div>
+
+          <div class="reveal p-5 rounded-xl shadow-sm glass">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-semibold">Primary</h4>
+                <p class="text-xs text-gray-500">Grades 1–5</p>
+              </div>
+              <div class="text-3xl">📚</div>
+            </div>
+            <p class="mt-3 text-sm text-gray-600">Strong basics in literacy, numeracy and inquiry-based science.</p>
+          </div>
+
+          <div class="reveal p-5 rounded-xl shadow-sm glass">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-semibold">Middle</h4>
+                <p class="text-xs text-gray-500">Grades 6–8</p>
+              </div>
+              <div class="text-3xl">🔬</div>
+            </div>
+            <p class="mt-3 text-sm text-gray-600">Teams, labs and leadership opportunities.</p>
+          </div>
+
+          <div class="reveal p-5 rounded-xl shadow-sm glass">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-semibold">Senior</h4>
+                <p class="text-xs text-gray-500">Grades 9–12</p>
+              </div>
+              <div class="text-3xl">🎓</div>
+            </div>
+            <p class="mt-3 text-sm text-gray-600">Exam prep, career guidance and college counseling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS CTA -->
+    <section id="admissions" class="mt-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl p-8 shadow-lg bg-gradient-to-r from-white to-green-50 flex flex-col md:flex-row items-center gap-6">
+          <div class="flex-1">
+            <h3 class="text-2xl font-bold">Join the Greenfield family</h3>
+            <p class="mt-2 text-gray-600">Admissions open for the 2025 academic year. Scholarships and flexible payment plans available.</p>
+          </div>
+          <div class="flex gap-4">
+            <a id="apply" href="#" class="px-6 py-3 rounded-lg bg-green-600 text-white shadow hover:scale-105 transform transition">Apply Now</a>
+            <a href="#contact" class="px-6 py-3 rounded-lg border border-green-200">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS / NEWS -->
+    <section id="events" class="mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xl font-semibold">Latest Events</h4>
+          <a href="#" class="text-sm text-green-600">View all</a>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="reveal p-5 bg-white rounded-xl shadow-sm">
+            <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=mnop" alt="science fair" class="w-full h-40 object-cover rounded-md">
+            <h5 class="mt-3 font-semibold">Annual Science Fair</h5>
+            <p class="text-sm text-gray-500">Students present innovative projects — March 20, 2025</p>
+          </article>
+
+          <article class="reveal p-5 bg-white rounded-xl shadow-sm">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=qrst" alt="sports day" class="w-full h-40 object-cover rounded-md">
+            <h5 class="mt-3 font-semibold">Sports Day</h5>
+            <p class="text-sm text-gray-500">House competitions and community fun — April 10, 2025</p>
+          </article>
+
+          <article class="reveal p-5 bg-white rounded-xl shadow-sm">
+            <img src="https://images.unsplash.com/photo-1506818064260-3ff1d9b8a63a?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=uvwx" alt="art exhibition" class="w-full h-40 object-cover rounded-md">
+            <h5 class="mt-3 font-semibold">Art &amp; Culture Week</h5>
+            <p class="text-sm text-gray-500">Celebrating student creativity — May 5, 2025</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h4 class="text-xl font-semibold">Parents say</h4>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="reveal p-5 bg-white rounded-xl shadow-sm">
+            <p class="text-sm">"The teachers at Greenfield are caring and communicate often. My child has improved so much."</p>
+            <div class="mt-4 flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=yzab" class="w-10 h-10 rounded-full object-cover" alt="parent">
+              <div>
+                <div class="font-semibold">Ayesha Rahman</div>
+                <div class="text-xs text-gray-500">Parent</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal p-5 bg-white rounded-xl shadow-sm">
+            <p class="text-sm">"Excellent STEM labs and lots of opportunities for exploration."</p>
+            <div class="mt-4 flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1545996124-8f3c36b3bdbd?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=cdef" class="w-10 h-10 rounded-full object-cover" alt="parent">
+              <div>
+                <div class="font-semibold">Rahim Khan</div>
+                <div class="text-xs text-gray-500">Parent</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal p-5 bg-white rounded-xl shadow-sm">
+            <p class="text-sm">"Supportive counseling and a clear path to higher education."</p>
+            <div class="mt-4 flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1544006659-f0b21884ce1d?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ghij" class="w-10 h-10 rounded-full object-cover" alt="parent">
+              <div>
+                <div class="font-semibold">Sadia Akter</div>
+                <div class="text-xs text-gray-500">Parent</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h4 class="text-xl font-semibold">Gallery</h4>
+        <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <img class="rounded-lg w-full h-40 object-cover" src="https://images.unsplash.com/photo-1509099836639-18ba3f3b6b1f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=klmn" alt="gallery">
+          <img class="rounded-lg w-full h-40 object-cover" src="https://images.unsplash.com/photo-1518933165971-611dbc9c412d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=opqr" alt="gallery">
+          <img class="rounded-lg w-full h-40 object-cover" src="https://images.unsplash.com/photo-1516893848917-9f13e0e14f47?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=stuv" alt="gallery">
+          <img class="rounded-lg w-full h-40 object-cover" src="https://images.unsplash.com/photo-1518882570533-0dd19d13c9b6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=wxyz" alt="gallery">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & FOOTER -->
+    <footer id="contact" class="mt-16 bg-gradient-to-t from-slate-50 to-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h5 class="font-semibold">Contact</h5>
+            <p class="text-sm text-gray-600 mt-2">123 Greenfield Road, Dhaka<br/>Phone: +880 1234 567890<br/>Email: info@greenfield.edu</p>
+          </div>
+
+          <div>
+            <h5 class="font-semibold">Quick Links</h5>
+            <ul class="mt-2 text-sm text-gray-600 space-y-1">
+              <li><a href="#about" class="hover:text-green-700">About</a></li>
+              <li><a href="#programs" class="hover:text-green-700">Programs</a></li>
+              <li><a href="#admissions" class="hover:text-green-700">Admissions</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="font-semibold">Subscribe</h5>
+            <p class="text-sm text-gray-600 mt-2">Get updates about events and admissions.</p>
+            <form class="mt-3 flex gap-2" onsubmit="event.preventDefault(); alert('Thanks! We will be in touch.');">
+              <input aria-label="email" class="flex-1 rounded-lg p-2 border border-gray-200 focus-ring" placeholder="Your email" />
+              <button class="px-4 py-2 rounded-lg bg-green-600 text-white">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center text-xs text-gray-500">© 2025 Greenfield Academy — All rights reserved</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    navToggle.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+
+    // Simple reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('active'); }
+      })
+    },{threshold:0.12});
+    reveals.forEach(r => obs.observe(r));
+
+    // Small accessibility: close mobile menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(a=> a.addEventListener('click', ()=> mobileMenu.classList.add('hidden')));
+  </script>
+</body>
+</html>

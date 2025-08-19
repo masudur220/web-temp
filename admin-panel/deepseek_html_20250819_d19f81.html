@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4361ee',
+                        secondary: '#3f37c9',
+                        accent: '#4895ef',
+                        dark: '#1e1e2c',
+                        light: '#f8f9fa',
+                        success: '#4cc9f0',
+                        warning: '#f72585',
+                        info: '#7209b7'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                z-index: 50;
+                height: 100vh;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 40;
+            }
+            
+            .overlay.active {
+                display: block;
+            }
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+        
+        .notification-dot {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #f72585;
+        }
+        
+        .progress-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .menu-item:hover {
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="sidebar bg-dark text-white w-64 space-y-6 py-7 px-2 absolute inset-y-0 left-0 transform md:relative md:translate-x-0">
+            <!-- Brand -->
+            <div class="text-center mb-10">
+                <h1 class="text-2xl font-bold text-white animate-pulse">
+                    <i class="fas fa-cube mr-2 text-accent"></i> Admin<span class="text-accent">Panel</span>
+                </h1>
+            </div>
+
+            <!-- Navigation -->
+            <nav>
+                <a href="#" class="py-3 px-4 flex items-center space-x-3 rounded-lg menu-item transition-all duration-300 bg-primary text-white">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="py-3 px-4 flex items-center space-x-3 rounded-lg menu-item transition-all duration-300 text-gray-300 hover:bg-secondary hover:text-white mt-2">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="py-3 px-4 flex items-center space-x-3 rounded-lg menu-item transition-all duration-300 text-gray-300 hover:bg-secondary hover:text-white mt-2">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="#" class="py-3 px-4 flex items-center space-x-3 rounded-lg menu-item transition-all duration-300 text-gray-300 hover:bg-secondary hover:text-white mt-2">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                    <span class="bg-warning text-white text-xs font-bold px-2 py-1 rounded-full ml-auto">24</span>
+                </a>
+                <a href="#" class="py-3 px-4 flex items-center space-x-3 rounded-lg menu-item transition-all duration-300 text-gray-300 hover:bg-secondary hover:text-white mt-2">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a href="#" class="py-3 px-4 flex items-center space-x-3 rounded-lg menu-item transition-all duration-300 text-gray-300 hover:bg-secondary hover:text-white mt-2">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Profile Section -->
+            <div class="absolute bottom-0 w-full left-0 p-4 border-t border-gray-700">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&q=80" alt="User" class="w-10 h-10 rounded-full">
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-white">John Doe</p>
+                        <p class="text-xs font-medium text-gray-400">Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white shadow-sm">
+                <div class="flex justify-between items-center py-4 px-6">
+                    <div class="flex items-center">
+                        <button class="text-gray-500 focus:outline-none md:hidden" id="menu-toggle">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                        <div class="relative mx-4 md:mx-8">
+                            <input type="text" placeholder="Search..." class="w-64 px-4 py-2 rounded-lg bg-gray-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-300">
+                            <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <div class="relative">
+                            <button class="text-gray-500 hover:text-primary transition-colors duration-300">
+                                <i class="far fa-bell text-xl"></i>
+                                <span class="notification-dot"></span>
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <button class="text-gray-500 hover:text-primary transition-colors duration-300">
+                                <i class="far fa-envelope text-xl"></i>
+                                <span class="notification-dot bg-success"></span>
+                            </button>
+                        </div>
+                        <div class="border-l pl-6 border-gray-200">
+                            <div class="flex items-center">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&q=80" alt="User" class="w-10 h-10 rounded-full">
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-700">John Doe</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <!-- Stats Card -->
+                    <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between transition-all duration-300 hover:shadow-lg">
+                        <div>
+                            <h3 class="text-gray-500 text-sm font-medium">Total Users</h3>
+                            <p class="text-3xl font-bold text-dark mt-2">12,458</p>
+                            <p class="text-success text-xs mt-1"><i class="fas fa-arrow-up mr-1"></i>18% increase</p>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-4 rounded-full">
+                            <i class="fas fa-users text-primary text-2xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stats Card -->
+                    <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between transition-all duration-300 hover:shadow-lg">
+                        <div>
+                            <h3 class="text-gray-500 text-sm font-medium">Total Revenue</h3>
+                            <p class="text-3xl font-bold text-dark mt-2">$48,245</p>
+                            <p class="text-success text-xs mt-1"><i class="fas fa-arrow-up mr-1"></i>12% increase</p>
+                        </div>
+                        <div class="bg-accent bg-opacity-10 p-4 rounded-full">
+                            <i class="fas fa-dollar-sign text-accent text-2xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stats Card -->
+                    <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between transition-all duration-300 hover:shadow-lg">
+                        <div>
+                            <h3 class="text-gray-500 text-sm font-medium">New Orders</h3>
+                            <p class="text-3xl font-bold text-dark mt-2">1,258</p>
+                            <p class="text-warning text-xs mt-1"><i class="fas fa-arrow-down mr-1"></i>4% decrease</p>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-4 rounded-full">
+                            <i class="fas fa-shopping-cart text-warning text-2xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stats Card -->
+                    <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-between transition-all duration-300 hover:shadow-lg">
+                        <div>
+                            <h3 class="text-gray-500 text-sm font-medium">Support Tickets</h3>
+                            <p class="text-3xl font-bold text-dark mt-2">258</p>
+                            <p class="text-success text-xs mt-1"><i class="fas fa-arrow-up mr-1"></i>8% increase</p>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-4 rounded-full">
+                            <i class="fas fa-ticket-alt text-info text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <!-- Chart -->
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-md p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-lg font-bold text-dark">Revenue Overview</h2>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-1 bg-primary text-white text-sm rounded-lg">Month</button>
+                                <button class="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded-lg">Week</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-lg font-bold text-dark mb-6">Recent Activities</h2>
+                        <div class="space-y-4">
+                            <div class="flex">
+                                <div class="relative">
+                                    <div class="bg-primary bg-opacity-10 w-12 h-12 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-shopping-cart text-primary"></i>
+                                    </div>
+                                    <span class="absolute -bottom-1 -right-1 bg-success w-5 h-5 rounded-full flex items-center justify-center text-white text-xs"><i class="fas fa-check"></i></span>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium">New order received</p>
+                                    <p class="text-xs text-gray-500">Order #4562 for $125.00</p>
+                                    <p class="text-xs text-gray-400 mt-1">2 minutes ago</p>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="relative">
+                                    <div class="bg-warning bg-opacity-10 w-12 h-12 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user-plus text-warning"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium">New user registered</p>
+                                    <p class="text-xs text-gray-500">John Doe joined</p>
+                                    <p class="text-xs text-gray-400 mt-1">1 hour ago</p>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="relative">
+                                    <div class="bg-success bg-opacity-10 w-12 h-12 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-chart-line text-success"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium">Server rebooted</p>
+                                    <p class="text-xs text-gray-500">System maintenance completed</p>
+                                    <p class="text-xs text-gray-400 mt-1">3 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="relative">
+                                    <div class="bg-info bg-opacity-10 w-12 h-12 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-bug text-info"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium">Issue fixed</p>
+                                    <p class="text-xs text-gray-500">Fixed dashboard loading issue</p>
+                                    <p class="text-xs text-gray-400 mt-1">5 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Recent Orders -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-lg font-bold text-dark">Recent Orders</h2>
+                            <button class="text-primary text-sm font-medium">View All</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="text-left text-gray-500 text-sm">
+                                        <th class="pb-4">Customer</th>
+                                        <th class="pb-4">Product</th>
+                                        <th class="pb-4">Amount</th>
+                                        <th class="pb-4">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr>
+                                        <td class="py-3">
+                                            <div class="flex items-center">
+                                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&q=80" alt="Customer" class="w-8 h-8 rounded-full">
+                                                <div class="ml-3">
+                                                    <p class="text-sm font-medium">John Smith</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3">
+                                            <p class="text-sm">iPhone 13 Pro</p>
+                                        </td>
+                                        <td class="py-3">
+                                            <p class="text-sm">$999.00</p>
+                                        </td>
+                                        <td class="py-3">
+                                            <span class="px-2 py-1 bg-success bg-opacity-10 text-success text-xs rounded-full">Completed</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">
+                                            <div class="flex items-center">
+                                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&q=80" alt="Customer" class="w-8 h-8 rounded-full">
+                                                <div class="ml-3">
+                                                    <p class="text-sm font-medium">Emma Johnson</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3">
+                                            <p class="text-sm">MacBook Air</p>
+                                        </td>
+                                        <td class="py-3">
+                                            <p class="text-sm">$1299.00</p>
+                                        </td>
+                                        <td class="py-3">
+                                            <span class="px-2 py-1 bg-warning bg-opacity-10 text-warning text-xs rounded-full">Pending</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">
+                                            <div class="flex items-center">
+                                                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&q=80" alt="Customer" class="w-8 h-8 rounded-full">
+                                                <div class="ml-3">
+                                                    <p class="text-sm font-medium">Michael Brown</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3">
+                                            <p class="text-sm">AirPods Pro</p>
+                                        </td>
+                                        <td class="py-3">
+                                            <p class="text-sm">$249.00</p>
+                                        </td>
+                                        <td class="py-3">
+                                            <span class="px-2 py-1 bg-success bg-opacity-10 text-success text-xs rounded-full">Completed</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">
+                                            <div class="flex items-center">
+                                                <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db1604?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&q=80" alt="Customer" class="w-8 h-8 rounded-full">
+                                                <div class="ml-3">
+                                                    <p class="text-sm font-medium">Lisa Williams</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3">
+                                            <p class="text-sm">iPad Mini</p>
+                                        </td>
+                                        <td class="py-3">
+                                            <p class="text-sm">$499.00</p>
+                                        </td>
+                                        <td class="py-3">
+                                            <span class="px-2 py-1 bg-primary bg-opacity-10 text-primary text-xs rounded-full">Processing</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Progress Section -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-lg font-bold text-dark mb-6">Project Progress</h2>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <p class="text-sm font-medium">Server Migration</p>
+                                    <p class="text-sm text-gray-500">80%</p>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-warning h-2 rounded-full progress-bar" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <p class="text-sm font-medium">Sales Dashboard</p>
+                                    <p class="text-sm text-gray-500">65%</p>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full progress-bar" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <p class="text-sm font-medium">Mobile App</p>
+                                    <p class="text-sm text-gray-500">45%</p>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-info h-2 rounded-full progress-bar" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <p class="text-sm font-medium">Authentication API</p>
+                                    <p class="text-sm text-gray-500">92%</p>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-success h-2 rounded-full progress-bar" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h2 class="text-lg font-bold text-dark my-6">System Health</h2>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                <div class="text-2xl font-bold text-success">98%</div>
+                                <div class="text-sm text-gray-500 mt-1">CPU Usage</div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                <div class="text-2xl font-bold text-primary">1.2GB</div>
+                                <div class="text-sm text-gray-500 mt-1">Memory Usage</div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                <div class="text-2xl font-bold text-info">45%</div>
+                                <div class="text-sm text-gray-500 mt-1">Disk Usage</div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                <div class="text-2xl font-bold text-warning">12</div>
+                                <div class="text-sm text-gray-500 mt-1">Running Tasks</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // Toggle mobile menu
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        });
+
+        // Close menu when clicking overlay
+        document.getElementById('overlay').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.remove('active');
+            this.classList.remove('active');
+        });
+
+        // Animate progress bars on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                // Reset width to 0 for animation
+                const width = bar.style.width;
+                bar.style.width = '0';
+                
+                // Animate after a short delay
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+        });
+
+        // Simple chart implementation
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('revenueChart');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas dimensions
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            
+            // Draw a simple chart
+            const data = [30, 45, 60, 51, 90, 75, 120, 110, 95, 100, 85, 125];
+            const maxValue = Math.max(...data);
+            const padding = 20;
+            const chartWidth = canvas.width - padding * 2;
+            const chartHeight = canvas.height - padding * 2;
+            const barWidth = chartWidth / data.length;
+            
+            // Draw chart background
+            ctx.fillStyle = '#f9fafb';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw bars
+            data.forEach((value, index) => {
+                const barHeight = (value / maxValue) * chartHeight;
+                const x = padding + index * barWidth;
+                const y = canvas.height - padding - barHeight;
+                
+                // Create gradient
+                const gradient = ctx.createLinearGradient(0, y, 0, y + barHeight);
+                gradient.addColorStop(0, '#4361ee');
+                gradient.addColorStop(1, '#4895ef');
+                
+                ctx.fillStyle = gradient;
+                ctx.fillRect(x + 2, y, barWidth - 4, barHeight);
+                
+                // Rounded corners
+                ctx.beginPath();
+                ctx.moveTo(x + 2, y);
+                ctx.arcTo(x + 2, y + barHeight, x + barWidth - 2, y + barHeight, 5);
+                ctx.arcTo(x + barWidth - 2, y + barHeight, x + barWidth - 2, y, 5);
+                ctx.arcTo(x + barWidth - 2, y, x + 2, y, 5);
+                ctx.arcTo(x + 2, y, x + 2, y + barHeight, 5);
+                ctx.closePath();
+                ctx.fill();
+            });
+            
+            // Draw horizontal lines
+            ctx.strokeStyle = '#e5e7eb';
+            ctx.lineWidth = 1;
+            
+            for (let i = 0; i <= 5; i++) {
+                const y = padding + (chartHeight / 5) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(canvas.width - padding, y);
+                ctx.stroke();
+            }
+        });
+    </script>
+</body>
+</html>

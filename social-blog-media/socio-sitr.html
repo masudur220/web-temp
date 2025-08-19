@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialSphere - Connect with Friends</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#EC4899',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #EC4899 100%);
+        }
+        .post-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .story-ring {
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(to right, #EC4899, #8B5CF6) border-box;
+            border: 2px solid transparent;
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-100 text-dark">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-3">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="gradient-bg w-10 h-10 rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-comments text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-primary">SocialSphere</span>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="hidden md:flex items-center bg-gray-100 rounded-full px-4 py-2 w-1/3">
+                    <i class="fas fa-search text-gray-500 mr-2"></i>
+                    <input type="text" placeholder="Search..." class="bg-transparent outline-none w-full">
+                </div>
+
+                <!-- Nav Icons -->
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-primary hover:text-accent transition-all">
+                        <i class="fas fa-home text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-accent transition-all">
+                        <i class="fas fa-bell text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-accent transition-all">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-accent transition-all">
+                        <i class="fas fa-bookmark text-xl"></i>
+                    </a>
+                    
+                    <!-- Profile -->
+                    <div class="relative">
+                        <button class="focus:outline-none">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Profile" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Sidebar -->
+        <div class="lg:col-span-3 hidden lg:block">
+            <div class="bg-white rounded-xl shadow p-4 mb-6">
+                <div class="flex items-center space-x-4 mb-6">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                         alt="Profile" class="w-16 h-16 rounded-full object-cover border-2 border-white shadow">
+                    <div>
+                        <h3 class="font-bold">Alex Johnson</h3>
+                        <p class="text-gray-500 text-sm">@alexj</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <a href="#" class="flex items-center space-x-3 text-gray-700 hover:text-primary transition-all p-2 rounded-lg hover:bg-blue-50">
+                        <i class="fas fa-user-circle w-5"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 text-gray-700 hover:text-primary transition-all p-2 rounded-lg hover:bg-blue-50">
+                        <i class="fas fa-users w-5"></i>
+                        <span>Friends</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 text-gray-700 hover:text-primary transition-all p-2 rounded-lg hover:bg-blue-50">
+                        <i class="fas fa-photo-video w-5"></i>
+                        <span>Photos</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 text-gray-700 hover:text-primary transition-all p-2 rounded-lg hover:bg-blue-50">
+                        <i class="fas fa-video w-5"></i>
+                        <span>Videos</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 text-gray-700 hover:text-primary transition-all p-2 rounded-lg hover:bg-blue-50">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-4">
+                <h3 class="font-bold mb-4">Trending Topics</h3>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-sm font-semibold text-primary">#WebDevelopment</p>
+                        <p class="text-xs text-gray-500">5.2K posts</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-primary">#SummerVacation</p>
+                        <p class="text-xs text-gray-500">4.7K posts</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-primary">#Photography</p>
+                        <p class="text-xs text-gray-500">3.9K posts</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-primary">#HealthyLiving</p>
+                        <p class="text-xs text-gray-500">3.5K posts</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Feed -->
+        <div class="lg:col-span-6 col-span-1">
+            <!-- Create Post -->
+            <div class="bg-white rounded-xl shadow p-4 mb-6">
+                <div class="flex items-center space-x-4 mb-4">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                         alt="Profile" class="w-12 h-12 rounded-full object-cover">
+                    <input type="text" placeholder="What's on your mind, Alex?" class="bg-gray-100 rounded-full px-4 py-2 w-full outline-none">
+                </div>
+                <div class="flex justify-between border-t pt-4">
+                    <button class="flex items-center text-gray-600 hover:text-accent transition-all">
+                        <i class="fas fa-image mr-2"></i>
+                        <span>Photo</span>
+                    </button>
+                    <button class="flex items-center text-gray-600 hover:text-accent transition-all">
+                        <i class="fas fa-video mr-2"></i>
+                        <span>Video</span>
+                    </button>
+                    <button class="flex items-center text-gray-600 hover:text-accent transition-all">
+                        <i class="fas fa-map-marker-alt mr-2"></i>
+                        <span>Location</span>
+                    </button>
+                    <button class="flex items-center text-gray-600 hover:text-accent transition-all">
+                        <i class="fas fa-smile mr-2"></i>
+                        <span>Feeling</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stories -->
+            <div class="bg-white rounded-xl shadow p-4 mb-6 overflow-x-auto">
+                <div class="flex space-x-4 pb-2">
+                    <!-- Story Item -->
+                    <div class="flex flex-col items-center">
+                        <div class="story-ring rounded-full p-0.5 mb-2">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Story" class="w-16 h-16 rounded-full object-cover">
+                        </div>
+                        <p class="text-xs">Mike</p>
+                    </div>
+                    <!-- Story Item -->
+                    <div class="flex flex-col items-center">
+                        <div class="story-ring rounded-full p-0.5 mb-2">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Story" class="w-16 h-16 rounded-full object-cover">
+                        </div>
+                        <p class="text-xs">Sarah</p>
+                    </div>
+                    <!-- Story Item -->
+                    <div class="flex flex-col items-center">
+                        <div class="story-ring rounded-full p-0.5 mb-2">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Story" class="w-16 h-16 rounded-full object-cover">
+                        </div>
+                        <p class="text-xs">John</p>
+                    </div>
+                    <!-- Story Item -->
+                    <div class="flex flex-col items-center">
+                        <div class="story-ring rounded-full p-0.5 mb-2">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Story" class="w-16 h-16 rounded-full object-cover">
+                        </div>
+                        <p class="text-xs">Emma</p>
+                    </div>
+                    <!-- Story Item -->
+                    <div class="flex flex-col items-center">
+                        <div class="story-ring rounded-full p-0.5 mb-2">
+                            <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db1604?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Story" class="w-16 h-16 rounded-full object-cover">
+                        </div>
+                        <p class="text-xs">David</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Posts -->
+            <!-- Post 1 -->
+            <div class="bg-white rounded-xl shadow p-4 mb-6 transition-all post-hover">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                             alt="Profile" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <p class="font-semibold">Mike Thompson</p>
+                            <p class="text-xs text-gray-500">2 hours ago</p>
+                        </div>
+                    </div>
+                    <button class="text-gray-500 hover:text-accent">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                </div>
+                
+                <p class="mb-4">Just finished this amazing book on web development! Highly recommend it for anyone looking to level up their skills. #CodingLife #WebDev</p>
+                
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                     alt="Post" class="w-full h-auto rounded-lg mb-4">
+                
+                <div class="flex justify-between items-center text-gray-500 border-t border-b py-3 mb-3">
+                    <div class="flex items-center space-x-2">
+                        <div class="flex">
+                            <div class="w-5 h-5 rounded-full bg-blue-500 border-2 border-white"></div>
+                            <div class="w-5 h-5 rounded-full bg-red-500 border-2 border-white -ml-2"></div>
+                            <div class="w-5 h-5 rounded-full bg-yellow-500 border-2 border-white -ml-2"></div>
+                        </div>
+                        <span class="text-sm">42</span>
+                    </div>
+                    <div>
+                        <span class="text-sm">15 comments</span>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between">
+                    <button class="flex items-center text-gray-500 hover:text-primary transition-all">
+                        <i class="far fa-thumbs-up mr-2"></i>
+                        <span>Like</span>
+                    </button>
+                    <button class="flex items-center text-gray-500 hover:text-primary transition-all">
+                        <i class="far fa-comment mr-2"></i>
+                        <span>Comment</span>
+                    </button>
+                    <button class="flex items-center text-gray-500 hover:text-primary transition-all">
+                        <i class="far fa-share-square mr-2"></i>
+                        <span>Share</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="bg-white rounded-xl shadow p-4 mb-6 transition-all post-hover">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                             alt="Profile" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <p class="font-semibold">Emma Wilson</p>
+                            <p class="text-xs text-gray-500">5 hours ago</p>
+                        </div>
+                    </div>
+                    <button class="text-gray-500 hover:text-accent">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                </div>
+                
+                <p class="mb-4">Beautiful sunset at the beach today! 🌅 Perfect way to end the weekend. #Sunset #BeachLife #Weekend</p>
+                
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                     alt="Post" class="w-full h-auto rounded-lg mb-4">
+                
+                <div class="flex justify-between items-center text-gray-500 border-t border-b py-3 mb-3">
+                    <div class="flex items-center space-x-2">
+                        <div class="flex">
+                            <div class="w-5 h-5 rounded-full bg-blue-500 border-2 border-white"></div>
+                            <div class="w-5 h-5 rounded-full bg-red-500 border-2 border-white -ml-2"></div>
+                            <div class="w-5 h-5 rounded-full bg-yellow-500 border-2 border-white -ml-2"></div>
+                        </div>
+                        <span class="text-sm">128</span>
+                    </div>
+                    <div>
+                        <span class="text-sm">32 comments</span>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between">
+                    <button class="flex items-center text-gray-500 hover:text-primary transition-all">
+                        <i class="far fa-thumbs-up mr-2"></i>
+                        <span>Like</span>
+                    </button>
+                    <button class="flex items-center text-gray-500 hover:text-primary transition-all">
+                        <i class="far fa-comment mr-2"></i>
+                        <span>Comment</span>
+                    </button>
+                    <button class="flex items-center text-gray-500 hover:text-primary transition-all">
+                        <i class="far fa-share-square mr-2"></i>
+                        <span>Share</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="lg:col-span-3 hidden lg:block">
+            <div class="bg-white rounded-xl shadow p-4 mb-6">
+                <h3 class="font-bold mb-4">Friend Requests</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Profile" class="w-10 h-10 rounded-full object-cover">
+                            <div>
+                                <p class="text-sm font-semibold">James Smith</p>
+                                <p class="text-xs text-gray-500">8 mutual friends</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-1">
+                            <button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="w-8 h-8 rounded-full bg-gray-200 text-gray-700 flex items-center justify-center">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Profile" class="w-10 h-10 rounded-full object-cover">
+                            <div>
+                                <p class="text-sm font-semibold">Lisa Johnson</p>
+                                <p class="text-xs text-gray-500">5 mutual friends</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-1">
+                            <button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="w-8 h-8 rounded-full bg-gray-200 text-gray-700 flex items-center justify-center">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-4">
+                <h3 class="font-bold mb-4">Upcoming Events</h3>
+                <div class="space-y-4">
+                    <div class="flex space-x-3">
+                        <div class="gradient-bg text-white rounded-lg flex flex-col items-center justify-center w-14 h-14 flex-shrink-0">
+                            <span class="font-bold text-lg">18</span>
+                            <span class="text-xs">JUL</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold">Web Developer Meetup</p>
+                            <p class="text-xs text-gray-500">New York, NY</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <div class="gradient-bg text-white rounded-lg flex flex-col items-center justify-center w-14 h-14 flex-shrink-0">
+                            <span class="font-bold text-lg">22</span>
+                            <span class="text-xs">JUL</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold">Summer Music Festival</p>
+                            <p class="text-xs text-gray-500">Central Park</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <div class="gradient-bg text-white rounded-lg flex flex-col items-center justify-center w-14 h-14 flex-shrink-0">
+                            <span class="font-bold text-lg">30</span>
+                            <span class="text-xs">JUL</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold">Tech Conference 2023</p>
+                            <p class="text-xs text-gray-500">San Francisco, CA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation for Mobile -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white shadow-lg flex justify-around items-center py-3 lg:hidden z-50">
+        <a href="#" class="text-primary flex flex-col items-center">
+            <i class="fas fa-home text-xl"></i>
+            <span class="text-xs">Home</span>
+        </a>
+        <a href="#" class="text-gray-600 hover:text-accent transition-all flex flex-col items-center">
+            <i class="fas fa-search text-xl"></i>
+            <span class="text-xs">Search</span>
+        </a>
+        <a href="#" class="text-gray-600 hover:text-accent transition-all flex flex-col items-center">
+            <i class="fas fa-bell text-xl"></i>
+            <span class="text-xs">Notifications</span>
+        </a>
+        <a href="#" class="text-gray-600 hover:text-accent transition-all flex flex-col items-center">
+            <i class="fas fa-user text-xl"></i>
+            <span class="text-xs">Profile</span>
+        </a>
+    </div>
+
+    <!-- Floating Action Button for Mobile -->
+    <div class="fixed bottom-16 right-4 lg:hidden">
+        <button class="gradient-bg w-14 h-14 rounded-full text-white flex items-center justify-center shadow-lg animate-float">
+            <i class="fas fa-plus text-xl"></i>
+        </button>
+    </div>
+
+    <!-- JavaScript for Interactive Elements -->
+    <script>
+        // Simple like functionality
+        document.querySelectorAll('.far.fa-thumbs-up').forEach(icon => {
+            icon.addEventListener('click', function() {
+                this.classList.toggle('fas');
+                this.classList.toggle('far');
+                this.classList.toggle('text-primary');
+            });
+        });
+
+        // Mobile menu toggle (if needed in future)
+        // function toggleMenu() {
+        //     const menu = document.getElementById('mobile-menu');
+        //     menu.classList.toggle('hidden');
+        // }
+    </script>
+</body>
+</html>

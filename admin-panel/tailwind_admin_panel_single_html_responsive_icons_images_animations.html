@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaBoard – Admin Panel</title>
+  <meta name="description" content="Beautiful Tailwind CSS admin dashboard – single HTML file" />
+
+  <!-- Tailwind CDN -->
+  <script>
+    // Tailwind Play CDN config (must be defined before the CDN script)
+    window.tailwind = { config: {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8',
+              500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(0,0,0,0.25)'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-6px)' }
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '200% 0' },
+              '100%': { backgroundPosition: '-200% 0' }
+            },
+            fadeInUp: {
+              '0%': { opacity: 0, transform: 'translateY(12px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            }
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            shimmer: 'shimmer 2.5s linear infinite',
+            fadeInUp: 'fadeInUp 600ms ease forwards'
+          }
+        }
+      }
+    }}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    /* Hide scrollbar for modern, keep scrolling */
+    .no-scrollbar::-webkit-scrollbar{ display:none; } .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+  <!-- Background gradient blob -->
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl animate-float"></div>
+    <div class="absolute top-1/2 -right-24 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl animate-float" style="animation-delay:1.2s"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="group fixed z-40 flex h-full w-72 -translate-x-0 flex-col border-r border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/60 transition-all duration-300 md:relative md:translate-x-0 md:w-72">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 px-5 pt-5 pb-4">
+        <div class="grid h-10 w-10 place-content-center rounded-2xl bg-gradient-to-br from-brand-500 to-emerald-500 text-white shadow-soft">
+          <!-- Spark icon -->
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v6m0 8v6m6-12h6M0 12h6m10.485-5.515l4.243-4.243M3.272 20.728l4.243-4.243m0-8.97L3.272 3.272m17.213 17.456-4.243-4.243"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold leading-tight">NovaBoard</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Admin Panel</p>
+        </div>
+        <button id="closeSidebar" class="ml-auto inline-flex items-center justify-center rounded-xl p-2 text-slate-500 hover:bg-slate-100 active:scale-95 md:hidden">
+          <!-- X icon -->
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="px-5 pb-3">
+        <label class="relative block">
+          <span class="absolute inset-y-0 left-3 grid place-content-center">
+            <svg class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <input class="w-full rounded-2xl border border-slate-200 bg-white/70 py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-200 dark:border-slate-800 dark:bg-slate-900/70" placeholder="Search..."/>
+        </label>
+      </div>
+
+      <!-- Nav -->
+      <nav class="mt-2 flex-1 space-y-1 px-3 pb-6 overflow-y-auto no-scrollbar">
+        <a href="#overview" class="group/nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white">
+          <span class="grid h-8 w-8 place-content-center rounded-xl bg-slate-100 text-slate-600 group-hover/nav:bg-brand-100 group-hover/nav:text-brand-700 dark:bg-slate-800 dark:text-slate-400"> 
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l9-9 9 9"/><path d="M9 22V12h6v10"/></svg>
+          </span>
+          Overview
+        </a>
+        <a href="#analytics" class="group/nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white">
+          <span class="grid h-8 w-8 place-content-center rounded-xl bg-slate-100 text-slate-600 group-hover/nav:bg-brand-100 group-hover/nav:text-brand-700 dark:bg-slate-800 dark:text-slate-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18M21 21H3"/><rect x="7" y="9" width="3" height="8" rx="1"/><rect x="12" y="5" width="3" height="12" rx="1"/><rect x="17" y="12" width="3" height="5" rx="1"/></svg>
+          </span>
+          Analytics
+        </a>
+        <a href="#orders" class="group/nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white">
+          <span class="grid h-8 w-8 place-content-center rounded-xl bg-slate-100 text-slate-600 group-hover/nav:bg-brand-100 group-hover/nav:text-brand-700 dark:bg-slate-800 dark:text-slate-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-2 0v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7"/></svg>
+          </span>
+          Orders
+        </a>
+        <a href="#products" class="group/nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white">
+          <span class="grid h-8 w-8 place-content-center rounded-xl bg-slate-100 text-slate-600 group-hover/nav:bg-brand-100 group-hover/nav:text-brand-700 dark:bg-slate-800 dark:text-slate-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+          </span>
+          Products
+        </a>
+        <a href="#customers" class="group/nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white">
+          <span class="grid h-8 w-8 place-content-center rounded-xl bg-slate-100 text-slate-600 group-hover/nav:bg-brand-100 group-hover/nav:text-brand-700 dark:bg-slate-800 dark:text-slate-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          Customers
+        </a>
+        <a href="#settings" class="group/nav flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white">
+          <span class="grid h-8 w-8 place-content-center rounded-xl bg-slate-100 text-slate-600 group-hover/nav:bg-brand-100 group-hover/nav:text-brand-700 dark:bg-slate-800 dark:text-slate-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V22a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H2a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0A1.65 1.65 0 0 0 9 2.09V2a2 2 0 1 1 4 0v.09c0 .66.38 1.26.97 1.54.6.27 1.3.16 1.8-.26l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06c-.42.5-.53 1.2-.26 1.8.28.59.88.97 1.54.97H22a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </span>
+          Settings
+        </a>
+      </nav>
+
+      <!-- Sidebar footer -->
+      <div class="mt-auto grid gap-3 px-4 pb-6">
+        <div class="rounded-2xl bg-gradient-to-r from-brand-500 to-emerald-500 p-4 text-white shadow-soft">
+          <div class="mb-2 flex items-center gap-2">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+            <p class="text-sm font-semibold">Upgrade to Pro</p>
+          </div>
+          <p class="text-xs/5 opacity-90">Unlock advanced analytics, automations & team seats.</p>
+          <button class="mt-3 w-full rounded-xl bg-white/90 px-3 py-2 text-sm font-semibold text-brand-700 backdrop-blur hover:bg-white active:scale-[.99]">Get Pro</button>
+        </div>
+        <div class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white/70 p-3 dark:border-slate-800 dark:bg-slate-900/60">
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=144&auto=format&fit=crop" class="h-9 w-9 rounded-xl object-cover" alt="avatar"/>
+            <div>
+              <p class="text-sm font-semibold">Masudur</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Administrator</p>
+            </div>
+          </div>
+          <button class="rounded-xl p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 12h.01"/><path d="M19 12h.01"/><path d="M5 12h.01"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="flex min-h-screen w-full flex-col md:pl-72">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-30 border-b border-slate-200/70 bg-white/70 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/50">
+        <div class="flex items-center gap-3 px-4 py-3">
+          <button id="openSidebar" class="md:hidden inline-flex items-center justify-center rounded-xl p-2 text-slate-600 hover:bg-slate-100 active:scale-95">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <h2 class="text-lg font-bold">Dashboard</h2>
+          <div class="ml-auto flex items-center gap-1">
+            <!-- Dark mode toggle -->
+            <button id="themeToggle" class="rounded-xl p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" title="Toggle theme">
+              <svg class="h-5 w-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+              <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.364-7.364-1.414 1.414M8.05 16.95l-1.414 1.414m0-11.314L8.05 8.05m7.9 7.9 1.414 1.414"/></svg>
+            </button>
+
+            <!-- Bell -->
+            <button class="relative rounded-xl p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.7 1.7 0 0 0 3.4 0"/></svg>
+              <span class="absolute right-1 top-1 inline-flex h-2.5 w-2.5 items-center justify-center rounded-full bg-rose-500"></span>
+            </button>
+
+            <!-- User -->
+            <button class="flex items-center gap-2 rounded-xl p-1.5 pr-2 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=128&auto=format&fit=crop" class="h-8 w-8 rounded-xl object-cover" alt="user"/>
+              <span class="text-sm font-medium">Masudur</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
+        <!-- Welcome / KPI cards -->
+        <section id="overview" class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div class="group rounded-2xl border border-slate-200/80 bg-white/70 p-5 shadow-soft backdrop-blur hover:-translate-y-0.5 hover:shadow-lg transition dark:border-slate-800 dark:bg-slate-900/60 animate-fadeInUp">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Revenue</p>
+              <span class="rounded-xl bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">+18%</span>
+            </div>
+            <div class="mt-3 flex items-end justify-between">
+              <h3 class="text-2xl font-extrabold">$42,480</h3>
+              <svg class="h-14 w-24" viewBox="0 0 100 50" fill="none">
+                <path d="M2 40C15 35 20 25 30 28c10 3 14 11 24 7 10-4 14-14 24-16 10-2 16 6 44 0" stroke="currentColor" stroke-width="3" class="text-emerald-500"/>
+              </svg>
+            </div>
+            <p class="mt-1 text-xs text-slate-500">Monthly growth</p>
+          </div>
+
+          <div class="group rounded-2xl border border-slate-200/80 bg-white/70 p-5 shadow-soft backdrop-blur hover:-translate-y-0.5 hover:shadow-lg transition dark:border-slate-800 dark:bg-slate-900/60 animate-fadeInUp" style="animation-delay:100ms">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">New Users</p>
+              <span class="rounded-xl bg-brand-100 px-2 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">2,341</span>
+            </div>
+            <div class="mt-3 flex items-end justify-between">
+              <h3 class="text-2xl font-extrabold">+312</h3>
+              <svg class="h-14 w-24" viewBox="0 0 100 50" fill="none">
+                <path d="M2 35c10-8 18-4 26 4s16 8 24-2 18-9 24-7 18 8 22 10" stroke="currentColor" stroke-width="3" class="text-brand-500"/>
+              </svg>
+            </div>
+            <p class="mt-1 text-xs text-slate-500">since last week</p>
+          </div>
+
+          <div class="group rounded-2xl border border-slate-200/80 bg-white/70 p-5 shadow-soft backdrop-blur hover:-translate-y-0.5 hover:shadow-lg transition dark:border-slate-800 dark:bg-slate-900/60 animate-fadeInUp" style="animation-delay:200ms">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Orders</p>
+              <span class="rounded-xl bg-sky-100 px-2 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">1,208</span>
+            </div>
+            <div class="mt-3 flex items-end justify-between">
+              <h3 class="text-2xl font-extrabold">+96</h3>
+              <svg class="h-14 w-24" viewBox="0 0 100 50" fill="none">
+                <path d="M2 42c8-14 16-20 24-20s16 6 24 10 16 4 24-2 16-10 24-8" stroke="currentColor" stroke-width="3" class="text-sky-500"/>
+              </svg>
+            </div>
+            <p class="mt-1 text-xs text-slate-500">today</p>
+          </div>
+
+          <div class="group rounded-2xl border border-slate-200/80 bg-white/70 p-5 shadow-soft backdrop-blur hover:-translate-y-0.5 hover:shadow-lg transition dark:border-slate-800 dark:bg-slate-900/60 animate-fadeInUp" style="animation-delay:300ms">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Uptime</p>
+              <span class="rounded-xl bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">99.98%</span>
+            </div>
+            <div class="mt-3 flex items-end justify-between">
+              <h3 class="text-2xl font-extrabold">Healthy</h3>
+              <svg class="h-14 w-24" viewBox="0 0 100 50" fill="none">
+                <path d="M2 25c10 0 18 12 26 14s16-6 24-10 16-6 24-6 16 4 24 6" stroke="currentColor" stroke-width="3" class="text-emerald-500"/>
+              </svg>
+            </div>
+            <p class="mt-1 text-xs text-slate-500">infra status</p>
+          </div>
+        </section>
+
+        <!-- Analytics -->
+        <section id="analytics" class="grid gap-6 lg:grid-cols-3">
+          <!-- Area chart (SVG, animated shimmer) -->
+          <div class="rounded-2xl border border-slate-200/80 bg-white/70 p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold">Traffic Overview</h3>
+              <button class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">Last 30 days</button>
+            </div>
+            <div class="mt-4">
+              <div class="h-48 w-full rounded-xl bg-gradient-to-r from-slate-100 to-slate-200 bg-[length:200%_100%] animate-shimmer dark:from-slate-800 dark:to-slate-700"></div>
+              <svg viewBox="0 0 600 220" class="-mt-44 h-44 w-full">
+                <defs>
+                  <linearGradient id="grad" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 160 C 80 120, 120 120, 200 150 S 320 200, 400 160 520 120, 600 140 L 600 220 L 0 220 Z" fill="url(#grad)" class="text-brand-500"/>
+                <path d="M0 160 C 80 120, 120 120, 200 150 S 320 200, 400 160 520 120, 600 140" fill="none" stroke="currentColor" stroke-width="3" class="text-brand-500"/>
+              </svg>
+            </div>
+            <div class="mt-3 grid grid-cols-3 gap-3 text-center text-sm">
+              <div class="rounded-xl bg-slate-100/70 p-3 dark:bg-slate-800/60"><p class="text-xs text-slate-500">Visitors</p><p class="font-semibold">58,239</p></div>
+              <div class="rounded-xl bg-slate-100/70 p-3 dark:bg-slate-800/60"><p class="text-xs text-slate-500">Bounce</p><p class="font-semibold">34%</p></div>
+              <div class="rounded-xl bg-slate-100/70 p-3 dark:bg-slate-800/60"><p class="text-xs text-slate-500">Avg Time</p><p class="font-semibold">3m 12s</p></div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Table -->
+          <div id="orders" class="rounded-2xl border border-slate-200/80 bg-white/70 p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/60 lg:col-span-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold">Recent Orders</h3>
+              <div class="flex items-center gap-2">
+                <input type="text" placeholder="Search orders..." class="w-40 rounded-xl border border-slate-200 bg-white/60 px-3 py-1.5 text-sm outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-brand-200 dark:border-slate-700 dark:bg-slate-900/50" />
+                <button class="rounded-xl bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 active:scale-[.99]">Export</button>
+              </div>
+            </div>
+            <div class="mt-4 overflow-x-auto">
+              <table class="min-w-full text-left text-sm">
+                <thead>
+                  <tr class="text-xs uppercase tracking-wider text-slate-500">
+                    <th class="px-3 py-2">Order</th>
+                    <th class="px-3 py-2">Customer</th>
+                    <th class="px-3 py-2">Date</th>
+                    <th class="px-3 py-2">Amount</th>
+                    <th class="px-3 py-2">Status</th>
+                    <th class="px-3 py-2 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800">
+                  <!-- Row template -->
+                  <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                    <td class="px-3 py-3 font-semibold">#INV-1743</td>
+                    <td class="px-3 py-3">
+                      <div class="flex items-center gap-2">
+                        <img class="h-8 w-8 rounded-lg object-cover" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=96&auto=format&fit=crop" alt="" />
+                        <div>
+                          <p class="font-medium">Anika Rahman</p>
+                          <p class="text-xs text-slate-500">anika@example.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3">Aug 18, 2025</td>
+                    <td class="px-3 py-3">$249.00</td>
+                    <td class="px-3 py-3"><span class="rounded-full bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Paid</span></td>
+                    <td class="px-3 py-3 text-right">
+                      <button class="rounded-lg border border-slate-200 px-2 py-1 text-xs hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">View</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                    <td class="px-3 py-3 font-semibold">#INV-1742</td>
+                    <td class="px-3 py-3">
+                      <div class="flex items-center gap-2">
+                        <img class="h-8 w-8 rounded-lg object-cover" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=96&auto=format&fit=crop" alt="" />
+                        <div>
+                          <p class="font-medium">Rafiul Karim</p>
+                          <p class="text-xs text-slate-500">rafiul@example.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3">Aug 18, 2025</td>
+                    <td class="px-3 py-3">$119.00</td>
+                    <td class="px-3 py-3"><span class="rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">Pending</span></td>
+                    <td class="px-3 py-3 text-right">
+                      <button class="rounded-lg border border-slate-200 px-2 py-1 text-xs hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">View</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                    <td class="px-3 py-3 font-semibold">#INV-1741</td>
+                    <td class="px-3 py-3">
+                      <div class="flex items-center gap-2">
+                        <img class="h-8 w-8 rounded-lg object-cover" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=96&auto=format&fit=crop" alt="" />
+                        <div>
+                          <p class="font-medium">Munni Khanom</p>
+                          <p class="text-xs text-slate-500">munni@example.com</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3 py-3">Aug 17, 2025</td>
+                    <td class="px-3 py-3">$349.00</td>
+                    <td class="px-3 py-3"><span class="rounded-full bg-rose-100 px-2 py-1 text-xs font-semibold text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">Failed</span></td>
+                    <td class="px-3 py-3 text-right">
+                      <button class="rounded-lg border border-slate-200 px-2 py-1 text-xs hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">View</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Products cards -->
+        <section id="products" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Product item -->
+          <article class="group rounded-2xl border border-slate-200/80 bg-white/70 p-3 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="relative overflow-hidden rounded-xl">
+              <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop" alt="product"/>
+              <span class="absolute left-3 top-3 rounded-xl bg-white/90 px-2 py-1 text-[10px] font-semibold text-slate-700 backdrop-blur">Featured</span>
+            </div>
+            <div class="p-3">
+              <h4 class="font-semibold">Wireless Headphone</h4>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-500">Noise cancelling, 40h battery life, USB-C fast charge.</p>
+              <div class="mt-3 flex items-center justify-between">
+                <span class="text-lg font-extrabold">$129</span>
+                <button class="rounded-xl bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 active:scale-[.99]">Edit</button>
+              </div>
+            </div>
+          </article>
+          <!-- Product item -->
+          <article class="group rounded-2xl border border-slate-200/80 bg-white/70 p-3 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="relative overflow-hidden rounded-xl">
+              <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop" alt="product"/>
+              <span class="absolute left-3 top-3 rounded-xl bg-white/90 px-2 py-1 text-[10px] font-semibold text-slate-700 backdrop-blur">New</span>
+            </div>
+            <div class="p-3">
+              <h4 class="font-semibold">Mechanical Keyboard</h4>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-500">Hot-swappable switches, per-key RGB, aluminum body.</p>
+              <div class="mt-3 flex items-center justify-between">
+                <span class="text-lg font-extrabold">$169</span>
+                <button class="rounded-xl bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 active:scale-[.99]">Edit</button>
+              </div>
+            </div>
+          </article>
+          <!-- Product item -->
+          <article class="group rounded-2xl border border-slate-200/80 bg-white/70 p-3 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="relative overflow-hidden rounded-xl">
+              <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1512499617640-c2f999098c04?q=80&w=800&auto=format&fit=crop" alt="product"/>
+              <span class="absolute left-3 top-3 rounded-xl bg-white/90 px-2 py-1 text-[10px] font-semibold text-slate-700 backdrop-blur">Sale</span>
+            </div>
+            <div class="p-3">
+              <h4 class="font-semibold">Smart Watch</h4>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-500">AMOLED display, SpO2, GPS, 5ATM water resistance.</p>
+              <div class="mt-3 flex items-center justify-between">
+                <span class="text-lg font-extrabold">$99</span>
+                <button class="rounded-xl bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 active:scale-[.99]">Edit</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Customers / Activity -->
+        <section id="customers" class="grid gap-6 lg:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200/80 bg-white/70 p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold">Top Customers</h3>
+              <button class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">View all</button>
+            </div>
+            <ul class="mt-4 space-y-3">
+              <li class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img class="h-9 w-9 rounded-xl object-cover" src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=128&auto=format&fit=crop" alt=""/>
+                  <div>
+                    <p class="font-medium">Ayesha Sultana</p>
+                    <p class="text-xs text-slate-500">45 orders</p>
+                  </div>
+                </div>
+                <span class="font-semibold">$3,420</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img class="h-9 w-9 rounded-xl object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&auto=format&fit=crop" alt=""/>
+                  <div>
+                    <p class="font-medium">Sazzad Hasan</p>
+                    <p class="text-xs text-slate-500">32 orders</p>
+                  </div>
+                </div>
+                <span class="font-semibold">$2,180</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img class="h-9 w-9 rounded-xl object-cover" src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=128&auto=format&fit=crop" alt=""/>
+                  <div>
+                    <p class="font-medium">Farhana Akter</p>
+                    <p class="text-xs text-slate-500">27 orders</p>
+                  </div>
+                </div>
+                <span class="font-semibold">$1,960</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/80 bg-white/70 p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/60 lg:col-span-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold">Activity</h3>
+              <div class="flex gap-2">
+                <button class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">Today</button>
+                <button class="rounded-xl bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700">Week</button>
+              </div>
+            </div>
+            <ol class="mt-4 space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="mt-1 inline-grid h-8 w-8 place-content-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <div>
+                  <p class="text-sm"><span class="font-semibold">Payment received</span> from <span class="font-medium">Anika</span> — <span class="font-semibold">$249</span></p>
+                  <p class="text-xs text-slate-500">2 hours ago</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 inline-grid h-8 w-8 place-content-center rounded-xl bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20V10M18 20V4M6 20v-6"/></svg>
+                </span>
+                <div>
+                  <p class="text-sm"><span class="font-semibold">New user</span> registered — <span class="font-medium">md.siam</span></p>
+                  <p class="text-xs text-slate-500">4 hours ago</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 inline-grid h-8 w-8 place-content-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                </span>
+                <div>
+                  <p class="text-sm"><span class="font-semibold">Low stock</span>: Mechanical Keyboard (8 left)</p>
+                  <p class="text-xs text-slate-500">Yesterday</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="settings" class="rounded-2xl border border-slate-200/80 bg-white/70 p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/60">
+          <h3 class="text-base font-bold">Quick Settings</h3>
+          <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <label class="flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 dark:border-slate-700 dark:bg-slate-900/50">
+              <div>
+                <p class="font-medium">Enable Notifications</p>
+                <p class="text-xs text-slate-500">Get real-time updates</p>
+              </div>
+              <input type="checkbox" class="toggle">
+            </label>
+            <label class="flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 dark:border-slate-700 dark:bg-slate-900/50">
+              <div>
+                <p class="font-medium">Two-factor Auth</p>
+                <p class="text-xs text-slate-500">Extra security for login</p>
+              </div>
+              <input type="checkbox" class="toggle" checked>
+            </label>
+            <label class="flex items-center justify-between rounded-xl border border-slate-200 bg-white/70 p-4 dark:border-slate-700 dark:bg-slate-900/50">
+              <div>
+                <p class="font-medium">Maintenance Mode</p>
+                <p class="text-xs text-slate-500">Temporarily disable site</p>
+              </div>
+              <input type="checkbox" class="toggle">
+            </label>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button class="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 active:scale-[.99]">Save Changes</button>
+            <button class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">Reset</button>
+          </div>
+        </section>
+
+        <footer class="pb-8 pt-2 text-center text-xs text-slate-500">
+          Built with ❤️ using TailwindCSS CDN — © 2025 NovaBoard
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts: theme + sidebar + demo toggles -->
+  <script>
+    // Theme persistence
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.classList.add('dark');
+    }
+    themeToggle?.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Sidebar (mobile)
+    const sidebar = document.getElementById('sidebar');
+    const openSidebar = document.getElementById('openSidebar');
+    const closeSidebar = document.getElementById('closeSidebar');
+    openSidebar?.addEventListener('click', () => { sidebar.style.transform = 'translateX(0)'; });
+    closeSidebar?.addEventListener('click', () => { sidebar.style.transform = ''; });
+
+    // Simple toggle style (for demo only)
+    document.querySelectorAll('.toggle').forEach(el => {
+      el.classList.add('appearance-none', 'h-6', 'w-11', 'rounded-full', 'bg-slate-300', 'relative', 'transition');
+      const knob = document.createElement('span');
+      knob.className = 'absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition';
+      el.parentElement.classList.add('cursor-pointer');
+      el.parentElement.appendChild(knob);
+      const sync = () => {
+        if (el.checked) { el.classList.replace('bg-slate-300','bg-brand-600'); knob.style.transform = 'translateX(20px)'; }
+        else { el.classList.replace('bg-brand-600','bg-slate-300'); knob.style.transform = 'translateX(0)'; }
+      };
+      el.addEventListener('change', sync); sync();
+      // click anywhere on the label to toggle
+      el.parentElement.addEventListener('click', (e) => { if (e.target !== el) { el.checked = !el.checked; el.dispatchEvent(new Event('change')); } });
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('animate-fadeInUp'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('[data-animate], section, article, .group').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

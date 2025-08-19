@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Beauty Studio | Professional Beautician Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#d4af9a',
+                        secondary: '#8a6d62',
+                        accent: '#e6c9b1',
+                        dark: '#3a3a3a',
+                        light: '#f8f5f2'
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Poppins', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.7s ease-out forwards',
+                        'scale': 'scale 1s ease-in-out infinite alternate'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(100px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        scale: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.05)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        .hero-pattern {
+            background-color: rgba(0, 0, 0, 0.4);
+            background-blend-mode: multiply;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        .animate-delay-1 {
+            animation-delay: 0.2s;
+        }
+        .animate-delay-2 {
+            animation-delay: 0.4s;
+        }
+        .animate-delay-3 {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body class="font-body text-dark bg-light">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-heading text-primary">Glamour<span class="text-secondary">Beauty</span></a>
+            <div class="hidden md:flex space-x-10">
+                <a href="#home" class="hover:text-primary transition">Home</a>
+                <a href="#services" class="hover:text-primary transition">Services</a>
+                <a href="#about" class="hover:text-primary transition">About</a>
+                <a href="#testimonials" class="hover:text-primary transition">Testimonials</a>
+                <a href="#contact" class="hover:text-primary transition">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hidden md:block bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition">Book Now</a>
+                <button class="md:hidden text-dark">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 md:pt-40 md:pb-24 bg-[url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80')] bg-cover bg-center hero-pattern text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6 animate-slide-up">Beauty & Wellness Studio</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto animate-slide-up animate-delay-1">Experience luxury beauty treatments tailored to enhance your natural beauty</p>
+            <div class="animate-slide-up animate-delay-2">
+                <a href="#" class="bg-primary hover:bg-secondary text-white font-medium px-8 py-4 rounded-full inline-block mr-4 transition">Book Appointment</a>
+                <a href="#services" class="border-2 border-white hover:bg-white hover:text-dark px-8 py-4 rounded-full inline-block transition">Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Our Premium Services</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Indulge in our range of beauty treatments designed to make you look and feel your best</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Service 1 -->
+                <div class="service-card bg-light rounded-2xl p-8 transition-all duration-300 opacity-0 animate-fade-in">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Facials & Skincare</h3>
+                    <p class="text-gray-600 mb-4">Customized facials to rejuvenate your skin and address specific concerns.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-light rounded-2xl p-8 transition-all duration-300 opacity-0 animate-fade-in animate-delay-1">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Hair Styling</h3>
+                    <p class="text-gray-600 mb-4">Professional haircuts, coloring, and styling to transform your look.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-light rounded-2xl p-8 transition-all duration-300 opacity-0 animate-fade-in animate-delay-2">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Makeup Artistry</h3>
+                    <p class="text-gray-600 mb-4">Professional makeup application for special occasions or everyday glam.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-light rounded-2xl p-8 transition-all duration-300 opacity-0 animate-fade-in">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Manicure & Pedicure</h3>
+                    <p class="text-gray-600 mb-4">Luxurious hand and foot treatments for well-groomed nails.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-light rounded-2xl p-8 transition-all duration-300 opacity-0 animate-fade-in animate-delay-1">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-egg"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Waxing Services</h3>
+                    <p class="text-gray-600 mb-4">Professional waxing for smooth, hair-free skin with minimal discomfort.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-light rounded-2xl p-8 transition-all duration-300 opacity-0 animate-fade-in animate-delay-2">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl mb-6">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Bridal Packages</h3>
+                    <p class="text-gray-600 mb-4">Complete bridal beauty packages to make your special day perfect.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        Learn more
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d7de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Beautician at work" class="rounded-2xl shadow-lg">
+                </div>
+                <div class="md:w-1/2 md:pl-10">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">About Glamour Beauty Studio</h2>
+                    <p class="text-lg text-gray-600 mb-6">With over 10 years of experience in the beauty industry, our founder Sophia Williams created Glamour Beauty Studio to provide personalized, high-quality beauty services in a relaxing environment.</p>
+                    <p class="text-lg text-gray-600 mb-8">We believe that everyone deserves to feel beautiful and confident. Our team of certified professionals stays updated with the latest techniques and trends to bring you the best services.</p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Certified Experts</h4>
+                                <p class="text-sm text-gray-600">Licensed professionals</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Eco-Friendly</h4>
+                                <p class="text-sm text-gray-600">Sustainable products</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Flexible Hours</h4>
+                                <p class="text-sm text-gray-600">Open 7 days a week</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Premium Quality</h4>
+                                <p class="text-sm text-gray-600">Luxury products</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Client Testimonials</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">See what our clients are saying about their experiences at Glamour Beauty Studio</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-light rounded-2xl p-8 shadow-md">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Client" class="w-16 h-16 rounded-full object-cover">
+                        <div class="ml-4">
+                            <h4 class="font-bold">Emma Johnson</h4>
+                            <p class="text-primary">Regular Client</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"I've been coming to Glamour Beauty for over a year now, and I'm always impressed with their attention to detail. The facials have completely transformed my skin!"</p>
+                    <div class="flex text-primary">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-light rounded-2xl p-8 shadow-md">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Client" class="w-16 h-16 rounded-full object-cover">
+                        <div class="ml-4">
+                            <h4 class="font-bold">Michael Rodriguez</h4>
+                            <p class="text-primary">Bridal Client</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"The bridal package was worth every penny! My wife looked absolutely stunning on our wedding day. The makeup stayed perfect through tears and dancing!"</p>
+                    <div class="flex text-primary">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-light rounded-2xl p-8 shadow-md">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1288&q=80" alt="Client" class="w-16 h-16 rounded-full object-cover">
+                        <div class="ml-4">
+                            <h4 class="font-bold">Sarah Thompson</h4>
+                            <p class="text-primary">New Client</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"I had my first appointment last week and I'm already booked for next month! The stylist really listened to what I wanted and gave me the best haircut of my life."</p>
+                    <div class="flex text-primary">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Get In Touch</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Book an appointment or ask us any questions - we're happy to help!</p>
+            </div>
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <form class="bg-white rounded-2xl p-8 shadow-md">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 mb-2">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-6">
+                            <label for="service" class="block text-gray-700 mb-2">Service Interested In</label>
+                            <select id="service" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                                <option value="">Select a service</option>
+                                <option value="facial">Facials & Skincare</option>
+                                <option value="hair">Hair Styling</option>
+                                <option value="makeup">Makeup Artistry</option>
+                                <option value="manicure">Manicure & Pedicure</option>
+                                <option value="waxing">Waxing Services</option>
+                                <option value="bridal">Bridal Packages</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 mb-2">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-4 rounded-lg hover:bg-secondary transition">Send Message</button>
+                    </form>
+                </div>
+                <div class="md:w-1/2 md:pl-10">
+                    <div class="bg-white rounded-2xl p-8 shadow-md h-full">
+                        <h3 class="text-2xl font-heading font-bold mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Our Location</h4>
+                                    <p class="text-gray-600">123 Beauty Street, Glamour District<br>New York, NY 10001</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Phone Number</h4>
+                                    <p class="text-gray-600">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Email Address</h4>
+                                    <p class="text-gray-600">info@glamourbeauty.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl mr-4">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Working Hours</h4>
+                                    <p class="text-gray-600">Monday - Friday: 9am - 8pm<br>Saturday - Sunday: 10am - 6pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-10">
+                            <h4 class="font-bold mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white text-lg hover:bg-secondary transition">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white text-lg hover:bg-secondary transition">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white text-lg hover:bg-secondary transition">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white text-lg hover:bg-secondary transition">
+                                    <i class="fab fa-pinterest-p"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <a href="#" class="text-2xl font-bold font-heading text-primary">Glamour<span class="text-white">Beauty</span></a>
+                    <p class="mt-4 text-gray-400 max-w-xs">Providing premium beauty services with a personal touch since 2010.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                            <li><a href="#services" class="text-gray-400 hover:text-primary transition">Services</a></li>
+                            <li><a href="#about" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                            <li><a href="#testimonials" class="text-gray-400 hover:text-primary transition">Testimonials</a></li>
+                            <li><a href="#contact" class="text-gray-400 hover:text-primary transition">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Services</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-primary transition">Facials</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-primary transition">Hair Styling</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-primary transition">Makeup</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-primary transition">Manicure & Pedicure</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-primary transition">Bridal Packages</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Contact</h4>
+                        <ul class="space-y-2">
+                            <li class="text-gray-400">123 Beauty Street</li>
+                            <li class="text-gray-400">New York, NY 10001</li>
+                            <li class="text-gray-400">+1 (555) 123-4567</li>
+                            <li class="text-gray-400">info@glamourbeauty.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Glamour Beauty Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover:bg-secondary transition opacity-0 animate-fade-in">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Simple script to handle animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate-fade-in, .animate-slide-up');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                    }
+                });
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

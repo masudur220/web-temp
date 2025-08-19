@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notepad — Clean & Responsive</title>
+  <meta name="description" content="A sleek, responsive notepad webapp built in a single HTML file using Tailwind CDN." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: add custom color palette and enable forms
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6C5CE7', // violet
+            accent: '#00B894',  // mint
+            soft: '#F7F9FF'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+    /* subtle animated background */
+    .bg-animated {
+      background: radial-gradient( circle at 10% 10%, rgba(108,92,231,0.12), transparent 10%),
+                  radial-gradient( circle at 90% 80%, rgba(0,184,148,0.10), transparent 10%);
+      background-color: white;
+      background-blend-mode: screen;
+    }
+
+    /* textarea smooth look */
+    .editor {
+      caret-color: theme('colors.primary');
+      resize: none;
+    }
+
+    /* small utility for glass card */
+    .glass { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="min-h-screen bg-animated dark:bg-gray-900 transition-colors duration-300">
+
+  <div class="max-w-7xl mx-auto p-4 md:p-6">
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-4">
+        <div class="p-2 rounded-lg bg-gradient-to-br from-primary to-indigo-400 text-white shadow-lg">
+          <!-- simple notepad icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3h8v4M8 21h8m-8-4h8M6 7a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2V7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-semibold text-gray-800 dark:text-gray-100">Notepad</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Fast. Minimal. Beautiful.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="newNoteBtn" class="flex items-center gap-2 px-3 py-2 bg-white/90 dark:bg-gray-800/80 glass rounded-lg shadow hover:scale-105 transition-transform">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+          <span class="text-sm font-medium">New note</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <label for="search" class="sr-only">Search notes</label>
+          <input id="search" placeholder="Search..." class="px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm focus:ring-2 focus:ring-primary/30" />
+        </div>
+
+        <button id="themeToggle" title="Toggle dark/light" class="p-2 rounded-lg bg-white/90 dark:bg-gray-800/80 glass shadow">
+          <!-- icon toggles in JS -->
+          <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10 2a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2zM10 13a3 3 0 100-6 3 3 0 000 6z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Layout -->
+    <main class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Notes list / sidebar -->
+      <aside class="md:col-span-1 bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-lg glass overflow-hidden">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-200">Your notes</h2>
+          <span id="count" class="text-xs text-gray-500 dark:text-gray-400">0</span>
+        </div>
+
+        <div class="h-[60vh] md:h-[72vh] overflow-auto pr-2">
+          <ul id="notesList" class="space-y-2">
+            <!-- JS renders notes here -->
+          </ul>
+        </div>
+
+        <div class="pt-3 border-t mt-3 border-dashed border-gray-100 dark:border-gray-700">
+          <small class="text-xs text-gray-500 dark:text-gray-400">Auto-saves in local storage • Works offline</small>
+        </div>
+      </aside>
+
+      <!-- Editor area -->
+      <section class="md:col-span-2 bg-gradient-to-br from-soft to-white dark:from-gray-800 dark:to-gray-900 rounded-2xl p-4 shadow-lg glass">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <input id="noteTitle" placeholder="Untitled note" class="flex-1 px-3 py-2 rounded-lg text-lg font-semibold bg-transparent border border-transparent focus:outline-none focus:border-primary/40" />
+
+          <div class="flex items-center gap-2">
+            <button id="saveBtn" class="px-3 py-2 rounded-lg bg-primary text-white font-medium shadow hover:opacity-95 transition">Save</button>
+            <button id="exportBtn" class="px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-800/70">Export</button>
+            <button id="deleteBtn" class="px-3 py-2 rounded-lg bg-red-50 text-red-600 border border-red-100 hover:bg-red-100">Delete</button>
+          </div>
+        </div>
+
+        <textarea id="editor" class="editor w-full h-[60vh] md:h-[68vh] p-4 rounded-xl border border-dashed border-gray-100 dark:border-gray-700 bg-transparent focus:outline-none" placeholder="Write something..." spellcheck="true"></textarea>
+
+        <div class="flex items-center justify-between mt-3">
+          <div class="text-xs text-gray-500 dark:text-gray-400">Last saved: <span id="lastSaved">Never</span></div>
+          <div class="flex items-center gap-3 text-sm">
+            <div class="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M13 7H7v6h6V7z" /></svg>
+              <span id="chars">0</span> chars
+            </div>
+            <div class="text-gray-500 dark:text-gray-400">•</div>
+            <div class="text-gray-500 dark:text-gray-400"><span id="words">0</span> words</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating add button for small screens -->
+    <button id="fab" class="md:hidden fixed bottom-6 right-6 z-40 p-4 rounded-full bg-primary text-white shadow-2xl transform hover:scale-105 transition">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"/></svg>
+    </button>
+  </div>
+
+  <!-- Minimal JS: note model, localStorage, simple UI behaviors -->
+  <script>
+    // Data model in localStorage under key 'notepad_notes_v1'
+    const STORAGE_KEY = 'notepad_notes_v1';
+    const newNoteBtn = document.getElementById('newNoteBtn');
+    const fab = document.getElementById('fab');
+    const notesList = document.getElementById('notesList');
+    const noteTitle = document.getElementById('noteTitle');
+    const editor = document.getElementById('editor');
+    const saveBtn = document.getElementById('saveBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const deleteBtn = document.getElementById('deleteBtn');
+    const countEl = document.getElementById('count');
+    const lastSaved = document.getElementById('lastSaved');
+    const chars = document.getElementById('chars');
+    const words = document.getElementById('words');
+    const search = document.getElementById('search');
+
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    let notes = [];
+    let activeId = null;
+
+    // Helpers
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+    function load() {
+      try {
+        notes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch(e) { notes = []; }
+    }
+    function saveAll() { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); updateList(); }
+
+    function formatDate(ts){ if(!ts) return 'Never'; const d=new Date(ts); return d.toLocaleString(); }
+
+    // UI updates
+    function updateList(filter=''){
+      notesList.innerHTML = '';
+      const filtered = notes.slice().reverse().filter(n=> (n.title||'').toLowerCase().includes(filter.toLowerCase()) || (n.content||'').toLowerCase().includes(filter.toLowerCase()));
+      filtered.forEach(n=>{
+        const li = document.createElement('li');
+        li.className = 'p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition flex items-start gap-3';
+        li.innerHTML = `
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-semibold text-gray-800 dark:text-gray-100">${escapeHtml(n.title||'Untitled')}</div>
+              <div class="text-xs text-gray-400">${new Date(n.updated).toLocaleDateString()}</div>
+            </div>
+            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">${escapeHtml((n.content||'').slice(0,120))}</div>
+          </div>
+        `;
+        li.addEventListener('click', ()=>{ openNote(n.id); });
+        notesList.appendChild(li);
+      });
+      countEl.textContent = notes.length;
+    }
+
+    function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function openNote(id){
+      const n = notes.find(x=>x.id===id);
+      if(!n) return;
+      activeId = id;
+      noteTitle.value = n.title || '';
+      editor.value = n.content || '';
+      lastSaved.textContent = formatDate(n.updated);
+      updateStats();
+      // highlight active in list (simple)
+    }
+
+    function createNote(){
+      const n = { id: uid(), title: 'Untitled', content: '', created: Date.now(), updated: Date.now() };
+      notes.push(n);
+      saveAll();
+      openNote(n.id);
+    }
+
+    function saveNote(){
+      if(!activeId){ // if nothing selected, create
+        createNote();
+      }
+      const n = notes.find(x=>x.id===activeId);
+      if(!n) return;
+      n.title = noteTitle.value.trim() || 'Untitled';
+      n.content = editor.value;
+      n.updated = Date.now();
+      saveAll();
+      lastSaved.textContent = formatDate(n.updated);
+      // subtle flash
+      saveBtn.classList.add('animate-pulse');
+      setTimeout(()=> saveBtn.classList.remove('animate-pulse'), 350);
+    }
+
+    function deleteNote(){
+      if(!activeId) return;
+      notes = notes.filter(x=>x.id!==activeId);
+      activeId = null;
+      noteTitle.value = '';
+      editor.value = '';
+      lastSaved.textContent = 'Never';
+      saveAll();
+    }
+
+    function exportNote(){
+      if(!activeId) return alert('Open a note to export.');
+      const n = notes.find(x=>x.id===activeId);
+      const blob = new Blob([`# ${n.title}\n\n${n.content}`], {type: 'text/plain;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (n.title || 'note') + '.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function updateStats(){
+      const text = editor.value || '';
+      chars.textContent = text.length;
+      words.textContent = text.trim() ? text.trim().split(/\s+/).length : 0;
+    }
+
+    // Auto-save every 3s if editing
+    let autoTimer = null;
+    editor.addEventListener('input', ()=>{
+      updateStats();
+      if(autoTimer) clearTimeout(autoTimer);
+      autoTimer = setTimeout(()=>{ saveNote(); }, 1200);
+    });
+    noteTitle.addEventListener('input', ()=>{ if(autoTimer) clearTimeout(autoTimer); autoTimer = setTimeout(()=> saveNote(), 1200); });
+
+    // Buttons
+    newNoteBtn.addEventListener('click', ()=>{ createNote(); });
+    fab.addEventListener('click', ()=>{ createNote(); });
+    saveBtn.addEventListener('click', ()=>{ saveNote(); });
+    deleteBtn.addEventListener('click', ()=>{ if(confirm('Delete this note?')) deleteNote(); });
+    exportBtn.addEventListener('click', exportNote);
+
+    // Search
+    search.addEventListener('input', (e)=>{ updateList(e.target.value); });
+
+    // keyboard shortcuts: Ctrl+S to save, Ctrl+N new
+    document.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='s'){ e.preventDefault(); saveNote(); }
+      if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='n'){ e.preventDefault(); createNote(); }
+    });
+
+    // Theme toggle: simple
+    function applyTheme(dark){
+      if(dark){ document.documentElement.classList.add('dark'); themeIcon.innerHTML = '<path d="M17.293 13.293A8 8 0 116.707 2.707 7 7 0 0017.293 13.293z" />'; }
+      else { document.documentElement.classList.remove('dark'); themeIcon.innerHTML = '<path d="M10 2a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2zM10 13a3 3 0 100-6 3 3 0 000 6z" />'; }
+      localStorage.setItem('notepad_theme', dark ? 'dark' : 'light');
+    }
+    themeToggle.addEventListener('click', ()=>{ applyTheme(!document.documentElement.classList.contains('dark')); });
+
+    // Init
+    (function init(){
+      load();
+      updateList();
+      const pref = localStorage.getItem('notepad_theme');
+      applyTheme(pref==='dark');
+      // open last note if any
+      if(notes.length){ openNote(notes[notes.length-1].id); }
+      updateStats();
+    })();
+
+    // small UX touches: autosave on unload
+    window.addEventListener('beforeunload', ()=>{ saveNote(); saveAll(); });
+  </script>
+</body>
+</html>

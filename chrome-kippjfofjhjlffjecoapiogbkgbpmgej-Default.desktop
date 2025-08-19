@@ -1,0 +1,9 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Version=1.0
+Terminal=false
+Type=Application
+Name=Facebook
+Exec=/opt/google/chrome/google-chrome --profile-directory=Default --app-id=kippjfofjhjlffjecoapiogbkgbpmgej
+Icon=chrome-kippjfofjhjlffjecoapiogbkgbpmgej-Default
+StartupWMClass=crx_kippjfofjhjlffjecoapiogbkgbpmgej

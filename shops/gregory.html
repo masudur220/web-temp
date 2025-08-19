@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gregory Shop | Premium Watches</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a365d',
+                        secondary: '#2d3748',
+                        accent: '#d4af37',
+                        light: '#f7fafc',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-pattern {
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1480&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .watch-card {
+            transition: transform 0.3s ease;
+        }
+        .watch-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2);
+            color: #d4af37;
+        }
+    </style>
+</head>
+<body class="bg-light text-gray-800 font-poppins">
+    <!-- Header/Navigation -->
+    <header class="bg-primary text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="#" class="text-2xl font-bold text-accent">GREGORY</a>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="hover:text-accent transition duration-300">Home</a>
+                <a href="#products" class="hover:text-accent transition duration-300">Collections</a>
+                <a href="#about" class="hover:text-accent transition duration-300">About</a>
+                <a href="#testimonials" class="hover:text-accent transition duration-300">Testimonials</a>
+                <a href="#contact" class="hover:text-accent transition duration-300">Contact</a>
+            </nav>
+            
+            <div class="flex items-center space-x-6">
+                <a href="#" class="hover:text-accent transition duration-300">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="#" class="hover:text-accent transition duration-300">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="absolute top-2 right-3 bg-accent text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                </a>
+                <a href="#" class="hover:text-accent transition duration-300">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden focus:outline-none" id="menu-toggle">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div class="hidden md:hidden bg-secondary py-4 px-4" id="mobile-menu">
+            <div class="flex flex-col space-y-3">
+                <a href="#" class="hover:text-accent transition duration-300 py-2">Home</a>
+                <a href="#products" class="hover:text-accent transition duration-300 py-2">Collections</a>
+                <a href="#about" class="hover:text-accent transition duration-300 py-2">About</a>
+                <a href="#testimonials" class="hover:text-accent transition duration-300 py-2">Testimonials</a>
+                <a href="#contact" class="hover:text-accent transition duration-300 py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern text-white py-20 md:py-32">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 animate-pulse-slow">Timeless Elegance Redefined</h1>
+                <p class="text-xl mb-8">Discover our exclusive collection of premium watches crafted with precision and passion.</p>
+                <div class="flex space-x-4">
+                    <a href="#products" class="bg-accent hover:bg-yellow-600 px-6 py-3 rounded-md font-medium transition duration-300">Shop Now</a>
+                    <a href="#about" class="border-2 border-white hover:bg-white hover:text-primary px-6 py-3 rounded-md font-medium transition duration-300">Learn More</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1099&q=80" alt="Premium Watch" class="rounded-lg shadow-2xl w-full max-w-md transform rotate-3 hover:rotate-0 transition duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Featured Collections</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Explore our handpicked selection of premium timepieces that combine exceptional craftsmanship with timeless design.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="watch-card bg-gray-50 rounded-lg overflow-hidden shadow-md">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=689&q=80" alt="Classic Watch" class="w-full h-64 object-cover transform hover:scale-110 transition duration-700">
+                        <span class="absolute top-4 right-4 bg-accent text-white text-xs font-bold px-2 py-1 rounded">NEW</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Classic Heritage</h3>
+                        <p class="text-gray-600 mb-4">Elegant design with modern functionality</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">$249.99</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded hover:bg-secondary transition duration-300">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="watch-card bg-gray-50 rounded-lg overflow-hidden shadow-md">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551817958-d9d86fb29431?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=735&q=80" alt="Luxury Watch" class="w-full h-64 object-cover transform hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Luxury Master</h3>
+                        <p class="text-gray-600 mb-4">Premium materials with exquisite detailing</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg">$399.99</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded hover:bg-secondary transition duration-300">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="watch-card bg-gray-50 rounded-lg overflow-hidden shadow-md">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1585123334904-845d60e97b29?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=735&q=80" alt="Sport Watch" class="w-full h-64 object-cover transform hover:scale-110 transition duration-700">
+                        <span class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">SALE</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Sport Elite</h3>
+                        <p class="text-gray-600 mb-4">Durable and functional for active lifestyles</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-lg line-through text-gray-400">$299.99</span>
+                            <span class="font-bold text-lg">$229.99</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded hover:bg-secondary transition duration-300">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 rounded-md font-medium transition duration-300">View All Collections</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Why Choose Gregory</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">We are committed to excellence in every detail, ensuring you receive only the finest timepieces.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="feature-icon text-4xl text-primary mb-4">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Premium Quality</h3>
+                    <p class="text-gray-600">Each watch is crafted with precision using the finest materials available.</p>
+                </div>
+                
+                <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="feature-icon text-4xl text-primary mb-4">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Free Shipping</h3>
+                    <p class="text-gray-600">We offer free worldwide shipping on all orders over $150.</p>
+                </div>
+                
+                <div class="feature-card bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="feature-icon text-4xl text-primary mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">2-Year Warranty</h3>
+                    <p class="text-gray-600">All our watches come with a comprehensive 2-year international warranty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Watchmaker" class="rounded-lg shadow-lg">
+            </div>
+            <div class="md:w-1/2 md:pl-12">
+                <h2 class="text-3xl font-bold mb-4">Our Story</h2>
+                <p class="text-gray-600 mb-6">Founded in 1995, Gregory has been at the forefront of watchmaking excellence for over two decades. Our passion for precision and beauty drives us to create timepieces that stand the test of time.</p>
+                <p class="text-gray-600 mb-8">Each watch is a testament to our commitment to quality, blending traditional craftsmanship with innovative technology to deliver exceptional products to our customers worldwide.</p>
+                <a href="#" class="bg-primary text-white px-6 py-3 rounded-md font-medium hover:bg-secondary transition duration-300">Read More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">What Our Customers Say</h2>
+            <p class="text-center max-w-2xl mx-auto mb-12">Don't just take our word for it - hear from some of our satisfied customers.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-secondary p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-accent text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="mb-6">"The craftsmanship on my Gregory watch is exceptional. I receive compliments everywhere I go!"</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer" class="h-12 w-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Michael Chen</h4>
+                            <p class="text-sm text-gray-300">New York, USA</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-secondary p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-accent text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="mb-6">"I've been collecting watches for 15 years, and my Gregory timepiece is one of the finest in my collection."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer" class="h-12 w-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <p class="text-sm text-gray-300">London, UK</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-secondary p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-accent text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="mb-6">"The attention to detail is remarkable. This is more than a watch; it's a piece of art."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="Customer" class="h-12 w-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">David Müller</h4>
+                            <p class="text-sm text-gray-300">Berlin, Germany</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Stay Updated</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8">Subscribe to our newsletter to receive updates on new collections, exclusive offers, and styling tips.</p>
+            
+            <form class="max-w-2xl mx-auto flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-accent">
+                <button type="submit" class="bg-accent text-white px-6 py-3 rounded-md font-medium hover:bg-yellow-600 transition duration-300">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-secondary text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-accent">GREGORY</h3>
+                    <p class="mb-4">Crafting timeless timepieces since 1995.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-accent transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-accent transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-accent transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-accent transition duration-300">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-accent transition duration-300">Men's Watches</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Women's Watches</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Best Sellers</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-accent transition duration-300">About Us</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Careers</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Press</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Affiliates</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-accent transition duration-300">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">FAQ</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Warranty</a></li>
+                        <li><a href="#" class="hover:text-accent transition duration-300">Watch Care</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2023 Gregory Watches. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-accent text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

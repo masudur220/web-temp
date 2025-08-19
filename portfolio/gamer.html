@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProGamer | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6c5ce7',
+                        secondary: '#a29bfe',
+                        accent: '#00cec9',
+                        dark: '#0f172a',
+                        darker: '#0a0e1a'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #6c5ce7' },
+                            '100%': { boxShadow: '0 0 20px #6c5ce7, 0 0 30px #a29bfe' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        @import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #0a0e1a 100%);
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+        }
+        
+        .gamer-font {
+            font-family: 'Oxanium', cursive;
+        }
+        
+        .hero-pattern {
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM2YzVjZTciIHN0cm9rZS13aWR0aD0iMC41IiBzdHJva2Utb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMCwwIEw2MCw2ME02MCwwIEwwLDYwIi8+PC9nPjwvc3ZnPg==');
+        }
+        
+        .pixel-border {
+            border: 4px solid #6c5ce7;
+            box-shadow: 0 0 10px #6c5ce7;
+            border-radius: 8px;
+        }
+        
+        .game-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.3);
+        }
+        
+        .skill-bar {
+            background: #1e293b;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 10px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #6c5ce7 0%, #a29bfe 100%);
+            width: 0;
+            transition: width 2s ease;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #6c5ce7;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #6c5ce7 }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gamer-btn {
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            padding: 12px 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+        
+        .gamer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.5);
+        }
+        
+        .hexagon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        
+        .stats-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #6c5ce7;
+            transform: translateY(-5px);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 15px rgba(108, 92, 231, 0.5);
+        }
+        
+        .nav-glow {
+            text-shadow: 0 0 10px rgba(108, 92, 231, 0.8);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-dark bg-opacity-90 backdrop-blur-sm z-50 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-3 glow-effect">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <span class="gamer-font text-2xl text-white">Pro<span class="text-primary">Gamer</span></span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-primary transition-colors nav-glow">Home</a>
+                <a href="#about" class="text-white hover:text-primary transition-colors">About</a>
+                <a href="#games" class="text-white hover:text-primary transition-colors">Games</a>
+                <a href="#skills" class="text-white hover:text-primary transition-colors">Skills</a>
+                <a href="#achievements" class="text-white hover:text-primary transition-colors">Achievements</a>
+                <a href="#contact" class="text-white hover:text-primary transition-colors">Contact</a>
+            </div>
+            
+            <div class="flex items-center">
+                <button class="bg-primary px-4 py-2 rounded-md text-white gamer-font hidden md:block">Let's Play</button>
+                <button class="md:hidden text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20 pb-10 hero-pattern">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 text-center md:text-left">
+                <h1 class="gamer-font text-4xl md:text-6xl font-bold mb-4 text-white">
+                    I'm <span class="text-primary typewriter">ProGamer</span>
+                </h1>
+                <p class="text-xl mb-8 text-gray-300">Professional Esports Player & Streamer</p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <button class="gamer-btn gamer-font">
+                        <i class="fas fa-play mr-2"></i> Watch Stream
+                    </button>
+                    <button class="px-6 py-3 border-2 border-primary rounded-md text-primary gamer-font hover:bg-primary hover:text-white transition-colors">
+                        <i class="fas fa-trophy mr-2"></i> My Achievements
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex justify-center md:justify-start space-x-6">
+                    <div class="text-center">
+                        <div class="text-3xl gamer-font text-primary">127</div>
+                        <div class="text-gray-400">Tournaments</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl gamer-font text-primary">89</div>
+                        <div class="text-gray-400">Wins</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl gamer-font text-primary">2.5M</div>
+                        <div class="text-gray-400">Followers</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2 flex justify-center relative">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 hexagon bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                        <div class="w-60 h-60 md:w-72 md:h-72 hexagon bg-dark bg-cover bg-center flex items-center justify-center" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiMxZTI5M2IiLz48cGF0aCBkPSJNMjAsMjAgQzQwLDMwLDMwLDQwLDIwLDYwIEM0MCw1MCw1MCw0MCw4MCw0MCBDNTAsNjAsNjAsODAsMjAsODAgQzQwLDcwLDcwLDYwLDgwLDIwIEM2MCwzMCw0MCw0MCwyMCwyMFoiIGZpbGw9IiM2YzVjZTciIG9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==')">
+                            <i class="fas fa-gamepad text-6xl text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-5 -right-5 bg-primary text-white py-2 px-4 rounded-md gamer-font glow-effect">
+                        <span class="font-semibold">TOP 1%</span> ESPORTS
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl gamer-font font-bold text-center text-white mb-4">About Me</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-12"></div>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 animate-on-scroll">
+                    <div class="pixel-border p-2">
+                        <div class="bg-darker p-6 rounded">
+                            <p class="text-gray-300 mb-6">Hey there! I'm ProGamer, a professional esports player specializing in FPS and battle royale games. I've been competing professionally for over 6 years.</p>
+                            <p class="text-gray-300 mb-6">When I'm not dominating the competition, I stream regularly on Twitch and create content for my YouTube channel with over 500k subscribers.</p>
+                            <p class="text-gray-300">My goal is to push the boundaries of competitive gaming and inspire the next generation of esports athletes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 md:pl-12 animate-on-scroll">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="stats-card p-6 text-center">
+                            <div class="text-4xl gamer-font text-primary mb-2">6+</div>
+                            <div class="text-gray-400">Years Experience</div>
+                        </div>
+                        <div class="stats-card p-6 text-center">
+                            <div class="text-4xl gamer-font text-primary mb-2">12</div>
+                            <div class="text-gray-400">Teams</div>
+                        </div>
+                        <div class="stats-card p-6 text-center">
+                            <div class="text-4xl gamer-font text-primary mb-2">$350K</div>
+                            <div class="text-gray-400">Prize Earnings</div>
+                        </div>
+                        <div class="stats-card p-6 text-center">
+                            <div class="text-4xl gamer-font text-primary mb-2">97%</div>
+                            <div class="text-gray-400">Win Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="py-20 bg-darker">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl gamer-font font-bold text-center text-white mb-4">My Games</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-12"></div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Game 1 -->
+                <div class="game-card bg-dark rounded-lg overflow-hidden animate-on-scroll">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiMxZTI5M2IiLz48cGF0aCBkPSJNMCwwIEw0MDAsMjAwIE0gNDAwLDAgTDAsMjAwIiBzdHJva2U9IiM2YzVjZTciIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEwMCIgcj0iNDAiIGZpbGw9IiM2YzVjZTciIG9wYWNpdHk9IjAuMyIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjEwMCIgcj0iNDAiIGZpbGw9IiM2YzVjZTciIG9wYWNpdHk9IjAuMyIvPjwvc3ZnPg==')"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl gamer-font text-white mb-2">Valorant</h3>
+                        <p class="text-gray-400 mb-4">Professional player with focus on duelist role. Radiant rank since Episode 2.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary gamer-font">98% Win Rate</span>
+                            <span class="text-gray-500">2000+ Hours</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 2 -->
+                <div class="game-card bg-dark rounded-lg overflow-hidden animate-on-scroll">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiMxZTI5M2IiLz48cG9seWdvbiBwb2ludHM9IjIwMCw1MCAxMDAsMTUwIDMwMCwxNTAiIGZpbGw9IiM2YzVjZTciIG9wYWNpdHk9IjAuMyIvPjxwb2x5Z29uIHBvaW50cz0iMTUwLDUwIDI1MCw1MCAyMDAsMTUwIiBmaWxsPSIjNmM1Y2U3IiBvcGFjaXR5PSIwLjMiLz48L3N2Zz4=')"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl gamer-font text-white mb-2">Apex Legends</h3>
+                        <p class="text-gray-400 mb-4">Predator rank with aggressive playstyle. Main: Wraith/Octane.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary gamer-font">95% Win Rate</span>
+                            <span class="text-gray-500">1500+ Hours</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game 3 -->
+                <div class="game-card bg-dark rounded-lg overflow-hidden animate-on-scroll">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiMxZTI5M2IiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjQwIiBmaWxsPSIjNmM1Y2U3IiBvcGFjaXR5PSIwLjMiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxMDAiIHI9IjQwIiBmaWxsPSIjNmM1Y2U3IiBvcGFjaXR5PSIwLjMiLz48bGluZSB4MT0iMTQwIiB5MT0iMTAwIiB4Mj0iMjYwIiB5Mj0iMTAwIiBzdHJva2U9IiM2YzVjZTciIHN0cm9rZS13aWR0aD0iNCIvPjwvc3ZnPg==')"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl gamer-font text-white mb-2">CS:GO</h3>
+                        <p class="text-gray-400 mb-4">Global Elite with exceptional AWPer skills. 5 years competitive experience.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary gamer-font">97% Win Rate</span>
+                            <span class="text-gray-500">3000+ Hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl gamer-font font-bold text-center text-white mb-4">Gaming Skills</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-12"></div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="animate-on-scroll">
+                    <h3 class="text-xl gamer-font text-white mb-6">Technical Skills</h3>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-300">Aim Precision</span>
+                            <span class="text-primary">98%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="98"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-300">Game Sense</span>
+                            <span class="text-primary">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-300">Strategy</span>
+                            <span class="text-primary">93%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="93"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-300">Reaction Time</span>
+                            <span class="text-primary">96%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="96"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <h3 class="text-xl gamer-font text-white mb-6">Team Skills</h3>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-300">Communication</span>
+                            <span class="text-primary">94%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="94"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-300">Leadership</span>
+                            <span class="text-primary">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-300">Adaptability</span>
+                            <span class="text-primary">97%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="97"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-300">Team Coordination</span>
+                            <span class="text-primary">92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="92"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-20 bg-darker">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl gamer-font font-bold text-center text-white mb-4">Achievements</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-12"></div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stats-card p-6 text-center animate-on-scroll">
+                    <div class="text-4xl gamer-font text-primary mb-2">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl gamer-font text-white mb-2">ESL Champion</h3>
+                    <p class="text-gray-400">2022 ESL Pro League Season 16</p>
+                </div>
+                
+                <div class="stats-card p-6 text-center animate-on-scroll">
+                    <div class="text-4xl gamer-font text-primary mb-2">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="text-xl gamer-font text-white mb-2">MVP</h3>
+                    <p class="text-gray-400">Valorant Champions 2021</p>
+                </div>
+                
+                <div class="stats-card p-6 text-center animate-on-scroll">
+                    <div class="text-4xl gamer-font text-primary mb-2">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="text-xl gamer-font text-white mb-2">World Record</h3>
+                    <p class="text-gray-400">Most kills in tournament</p>
+                </div>
+                
+                <div class="stats-card p-6 text-center animate-on-scroll">
+                    <div class="text-4xl gamer-font text-primary mb-2">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="text-xl gamer-font text-white mb-2">Hall of Fame</h3>
+                    <p class="text-gray-400">Esports Awards 2020</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl gamer-font font-bold text-center text-white mb-4">Get In Touch</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mb-12"></div>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2 animate-on-scroll">
+                    <form class="bg-dark p-8 rounded-lg">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-300 mb-2">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 bg-darker border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-300 mb-2">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 bg-darker border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-300 mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 bg-darker border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        <button type="submit" class="gamer-btn gamer-font w-full">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="md:w-1/2 animate-on-scroll">
+                    <div class="bg-dark p-8 rounded-lg h-full">
+                        <h3 class="text-xl gamer-font text-white mb-6">Connect With Me</h3>
+                        
+                        <div class="mb-8">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-primary bg-opacity-20 flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white">Location</h4>
+                                    <p class="text-gray-400">Los Angeles, California</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-primary bg-opacity-20 flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white">Email</h4>
+                                    <p class="text-gray-400">contact@progamer.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-primary bg-opacity-20 flex items-center justify-center text-primary mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white">Phone</h4>
+                                    <p class="text-gray-400">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-white mb-4">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                                    <i class="fab fa-twitch"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+                                    <i class="fab fa-discord"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-darker border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <span class="gamer-font text-2xl text-white">Pro<span class="text-primary">Gamer</span></span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Home</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">About</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Games</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fab fa-twitch text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                        <i class="fab fa-discord text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 ProGamer. All rights reserved. Designed with <i class="fas fa-heart text-primary"></i> for gamers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animate skill bars on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        
+                        if (entry.target.classList.contains('skill-progress')) {
+                            const width = entry.target.getAttribute('data-width');
+                            entry.target.style.width = width + '%';
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            skillBars.forEach(bar => {
+                observer.observe(bar);
+            });
+            
+            // Mobile menu toggle
+            document.querySelector('nav button').addEventListener('click', function() {
+                alert('Mobile menu would open here. In a real implementation, this would show the navigation links.');
+            });
+        });
+    </script>
+</body>
+</html>

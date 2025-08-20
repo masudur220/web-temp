@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Bites | Restaurant & Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#2EC4B6',
+                        accent: '#FF9F1C',
+                        dark: '#1A1A1A',
+                        light: '#F5F5F5'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dish-card {
+            transition: all 0.3s ease;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .cart-bounce {
+            animation: cartBounce 0.5s ease;
+        }
+        
+        @keyframes cartBounce {
+            0%, 20%, 60%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            80% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="bg-light font-sans text-dark">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold text-primary"><i class="fas fa-utensils mr-2"></i>Delicious Bites</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#menu" class="hover:text-primary transition">Menu</a>
+                <a href="#about" class="hover:text-primary transition">About</a>
+                <a href="#chefs" class="hover:text-primary transition">Our Chefs</a>
+                <a href="#location" class="hover:text-primary transition">Location</a>
+                <a href="#reservation" class="hover:text-primary transition">Reservations</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <button class="bg-primary text-white px-4 py-2 rounded-full hover:bg-opacity-90 transition flex items-center">
+                    <i class="fas fa-shopping-cart mr-2"></i>
+                    <span>Cart</span>
+                    <span class="ml-2 bg-accent text-white rounded-full h-6 w-6 flex items-center justify-center text-xs">3</span>
+                </button>
+                
+                <button class="md:hidden text-primary">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-accent text-white py-20">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Savor the Flavor, Anytime, Anywhere</h2>
+                <p class="text-xl mb-8">Gourmet meals crafted with love, delivered to your door or enjoyed in our cozy restaurant.</p>
+                <div class="flex space-x-4">
+                    <button class="bg-white text-primary px-6 py-3 rounded-full font-semibold hover:bg-opacity-90 transition">
+                        Order Now
+                    </button>
+                    <button class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition">
+                        View Menu
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center pulse">
+                <div class="relative">
+                    <div class="w-64 h-64 bg-white rounded-full shadow-2xl flex items-center justify-center">
+                        <i class="fas fa-hamburger text-6xl text-primary"></i>
+                    </div>
+                    <div class="absolute -top-4 -right-4 w-32 h-32 bg-secondary rounded-full shadow-xl flex items-center justify-center">
+                        <i class="fas fa-pizza-slice text-4xl text-white"></i>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 w-28 h-28 bg-accent rounded-full shadow-xl flex items-center justify-center">
+                        <i class="fas fa-ice-cream text-3xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Our Menu</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Item 1 -->
+                <div class="dish-card bg-white rounded-lg shadow-md overflow-hidden fade-in">
+                    <div class="h-48 bg-gradient-to-r from-yellow-100 to-orange-100 flex items-center justify-center">
+                        <i class="fas fa-burger text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Gourmet Burger</h3>
+                            <span class="text-primary font-bold">$14.99</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Juicy beef patty with aged cheddar, crispy bacon, and secret sauce.</p>
+                        <div class="flex justify-between items-center">
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm hover:bg-opacity-90 transition">
+                                Add to Cart
+                            </button>
+                            <button class="text-secondary flex items-center">
+                                <span class="mr-1">Details</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="dish-card bg-white rounded-lg shadow-md overflow-hidden fade-in">
+                    <div class="h-48 bg-gradient-to-r from-green-100 to-teal-100 flex items-center justify-center">
+                        <i class="fas fa-fish text-6xl text-secondary"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Grilled Salmon</h3>
+                            <span class="text-primary font-bold">$22.99</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Atlantic salmon with lemon butter sauce and seasonal vegetables.</p>
+                        <div class="flex justify-between items-center">
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm hover:bg-opacity-90 transition">
+                                Add to Cart
+                            </button>
+                            <button class="text-secondary flex items-center">
+                                <span class="mr-1">Details</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="dish-card bg-white rounded-lg shadow-md overflow-hidden fade-in">
+                    <div class="h-48 bg-gradient-to-r from-red-100 to-pink-100 flex items-center justify-center">
+                        <i class="fas fa-pizza-slice text-6xl text-accent"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Truffle Pizza</h3>
+                            <span class="text-primary font-bold">$18.99</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Wood-fired pizza with truffle paste, mushrooms, and mozzarella.</p>
+                        <div class="flex justify-between items-center">
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm hover:bg-opacity-90 transition">
+                                Add to Cart
+                            </button>
+                            <button class="text-secondary flex items-center">
+                                <span class="mr-1">Details</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="border-2 border-primary text-primary px-8 py-3 rounded-full font-semibold hover:bg-primary hover:text-white transition">
+                    View Full Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dish Detail Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Dish</h2>
+            
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden max-w-4xl mx-auto fade-in">
+                <div class="md:flex">
+                    <div class="md:w-1/2 h-80 bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <i class="fas fa-ice-cream text-8xl text-white opacity-90"></i>
+                    </div>
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="text-2xl font-bold mb-4">Artisan Gelato</h3>
+                        <p class="text-gray-600 mb-6">Handcrafted vanilla bean gelato with caramel swirl and toasted almonds.</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-2">Ingredients:</h4>
+                            <ul class="text-sm text-gray-600 grid grid-cols-2 gap-2">
+                                <li><i class="fas fa-check text-secondary mr-2"></i>Organic milk</li>
+                                <li><i class="fas fa-check text-secondary mr-2"></i>Vanilla beans</li>
+                                <li><i class="fas fa-check text-secondary mr-2"></i>Caramel sauce</li>
+                                <li><i class="fas fa-check text-secondary mr-2"></i>Toasted almonds</li>
+                                <li><i class="fas fa-check text-secondary mr-2"></i>Fresh cream</li>
+                                <li><i class="fas fa-check text-secondary mr-2"></i>Cane sugar</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-primary">$8.99</span>
+                            <div class="flex items-center space-x-2">
+                                <button class="bg-gray-200 text-dark w-8 h-8 rounded-full">-</button>
+                                <span>2</span>
+                                <button class="bg-gray-200 text-dark w-8 h-8 rounded-full">+</button>
+                                <button class="bg-primary text-white px-4 py-2 rounded-full ml-4 hover:bg-opacity-90 transition">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Make a Reservation</h2>
+            
+            <div class="max-w-2xl mx-auto bg-secondary bg-opacity-10 rounded-2xl p-8 shadow-md fade-in">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-4 text-center">Book Your Table</h3>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Full Name</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 outline-none transition" placeholder="Your name">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Email Address</label>
+                        <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 outline-none transition" placeholder="Your email">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Date</label>
+                        <input type="date" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 outline-none transition">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Time</label>
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 outline-none transition">
+                            <option>6:00 PM</option>
+                            <option>6:30 PM</option>
+                            <option>7:00 PM</option>
+                            <option>7:30 PM</option>
+                            <option>8:00 PM</option>
+                            <option>8:30 PM</option>
+                            <option>9:00 PM</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Number of Guests</label>
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 outline-none transition">
+                            <option>1 person</option>
+                            <option>2 people</option>
+                            <option>3 people</option>
+                            <option>4 people</option>
+                            <option>5 people</option>
+                            <option>6+ people</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">Special Requests</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 outline-none transition" placeholder="Any special requests?">
+                    </div>
+                    
+                    <div class="md:col-span-2">
+                        <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-opacity-90 transition">
+                            Book Table
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chefs Section -->
+    <section id="chefs" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Meet Our Chefs</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Chef 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center fade-in">
+                    <div class="h-60 bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <i class="fas fa-user-chef text-7xl text-white opacity-90"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Marco Rossi</h3>
+                        <p class="text-secondary mb-4">Executive Chef</p>
+                        <p class="text-gray-600">With over 20 years of experience, Marco brings authentic Italian flavors to every dish.</p>
+                    </div>
+                </div>
+                
+                <!-- Chef 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center fade-in">
+                    <div class="h-60 bg-gradient-to-br from-secondary to-primary flex items-center justify-center">
+                        <i class="fas fa-user-chef text-7xl text-white opacity-90"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Sophie Laurent</h3>
+                        <p class="text-secondary mb-4">Pastry Chef</p>
+                        <p class="text-gray-600">Sophie's French patisserie background creates the most delightful desserts.</p>
+                    </div>
+                </div>
+                
+                <!-- Chef 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden text-center fade-in">
+                    <div class="h-60 bg-gradient-to-br from-accent to-secondary flex items-center justify-center">
+                        <i class="fas fa-user-chef text-7xl text-white opacity-90"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">James Chen</h3>
+                        <p class="text-secondary mb-4">Sous Chef</p>
+                        <p class="text-gray-600">James specializes in Asian fusion cuisine, adding unique flavors to our menu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Hours -->
+    <section id="location" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Location & Hours</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-primary to-accent h-80 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-6xl text-white opacity-90"></i>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-6">Visit Us</h3>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-lg font-semibold mb-2 text-primary">Address</h4>
+                        <p class="text-gray-700">123 Culinary Street, Foodie District<br>New York, NY 10001</p>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-lg font-semibold mb-2 text-primary">Hours</h4>
+                        <ul class="text-gray-700">
+                            <li class="flex justify-between py-2 border-b border-gray-200"><span>Monday - Thursday</span> <span>11:00 AM - 10:00 PM</span></li>
+                            <li class="flex justify-between py-2 border-b border-gray-200"><span>Friday - Saturday</span> <span>11:00 AM - 11:00 PM</span></li>
+                            <li class="flex justify-between py-2"><span>Sunday</span> <span>11:00 AM - 9:00 PM</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-2 text-primary">Contact</h4>
+                        <p class="text-gray-700 mb-2"><i class="fas fa-phone-alt text-secondary mr-2"></i>(212) 555-1234</p>
+                        <p class="text-gray-700"><i class="fas fa-envelope text-secondary mr-2"></i>info@deliciousbites.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4"><i class="fas fa-utensils mr-2 text-primary"></i>Delicious Bites</h3>
+                    <p class="text-gray-400">Serving exceptional cuisine since 2010. Dine in or enjoy our delivery service.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Menu</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Reservations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Delivery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mr-2 mt-1"></i>
+                            <span>123 Culinary Street, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-2"></i>
+                            <span>(212) 555-1234</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-2"></i>
+                            <span>info@deliciousbites.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe for special offers and updates</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full outline-none text-dark">
+                        <button class="bg-primary px-4 py-2 rounded-r-lg">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Delicious Bites. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animations for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const addToCartButtons = document.querySelectorAll('button:contains("Add to Cart")');
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.classList.add('cart-bounce');
+                    setTimeout(() => {
+                        this.classList.remove('cart-bounce');
+                    }, 1000);
+                });
+            });
+            
+            // Fade in elements on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transition = 'opacity 0.5s ease-in-out';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

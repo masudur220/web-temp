@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxuryEstates | Find Your Dream Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a365d',
+                        secondary: '#2c5282',
+                        accent: '#d69e2e',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .property-card {
+            transition: transform 0.3s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+        .gallery-image {
+            height: 400px;
+            object-fit: cover;
+        }
+        #mortgageResults {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-primary text-white p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-home text-accent text-2xl mr-2"></i>
+                <span class="text-xl font-bold">LuxuryEstates</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-accent">Buy</a>
+                <a href="#" class="hover:text-accent">Rent</a>
+                <a href="#" class="hover:text-accent">Sell</a>
+                <a href="#" class="hover:text-accent">Agents</a>
+                <a href="#" class="hover:text-accent">About</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="bg-accent px-4 py-2 rounded font-semibold hover:bg-yellow-600">Sign In</button>
+                <button class="md:hidden">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-secondary text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Find Your Dream Home</h1>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Discover the perfect property from our extensive collection of luxury homes and apartments</p>
+            <button class="bg-accent text-primary px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-500">Explore Properties</button>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="container mx-auto px-4 py-8 -mt-12 relative z-10">
+        <div class="bg-white rounded-lg shadow-xl p-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-primary mb-4 md:mb-0">Find Your Perfect Property</h2>
+                <div class="flex space-x-2">
+                    <button class="bg-gray-200 px-4 py-2 rounded">Buy</button>
+                    <button class="bg-primary text-white px-4 py-2 rounded">Rent</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                    <select class="w-full p-2 border border-gray-300 rounded">
+                        <option>Any Location</option>
+                        <option>Downtown</option>
+                        <option>Suburbs</option>
+                        <option>Waterfront</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Property Type</label>
+                    <select class="w-full p-2 border border-gray-300 rounded">
+                        <option>Any Type</option>
+                        <option>House</option>
+                        <option>Apartment</option>
+                        <option>Condominium</option>
+                        <option>Villa</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Price Range</label>
+                    <select class="w-full p-2 border border-gray-300 rounded">
+                        <option>Any Price</option>
+                        <option>Under $200,000</option>
+                        <option>$200,000 - $500,000</option>
+                        <option>$500,000 - $1M</option>
+                        <option>Over $1M</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Bedrooms</label>
+                    <select class="w-full p-2 border border-gray-300 rounded">
+                        <option>Any</option>
+                        <option>1+</option>
+                        <option>2+</option>
+                        <option>3+</option>
+                        <option>4+</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mt-6 flex justify-between items-center">
+                <a href="#" class="text-primary flex items-center">
+                    <i class="fas fa-sliders-h mr-2"></i> More Filters
+                </a>
+                <button class="bg-primary text-white px-6 py-2 rounded font-semibold flex items-center">
+                    <i class="fas fa-search mr-2"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="text-3xl font-bold text-primary">Featured Properties</h2>
+            <a href="#" class="text-primary font-semibold flex items-center">
+                View All <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Property Card 1 -->
+            <div class="property-card bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1084&q=80" 
+                         alt="Luxury Villa" class="w-full h-56 object-cover">
+                    <div class="absolute top-4 left-4 bg-accent text-white px-3 py-1 rounded">Featured</div>
+                    <div class="absolute top-4 right-4 bg-white rounded-full p-2 shadow">
+                        <i class="far fa-heart text-primary"></i>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-primary">Modern Luxury Villa</h3>
+                        <span class="text-xl font-bold text-primary">$750,000</span>
+                    </div>
+                    <p class="text-gray-600 mb-4"><i class="fas fa-map-marker-alt text-accent mr-2"></i> 123 Park Ave, New York</p>
+                    <div class="flex justify-between border-t border-b border-gray-200 py-4 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-bed text-accent mr-2"></i>
+                            <span>4 Beds</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-bath text-accent mr-2"></i>
+                            <span>3 Baths</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-ruler-combined text-accent mr-2"></i>
+                            <span>2,800 sqft</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="#" class="text-primary font-semibold">View Details</a>
+                        <button class="bg-primary text-white px-4 py-2 rounded text-sm">Schedule Tour</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Property Card 2 -->
+            <div class="property-card bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                         alt="Downtown Apartment" class="w-full h-56 object-cover">
+                    <div class="absolute top-4 right-4 bg-white rounded-full p-2 shadow">
+                        <i class="far fa-heart text-primary"></i>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-primary">Downtown Apartment</h3>
+                        <span class="text-xl font-bold text-primary">$425,000</span>
+                    </div>
+                    <p class="text-gray-600 mb-4"><i class="fas fa-map-marker-alt text-accent mr-2"></i> 456 Main St, Chicago</p>
+                    <div class="flex justify-between border-t border-b border-gray-200 py-4 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-bed text-accent mr-2"></i>
+                            <span>2 Beds</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-bath text-accent mr-2"></i>
+                            <span>2 Baths</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-ruler-combined text-accent mr-2"></i>
+                            <span>1,200 sqft</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="#" class="text-primary font-semibold">View Details</a>
+                        <button class="bg-primary text-white px-4 py-2 rounded text-sm">Schedule Tour</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Property Card 3 -->
+            <div class="property-card bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                         alt="Waterfront House" class="w-full h-56 object-cover">
+                    <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded">New</div>
+                    <div class="absolute top-4 right-4 bg-white rounded-full p-2 shadow">
+                        <i class="far fa-heart text-primary"></i>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-primary">Waterfront House</h3>
+                        <span class="text-xl font-bold text-primary">$1,250,000</span>
+                    </div>
+                    <p class="text-gray-600 mb-4"><i class="fas fa-map-marker-alt text-accent mr-2"></i> 789 Beach Blvd, Miami</p>
+                    <div class="flex justify-between border-t border-b border-gray-200 py-4 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-bed text-accent mr-2"></i>
+                            <span>5 Beds</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-bath text-accent mr-2"></i>
+                            <span>4 Baths</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-ruler-combined text-accent mr-2"></i>
+                            <span>3,500 sqft</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="#" class="text-primary font-semibold">View Details</a>
+                        <button class="bg-primary text-white px-4 py-2 rounded text-sm">Schedule Tour</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Detail & Gallery Section -->
+    <section class="bg-gray-100 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-primary text-center mb-12">Property Details</h2>
+            
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <!-- Gallery -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+                    <div class="md:col-span-2">
+                        <img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Main property image" class="gallery-image w-full rounded-lg">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Property interior" class="h-48 object-cover w-full rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1567496898669-ee935f5f647a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1171&q=80" 
+                             alt="Property kitchen" class="h-48 object-cover w-full rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Property bathroom" class="h-48 object-cover w-full rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1174&q=80" 
+                             alt="Property exterior" class="h-48 object-cover w-full rounded-lg">
+                    </div>
+                </div>
+                
+                <!-- Details -->
+                <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2">
+                        <h3 class="text-2xl font-bold text-primary mb-4">Waterfront Luxury House</h3>
+                        <p class="text-gray-600 mb-6"><i class="fas fa-map-marker-alt text-accent mr-2"></i> 789 Beach Blvd, Miami, FL 33139</p>
+                        
+                        <div class="flex flex-wrap gap-4 mb-6">
+                            <div class="bg-gray-100 px-4 py-2 rounded-lg flex items-center">
+                                <i class="fas fa-bed text-accent mr-2"></i>
+                                <span>5 Bedrooms</span>
+                            </div>
+                            <div class="bg-gray-100 px-4 py-2 rounded-lg flex items-center">
+                                <i class="fas fa-bath text-accent mr-2"></i>
+                                <span>4 Bathrooms</span>
+                            </div>
+                            <div class="bg-gray-100 px-4 py-2 rounded-lg flex items-center">
+                                <i class="fas fa-ruler-combined text-accent mr-2"></i>
+                                <span>3,500 sqft</span>
+                            </div>
+                            <div class="bg-gray-100 px-4 py-2 rounded-lg flex items-center">
+                                <i class="fas fa-car text-accent mr-2"></i>
+                                <span>2 Garages</span>
+                            </div>
+                        </div>
+                        
+                        <h4 class="text-xl font-semibold text-primary mb-4">Description</h4>
+                        <p class="text-gray-700 mb-6">
+                            This stunning waterfront property offers breathtaking views of the ocean from multiple balconies. 
+                            The open floor plan features high ceilings, marble floors, and floor-to-ceiling windows that flood the space with natural light. 
+                            The gourmet kitchen includes top-of-the-line appliances and a large island perfect for entertaining.
+                        </p>
+                        
+                        <h4 class="text-xl font-semibold text-primary mb-4">Features</h4>
+                        <ul class="grid grid-cols-2 gap-3 text-gray-700 mb-6">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Ocean View</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Swimming Pool</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Home Theater</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Smart Home System</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Private Dock</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Wine Cellar</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Map & Agent -->
+                    <div class="space-y-6">
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-primary mb-4">Location</h4>
+                            <div class="h-64 bg-gray-300 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-map-marked-alt text-4xl text-primary"></i>
+                            </div>
+                            <p class="mt-4 text-gray-600">Close to downtown, beaches, and shopping centers</p>
+                        </div>
+                        
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <h4 class="text-xl font-semibold text-primary mb-4">Contact Agent</h4>
+                            <div class="flex items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" 
+                                     alt="Agent" class="w-16 h-16 rounded-full object-cover mr-4">
+                                <div>
+                                    <h5 class="font-bold">Michael Johnson</h5>
+                                    <p class="text-gray-600">Senior Real Estate Agent</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone text-accent mr-2"></i>
+                                    <span>(555) 123-4567</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope text-accent mr-2"></i>
+                                    <span>michael@luxuryestates.com</span>
+                                </div>
+                            </div>
+                            <button class="w-full bg-primary text-white py-3 rounded-lg mt-4 font-semibold">Contact Agent</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mortgage Calculator -->
+    <section class="container mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold text-primary text-center mb-12">Mortgage Calculator</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-xl font-semibold text-primary mb-6">Calculate Your Payment</h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Home Price</label>
+                        <input type="range" min="100000" max="2000000" step="50000" value="750000" class="w-full">
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>$100,000</span>
+                            <span id="homePriceValue">$750,000</span>
+                            <span>$2,000,000</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Down Payment</label>
+                        <input type="range" min="0" max="50" value="20" class="w-full">
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>0%</span>
+                            <span id="downPaymentValue">20%</span>
+                            <span>50%</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Loan Term</label>
+                        <select class="w-full p-3 border border-gray-300 rounded">
+                            <option>30 years</option>
+                            <option>20 years</option>
+                            <option>15 years</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Interest Rate</label>
+                        <input type="range" min="1" max="10" step="0.1" value="5.5" class="w-full">
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>1%</span>
+                            <span id="interestRateValue">5.5%</span>
+                            <span>10%</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold mt-6">Calculate</button>
+                </div>
+            </div>
+            
+            <div class="bg-gray-100 p-6 rounded-lg flex flex-col justify-center">
+                <h3 class="text-xl font-semibold text-primary mb-6">Your Monthly Payment</h3>
+                
+                <div class="text-center py-8" id="mortgageResults">
+                    <div class="text-4xl font-bold text-primary mb-2">$3,402</div>
+                    <p class="text-gray-600">per month</p>
+                    
+                    <div class="mt-8 text-left space-y-3">
+                        <div class="flex justify-between">
+                            <span>Principal & Interest</span>
+                            <span class="font-semibold">$3,042</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Property Taxes</span>
+                            <span class="font-semibold">$250</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Home Insurance</span>
+                            <span class="font-semibold">$110</span>
+                        </div>
+                        <div class="flex justify-between border-t border-gray-300 pt-3 mt-3">
+                            <span class="font-semibold">Total Monthly Payment</span>
+                            <span class="font-semibold text-primary">$3,402</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center py-8" id="mortgagePlaceholder">
+                    <i class="fas fa-calculator text-5xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600">Enter your details to calculate your monthly payment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="bg-secondary py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-white text-center mb-12">Schedule a Viewing</h2>
+            
+            <div class="bg-white rounded-lg shadow-lg p-8 max-w-3xl mx-auto">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" class="w-full p-3 border border-gray-300 rounded" placeholder="Your name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" class="w-full p-3 border border-gray-300 rounded" placeholder="Your email">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" class="w-full p-3 border border-gray-300 rounded" placeholder="Your phone">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Property Interest</label>
+                        <select class="w-full p-3 border border-gray-300 rounded">
+                            <option>Waterfront Luxury House</option>
+                            <option>Modern Luxury Villa</option>
+                            <option>Downtown Apartment</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Viewing Date</label>
+                        <input type="date" class="w-full p-3 border border-gray-300 rounded">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                        <textarea rows="4" class="w-full p-3 border border-gray-300 rounded" placeholder="Any specific requests or questions"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold">Request Viewing</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-home text-accent text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">LuxuryEstates</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Finding your dream home has never been easier. Browse thousands of properties and connect with expert agents.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Buy a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Rent a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Sell a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Find Agents</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-accent mr-3 mt-1"></i>
+                            <span class="text-gray-400">123 Real Estate Ave, Miami, FL 33139</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-accent mr-3"></i>
+                            <span class="text-gray-400">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-accent mr-3"></i>
+                            <span class="text-gray-400">info@luxuryestates.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for property updates and real estate news.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 w-full rounded-l">
+                        <button class="bg-accent text-primary px-4 py-2 rounded-r font-semibold">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 LuxuryEstates. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update slider values
+            const homePriceSlider = document.querySelector('input[type="range"][min="100000"]');
+            const downPaymentSlider = document.querySelector('input[type="range"][min="0"][max="50"]');
+            const interestRateSlider = document.querySelector('input[type="range"][min="1"][max="10"][step="0.1"]');
+            
+            homePriceSlider.addEventListener('input', function() {
+                document.getElementById('homePriceValue').textContent = '$' + Number(this.value).toLocaleString();
+            });
+            
+            downPaymentSlider.addEventListener('input', function() {
+                document.getElementById('downPaymentValue').textContent = this.value + '%';
+            });
+            
+            interestRateSlider.addEventListener('input', function() {
+                document.getElementById('interestRateValue').textContent = this.value + '%';
+            });
+            
+            // Mortgage calculator button
+            const calcButton = document.querySelector('.bg-primary.py-3.rounded-lg');
+            calcButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('mortgagePlaceholder').style.display = 'none';
+                document.getElementById('mortgageResults').style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>

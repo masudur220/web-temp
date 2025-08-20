@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsHub - Breaking News & Latest Updates</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#ef4444',
+                        dark: '#1f2937',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .breaking-news-ticker {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: ticker-scroll 30s linear infinite;
+        }
+        
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .article-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .comment-avatar {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .ad-placeholder {
+            background: repeating-linear-gradient(
+                45deg,
+                #f8fafc,
+                #f8fafc 10px,
+                #e2e8f0 10px,
+                #e2e8f0 20px
+            );
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <!-- Top bar with logo and user actions -->
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-2">
+                    <button class="md:hidden text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div class="text-2xl font-bold text-primary">NewsHub</div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="#" class="hover:text-primary font-medium">Home</a>
+                        <a href="#" class="hover:text-primary font-medium">Politics</a>
+                        <a href="#" class="hover:text-primary font-medium">Technology</a>
+                        <a href="#" class="hover:text-primary font-medium">Business</a>
+                        <a href="#" class="hover:text-primary font-medium">Sports</a>
+                    </nav>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-primary">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="bg-primary text-white px-4 py-2 rounded-md hover:bg-blue-600">Subscribe</button>
+                </div>
+            </div>
+            
+            <!-- Breaking news ticker -->
+            <div class="bg-secondary text-white py-2 px-4 rounded-md mb-4 breaking-news-ticker">
+                <div class="flex">
+                    <span class="font-bold mr-4 whitespace-nowrap">BREAKING:</span>
+                    <div class="ticker-content">
+                        Major climate agreement reached at international summit • New economic data shows market growth • Scientists discover potential breakthrough in renewable energy • Local elections yield surprising results • Sports team makes historic comeback victory
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Main articles section -->
+            <div class="w-full lg:w-8/12">
+                <!-- Featured article -->
+                <article class="mb-12 bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://picsum.photos/800/400?news=1" alt="Featured news" class="w-full h-64 object-cover">
+                        <div class="absolute bottom-0 left-0 bg-gradient-to-t from-black to-transparent w-full h-32"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-secondary text-white text-sm font-medium px-3 py-1 rounded-full">Politics</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h1 class="text-3xl font-bold mb-4">Global Leaders Reach Agreement on Climate Change Initiative</h1>
+                        <p class="text-gray-600 mb-4">World leaders have agreed on a comprehensive plan to reduce carbon emissions by 45% over the next decade, marking a significant milestone in international climate negotiations.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img src="https://i.pravatar.cc/40?img=12" alt="Author" class="rounded-full mr-3">
+                                <div>
+                                    <p class="font-medium">Sarah Johnson</p>
+                                    <p class="text-sm text-gray-500">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-4">
+                                <button class="text-gray-500 hover:text-primary"><i class="far fa-bookmark"></i></button>
+                                <button class="text-gray-500 hover:text-primary"><i class="far fa-share-square"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article detail with multimedia -->
+                <article class="mb-12 bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <h2 class="text-2xl font-bold mb-4">In-Depth Analysis: The Impact of New Climate Policies</h2>
+                        
+                        <div class="flex items-center mb-6">
+                            <img src="https://i.pravatar.cc/40?img=12" alt="Author" class="rounded-full mr-3">
+                            <div>
+                                <p class="font-medium">Sarah Johnson</p>
+                                <p class="text-sm text-gray-500">Senior Environmental Correspondent | Posted 2 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="prose max-w-none mb-6">
+                            <p class="mb-4">The newly announced climate agreement represents a turning point in global environmental policy. After weeks of intense negotiation, delegates from over 190 countries have committed to unprecedented emission reduction targets.</p>
+                            
+                            <p class="mb-4">The comprehensive plan includes provisions for transitioning to renewable energy sources, investing in green infrastructure, and establishing carbon pricing mechanisms across participating nations.</p>
+                            
+                            <blockquote class="border-l-4 border-primary pl-4 italic my-6">
+                                "This agreement marks the most significant step forward in our collective effort to combat climate change. The commitments made here will shape environmental policy for generations to come."
+                                <footer class="mt-2 text-sm not-italic font-medium">— Conference Chairperson</footer>
+                            </blockquote>
+                            
+                            <p class="mb-4">Economic analysts are already predicting a surge in green technology investments, with renewable energy stocks climbing sharply following the announcement.</p>
+                        </div>
+                        
+                        <!-- Multimedia embed -->
+                        <div class="mb-6">
+                            <div class="bg-gray-200 h-64 flex items-center justify-center rounded-lg">
+                                <div class="text-center">
+                                    <i class="fas fa-play-circle text-5xl text-primary mb-2"></i>
+                                    <p class="font-medium">Video: Press Conference on Climate Agreement</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">World leaders address the media following the historic climate agreement.</p>
+                        </div>
+                        
+                        <div class="prose max-w-none">
+                            <p class="mb-4">Implementation of the agreement will begin in phases, with developed nations taking the lead in adopting new standards by next year. Developing nations will receive financial and technological support to meet their targets within the established timeframe.</p>
+                            
+                            <p class="mb-4">Environmental groups have largely praised the agreement, though some express concern that the measures may not go far enough to limit global warming to 1.5 degrees Celsius above pre-industrial levels, as recommended by climate scientists.</p>
+                        </div>
+                        
+                        <!-- Tags -->
+                        <div class="flex flex-wrap gap-2 mt-8 pt-6 border-t border-gray-100">
+                            <span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded">Climate Change</span>
+                            <span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded">Environment</span>
+                            <span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded">Politics</span>
+                            <span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded">International</span>
+                        </div>
+                        
+                        <!-- Social sharing -->
+                        <div class="flex space-x-4 mt-6 pt-6 border-t border-gray-100">
+                            <button class="flex items-center text-gray-600 hover:text-primary">
+                                <i class="far fa-thumbs-up mr-2"></i> 243
+                            </button>
+                            <button class="flex items-center text-gray-600 hover:text-primary">
+                                <i class="far fa-comment mr-2"></i> 47
+                            </button>
+                            <button class="flex items-center text-gray-600 hover:text-primary">
+                                <i class="far fa-bookmark mr-2"></i> Save
+                            </button>
+                            <div class="flex space-x-3 ml-auto">
+                                <button class="text-gray-500 hover:text-blue-600"><i class="fab fa-twitter"></i></button>
+                                <button class="text-gray-500 hover:text-blue-800"><i class="fab fa-facebook"></i></button>
+                                <button class="text-gray-500 hover:text-blue-700"><i class="fab fa-linkedin"></i></button>
+                                <button class="text-gray-500 hover:text-red-600"><i class="fab fa-pinterest"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Author info -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                    <h3 class="text-xl font-bold mb-4">About the Author</h3>
+                    <div class="flex items-start">
+                        <img src="https://i.pravatar.cc/80?img=12" alt="Author" class="rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Sarah Johnson</h4>
+                            <p class="text-primary text-sm mb-2">Senior Environmental Correspondent</p>
+                            <p class="text-gray-600 mb-3">Sarah has been reporting on environmental issues and climate policy for over 15 years. She has won several awards for her investigative journalism and holds a degree in Environmental Science.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="text-gray-500 hover:text-blue-600"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-gray-500 hover:text-blue-800"><i class="fab fa-facebook"></i></a>
+                                <a href="#" class="text-gray-500 hover:text-blue-700"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-gray-500 hover:text-red-600"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comment area -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-6">Comments (47)</h3>
+                    
+                    <!-- Comment form -->
+                    <div class="mb-8">
+                        <textarea placeholder="Join the discussion..." class="w-full border border-gray-300 rounded-lg p-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        <div class="flex justify-between items-center mt-3">
+                            <div class="flex space-x-2">
+                                <button class="text-gray-500 hover:text-gray-700"><i class="far fa-smile"></i></button>
+                                <button class="text-gray-500 hover:text-gray-700"><i class="fas fa-image"></i></button>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-md hover:bg-blue-600">Post Comment</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Comment list -->
+                    <div class="space-y-6">
+                        <!-- Comment 1 -->
+                        <div class="flex">
+                            <img src="https://i.pravatar.cc/50?img=8" alt="User" class="rounded-full comment-avatar mr-4">
+                            <div class="flex-1">
+                                <div class="bg-gray-100 rounded-lg p-4">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h4 class="font-bold">Michael Thompson</h4>
+                                        <span class="text-sm text-gray-500">45 min ago</span>
+                                    </div>
+                                    <p class="text-gray-700">This is a significant step forward, but I'm concerned about enforcement mechanisms. How will compliance be monitored?</p>
+                                </div>
+                                <div class="flex items-center space-x-4 mt-2 ml-4">
+                                    <button class="text-sm text-gray-500 hover:text-primary"><i class="far fa-thumbs-up"></i> 12</button>
+                                    <button class="text-sm text-gray-500 hover:text-primary"><i class="far fa-thumbs-down"></i> 2</button>
+                                    <button class="text-sm text-gray-500 hover:text-primary">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Comment 2 -->
+                        <div class="flex">
+                            <img src="https://i.pravatar.cc/50?img=44" alt="User" class="rounded-full comment-avatar mr-4">
+                            <div class="flex-1">
+                                <div class="bg-gray-100 rounded-lg p-4">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h4 class="font-bold">Lisa Chen</h4>
+                                        <span class="text-sm text-gray-500">1 hour ago</span>
+                                    </div>
+                                    <p class="text-gray-700">Finally! It's encouraging to see world leaders taking concrete action. The provisions for supporting developing nations are particularly important for global equity.</p>
+                                </div>
+                                <div class="flex items-center space-x-4 mt-2 ml-4">
+                                    <button class="text-sm text-gray-500 hover:text-primary"><i class="far fa-thumbs-up"></i> 28</button>
+                                    <button class="text-sm text-gray-500 hover:text-primary"><i class="far fa-thumbs-down"></i> 1</button>
+                                    <button class="text-sm text-gray-500 hover:text-primary">Reply</button>
+                                </div>
+                                
+                                <!-- Nested comment -->
+                                <div class="flex mt-4">
+                                    <img src="https://i.pravatar.cc/50?img=32" alt="User" class="rounded-full comment-avatar mr-4">
+                                    <div class="flex-1">
+                                        <div class="bg-gray-100 rounded-lg p-4">
+                                            <div class="flex justify-between items-center mb-2">
+                                                <h4 class="font-bold">David Miller</h4>
+                                                <span class="text-sm text-gray-500">30 min ago</span>
+                                            </div>
+                                            <p class="text-gray-700">I agree, Lisa. The financial support mechanisms will be crucial for ensuring all nations can participate meaningfully.</p>
+                                        </div>
+                                        <div class="flex items-center space-x-4 mt-2 ml-4">
+                                            <button class="text-sm text-gray-500 hover:text-primary"><i class="far fa-thumbs-up"></i> 5</button>
+                                            <button class="text-sm text-gray-500 hover:text-primary"><i class="far fa-thumbs-down"></i> 0</button>
+                                            <button class="text-sm text-gray-500 hover:text-primary">Reply</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Comment 3 -->
+                        <div class="flex">
+                            <img src="https://i.pravatar.cc/50?img=23" alt="User" class="rounded-full comment-avatar mr-4">
+                            <div class="flex-1">
+                                <div class="bg-gray-100 rounded-lg p-4">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h4 class="font-bold">Robert Williams</h4>
+                                        <span class="text-sm text-gray-500">2 hours ago</span>
+                                    </div>
+                                    <p class="text-gray-700">While this is progress, the targets are still not ambitious enough according to the latest IPCC report. We need more urgent action to avoid the worst impacts.</p>
+                                </div>
+                                <div class="flex items-center space-x-4 mt-2 ml-4">
+                                    <button class="text-sm text-gray-500 hover:text-primary"><i class="far fa-thumbs-up"></i> 15</button>
+                                    <button class="text-sm text-gray-500 hover:text-primary"><i class="far fa-thumbs-down"></i> 3</button>
+                                    <button class="text-sm text-gray-500 hover:text-primary">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="w-full lg:w-4/12">
+                <!-- Search and filters -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                    <h3 class="text-xl font-bold mb-4">Search News</h3>
+                    <div class="relative mb-4">
+                        <input type="text" placeholder="Search for news..." class="w-full border border-gray-300 rounded-lg py-3 px-4 pl-10 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold mb-4 mt-6">Filter by Category</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox text-primary rounded">
+                            <span class="ml-2">Politics</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox text-primary rounded">
+                            <span class="ml-2">Technology</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox text-primary rounded">
+                            <span class="ml-2">Business</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox text-primary rounded">
+                            <span class="ml-2">Sports</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox text-primary rounded">
+                            <span class="ml-2">Entertainment</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="form-checkbox text-primary rounded">
+                            <span class="ml-2">Health</span>
+                        </label>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold mb-4 mt-6">Date Range</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <input type="date" class="border border-gray-300 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <input type="date" class="border border-gray-300 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    
+                    <button class="w-full bg-primary text-white py-3 rounded-lg mt-6 hover:bg-blue-600">Apply Filters</button>
+                </div>
+                
+                <!-- Ad placeholder -->
+                <div class="ad-placeholder rounded-xl shadow-md h-64 mb-8 flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <i class="fas fa-ad text-4xl text-gray-400 mb-2"></i>
+                        <p class="text-gray-500">Advertisement</p>
+                        <p class="text-sm text-gray-400">300x250 Ad Placement</p>
+                    </div>
+                </div>
+                
+                <!-- Trending news -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                    <h3 class="text-xl font-bold mb-4">Trending News</h3>
+                    <div class="space-y-4">
+                        <div class="flex">
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex-shrink-0 overflow-hidden">
+                                <img src="https://picsum.photos/64/64?news=2" alt="Trending news" class="w-full h-full object-cover">
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-sm mb-1">Tech Giant Announces Breakthrough in Quantum Computing</h4>
+                                <p class="text-xs text-gray-500">2,845 views</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex-shrink-0 overflow-hidden">
+                                <img src="https://picsum.photos/64/64?news=3" alt="Trending news" class="w-full h-full object-cover">
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-sm mb-1">Stock Market Reaches All-Time High Amid Economic Recovery</h4>
+                                <p class="text-xs text-gray-500">2,120 views</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex-shrink-0 overflow-hidden">
+                                <img src="https://picsum.photos/64/64?news=4" alt="Trending news" class="w-full h-full object-cover">
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-sm mb-1">National Team Advances to Finals After Dramatic Overtime Win</h4>
+                                <p class="text-xs text-gray-500">1,987 views</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex-shrink-0 overflow-hidden">
+                                <img src="https://picsum.photos/64/64?news=5" alt="Trending news" class="w-full h-full object-cover">
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-sm mb-1">New Study Reveals Health Benefits of Mediterranean Diet</h4>
+                                <p class="text-xs text-gray-500">1,756 views</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Newsletter signup -->
+                <div class="bg-primary rounded-xl shadow-md p-6 mb-8">
+                    <h3 class="text-xl font-bold text-white mb-4">Subscribe to Our Newsletter</h3>
+                    <p class="text-blue-100 mb-4">Stay updated with the latest news delivered directly to your inbox.</p>
+                    <div class="mb-3">
+                        <input type="email" placeholder="Your email address" class="w-full border border-blue-400 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent">
+                    </div>
+                    <button class="w-full bg-white text-primary py-3 rounded-lg font-bold hover:bg-gray-100">Subscribe Now</button>
+                </div>
+                
+                <!-- Another ad placeholder -->
+                <div class="ad-placeholder rounded-xl shadow-md h-96 mb-8 flex items-center justify-center">
+                    <div class="text-center p-4">
+                        <i class="fas fa-ad text-4xl text-gray-400 mb-2"></i>
+                        <p class="text-gray-500">Advertisement</p>
+                        <p class="text-sm text-gray-400">300x600 Ad Placement</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">NewsHub</h3>
+                    <p class="text-gray-400">Delivering accurate and timely news from around the world to your fingertips.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Politics</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Technology</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Business</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Sports</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Entertainment</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Advertise</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-600"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-400"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-red-600"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-purple-600"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <p class="text-gray-400">Download our mobile app:</p>
+                    <div class="flex space-x-2 mt-2">
+                        <button class="bg-gray-700 text-white py-2 px-4 rounded text-sm hover:bg-gray-600">App Store</button>
+                        <button class="bg-gray-700 text-white py-2 px-4 rounded text-sm hover:bg-gray-600">Google Play</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 NewsHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for the breaking news ticker
+        document.addEventListener('DOMContentLoaded', function() {
+            const tickerContent = document.querySelector('.ticker-content');
+            const originalContent = tickerContent.innerHTML;
+            
+            // Duplicate content for seamless looping
+            tickerContent.innerHTML += originalContent;
+        });
+    </script>
+</body>
+</html>

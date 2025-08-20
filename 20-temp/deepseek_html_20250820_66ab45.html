@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Online Learning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .progress-ring {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .lesson-complete-checkbox:checked + span {
+            text-decoration: line-through;
+            color: #10B981;
+        }
+        [aria-current="page"] {
+            background-color: #EDE9FE;
+            color: #4F46E5;
+            border-left: 4px solid #4F46E5;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex-shrink-0 flex items-center">
+                        <span class="text-primary font-bold text-2xl">LearnHub</span>
+                    </a>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#" class="border-b-2 border-primary text-dark inline-flex items-center px-1 pt-1 text-sm font-medium">Courses</a>
+                        <a href="#" class="border-transparent hover:border-gray-300 border-b-2 text-gray-500 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium">Instructors</a>
+                        <a href="#" class="border-transparent hover:border-gray-300 border-b-2 text-gray-500 hover:text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium">Blog</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <button class="relative inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-primary hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i class="fas fa-plus mr-2"></i> New Course
+                        </button>
+                    </div>
+                    <div class="hidden md:ml-4 md:flex-shrink-0 md:flex md:items-center">
+                        <button class="p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i class="fas fa-bell h-6 w-6"></i>
+                        </button>
+                        <div class="ml-3 relative">
+                            <div>
+                                <button class="bg-white rounded-full flex text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                    <span class="sr-only">Open user menu</span>
+                                    <img class="h-8 w-8 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="-mr-2 flex items-center md:hidden">
+                        <button class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                            <span class="sr-only">Open main menu</span>
+                            <i class="fas fa-bars h-6 w-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Main content -->
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar navigation -->
+            <aside class="w-full lg:w-1/4">
+                <div class="bg-white rounded-lg shadow p-6 mb-6">
+                    <h2 class="text-lg font-medium text-dark mb-4">Course Content</h2>
+                    <div class="space-y-2">
+                        <div>
+                            <button class="w-full flex justify-between items-center py-2 px-3 bg-indigo-50 text-primary font-medium rounded-md">
+                                <span>Introduction to Web Development</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="mt-2 space-y-1 pl-4">
+                                <a href="#" class="block py-2 px-3 text-sm rounded-md hover:bg-gray-100 text-gray-700">Welcome to the Course</a>
+                                <a href="#" class="block py-2 px-3 text-sm rounded-md hover:bg-gray-100 text-gray-700">What You'll Learn</a>
+                                <a href="#" class="block py-2 px-3 text-sm rounded-md hover:bg-gray-100 text-gray-700">Setting Up Your Environment</a>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="w-full flex justify-between items-center py-2 px-3 hover:bg-gray-50 text-gray-700 font-medium rounded-md">
+                                <span>HTML Fundamentals</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div>
+                            <button class="w-full flex justify-between items-center py-2 px-3 hover:bg-gray-50 text-gray-700 font-medium rounded-md">
+                                <span>CSS Styling</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div>
+                            <button class="w-full flex justify-between items-center py-2 px-3 hover:bg-gray-50 text-gray-700 font-medium rounded-md">
+                                <span>JavaScript Basics</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-lg font-medium text-dark mb-4">Your Progress</h2>
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="relative">
+                            <svg class="w-32 h-32" viewBox="0 0 36 36">
+                                <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" 
+                                    fill="none" stroke="#eee" stroke-width="3" />
+                                <path class="progress-ring" 
+                                    stroke-dasharray="75, 100" 
+                                    stroke="#4F46E5" 
+                                    stroke-width="3" 
+                                    fill="none" 
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <text x="18" y="20.8" text-anchor="middle" fill="#4F46E5" font-size="8" font-weight="bold">75%</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-gray-600">12 of 16 lessons completed</p>
+                        <button class="mt-4 bg-primary hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md">
+                            Continue Learning
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main content area -->
+            <main class="w-full lg:w-3/4">
+                <!-- Course header -->
+                <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+                    <div class="p-6">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between">
+                            <div>
+                                <h1 class="text-2xl font-bold text-dark">Introduction to Web Development</h1>
+                                <p class="text-gray-600 mt-2">Learn the fundamentals of HTML, CSS, and JavaScript to build modern websites</p>
+                            </div>
+                            <div class="mt-4 md:mt-0">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                    <i class="fas fa-play-circle mr-1"></i> In Progress
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex items-center">
+                            <img class="h-10 w-10 rounded-full" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                            <div class="ml-3">
+                                <p class="text-sm font-medium text-gray-900">Alex Johnson</p>
+                                <p class="text-sm text-gray-500">Web Developer & Instructor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video player -->
+                <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+                    <div class="video-container">
+                        <div class="absolute inset-0 bg-gray-900 flex items-center justify-center">
+                            <div class="text-center">
+                                <button class="bg-primary hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-full flex items-center mx-auto">
+                                    <i class="fas fa-play mr-2"></i> Play Video
+                                </button>
+                                <p class="text-white mt-4">Lesson 3: HTML Document Structure</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h2 class="text-xl font-bold text-dark mb-2">HTML Document Structure</h2>
+                        <p class="text-gray-600">Learn about the basic structure of an HTML document, including the DOCTYPE, html, head, and body elements.</p>
+                    </div>
+                </div>
+
+                <!-- Lesson content -->
+                <div class="bg-white rounded-lg shadow overflow-hidden mb-6">
+                    <div class="p-6">
+                        <h2 class="text-xl font-bold text-dark mb-4">Lesson Content</h2>
+                        <div class="prose max-w-none">
+                            <p>In this lesson, we'll explore the foundational structure of every HTML document. Understanding this structure is essential for building web pages that render correctly across different browsers.</p>
+                            
+                            <h3 class="text-lg font-medium mt-4">Key Concepts:</h3>
+                            <ul class="list-disc pl-5 mt-2">
+                                <li>The DOCTYPE declaration</li>
+                                <li>The HTML element as the root container</li>
+                                <li>Head section for metadata</li>
+                                <li>Body section for visible content</li>
+                            </ul>
+                            
+                            <div class="bg-gray-100 p-4 rounded-md mt-4">
+                                <h4 class="font-medium text-dark">Code Example:</h4>
+                                <pre class="mt-2 text-sm"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;My First Heading&lt;/h1&gt;
+    &lt;p&gt;My first paragraph.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-between">
+                        <button class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                            <i class="fas fa-arrow-left mr-2"></i> Previous Lesson
+                        </button>
+                        <button class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-primary hover:bg-indigo-700">
+                            Next Lesson <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reviews section -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="p-6">
+                        <h2 class="text-xl font-bold text-dark mb-4">Student Reviews</h2>
+                        <div class="space-y-6">
+                            <div class="flex">
+                                <img class="h-10 w-10 rounded-full" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                <div class="ml-4">
+                                    <div class="flex items-center">
+                                        <h4 class="text-sm font-bold">Sarah Williams</h4>
+                                        <span class="ml-2 text-yellow-400">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </span>
+                                    </div>
+                                    <div class="mt-1 text-sm text-gray-600">
+                                        <p>This course is absolutely fantastic! The explanations are clear and the examples are practical. I've learned so much about HTML structure in just one lesson.</p>
+                                    </div>
+                                    <div class="mt-2 text-sm text-gray-500">
+                                        <time datetime="2020-03-16">Mar 16, 2023</time>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <img class="h-10 w-10 rounded-full" src="https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+                                <div class="ml-4">
+                                    <div class="flex items-center">
+                                        <h4 class="text-sm font-bold">Michael Chen</h4>
+                                        <span class="ml-2 text-yellow-400">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </span>
+                                    </div>
+                                    <div class="mt-1 text-sm text-gray-600">
+                                        <p>Great content and well structured. The instructor explains concepts clearly and provides good examples. Would recommend to beginners.</p>
+                                    </div>
+                                    <div class="mt-2 text-sm text-gray-500">
+                                        <time datetime="2020-03-10">Mar 10, 2023</time>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <button class="w-full text-center px-4 py-3 border border-dashed border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                                Load More Reviews
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 tracking-wider uppercase">LearnHub</h3>
+                    <p class="mt-4 text-base text-gray-600">High-quality courses taught by industry experts to help you achieve your learning goals.</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 tracking-wider uppercase">Platform</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-600 hover:text-gray-900">Browse Courses</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-gray-900">Instructor Dashboard</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-gray-900">Mobile Applications</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 tracking-wider uppercase">Company</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-600 hover:text-gray-900">About</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-gray-900">Careers</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-gray-900">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 tracking-wider uppercase">Connect</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-600 hover:text-gray-900">Facebook</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-gray-900">Twitter</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-gray-900">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-200 pt-8 md:flex md:items-center md:justify-between">
+                <div class="flex space-x-6 md:order-2">
+                    <a href="#" class="text-gray-400 hover:text-gray-500">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-500">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-500">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-500">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-500">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+                <p class="mt-8 text-base text-gray-400 md:mt-0 md:order-1">&copy; 2023 LearnHub, Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactivity for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle sidebar sections
+            const sectionButtons = document.querySelectorAll('aside button');
+            sectionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    if (content && content.classList.contains('hidden')) {
+                        content.classList.remove('hidden');
+                        button.querySelector('i').classList.replace('fa-chevron-right', 'fa-chevron-down');
+                    } else if (content) {
+                        content.classList.add('hidden');
+                        button.querySelector('i').classList.replace('fa-chevron-down', 'fa-chevron-right');
+                    }
+                });
+            });
+
+            // Video play button
+            const playButton = document.querySelector('.video-container button');
+            if (playButton) {
+                playButton.addEventListener('click', function() {
+                    this.parentElement.style.display = 'none';
+                    // In a real implementation, this would trigger the actual video
+                    alert('Video would start playing now');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogSphere - Modern Blog Template</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Animation for hero section */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-indigo-600">BlogSphere</a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-indigo-600 transition">Home</a>
+                <a href="#" class="text-gray-700 hover:text-indigo-600 transition">Categories</a>
+                <a href="#" class="text-gray-700 hover:text-indigo-600 transition">Tags</a>
+                <a href="#" class="text-gray-700 hover:text-indigo-600 transition">About</a>
+                <a href="#" class="text-gray-700 hover:text-indigo-600 transition">Contact</a>
+            </nav>
+            
+            <!-- Search Bar -->
+            <div class="hidden md:flex items-center">
+                <div class="relative">
+                    <input type="text" placeholder="Search..." class="bg-gray-100 px-4 py-2 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300 w-40 lg:w-56">
+                    <button class="absolute right-3 top-2 text-gray-500">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile menu button -->
+            <button class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section (Featured Post) -->
+        <section class="mb-16 rounded-2xl overflow-hidden bg-gradient-to-r from-indigo-500 to-purple-600 text-white animate-on-scroll">
+            <div class="container mx-auto px-4 py-16 md:py-24">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-12 floating">
+                        <span class="bg-white/20 text-xs uppercase px-3 py-1 rounded-full">Featured Article</span>
+                        <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-6">The Future of Web Development in 2023</h1>
+                        <p class="text-lg mb-6 opacity-90">Exploring the latest trends and technologies that are shaping the future of web development and how they can benefit your projects.</p>
+                        <div class="flex items-center space-x-4 mb-6">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Author" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-medium">Alex Morgan</p>
+                                <p class="text-sm opacity-80">May 15, 2023 · 8 min read</p>
+                            </div>
+                        </div>
+                        <a href="#" class="inline-block bg-white text-indigo-600 font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition">Read Article</a>
+                    </div>
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Featured Post" class="rounded-xl shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Articles Section -->
+            <div class="lg:w-8/12">
+                <!-- Category & Tag Filters -->
+                <div class="mb-8 bg-white p-6 rounded-xl shadow-sm animate-on-scroll">
+                    <div class="flex flex-wrap gap-3">
+                        <button class="bg-indigo-100 text-indigo-600 px-4 py-2 rounded-full text-sm font-medium">All Topics</button>
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm font-medium">Technology</button>
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm font-medium">Design</button>
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm font-medium">Development</button>
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm font-medium">Business</button>
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm font-medium">Productivity</button>
+                    </div>
+                </div>
+
+                <!-- Article List -->
+                <div class="space-y-8">
+                    <!-- Article 1 -->
+                    <article class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 animate-on-scroll">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-medium px-2 py-1 bg-indigo-100 text-indigo-600 rounded-full">Technology</span>
+                                <span class="text-sm text-gray-500">May 12, 2023</span>
+                            </div>
+                            <h2 class="text-xl md:text-2xl font-bold mb-3"><a href="#" class="hover:text-indigo-600 transition">Getting Started with React Server Components</a></h2>
+                            <p class="text-gray-600 mb-4">Learn how to use React Server Components to improve performance and reduce bundle size in your React applications.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Author" class="w-8 h-8 rounded-full">
+                                    <span class="text-sm font-medium">Sarah Johnson</span>
+                                </div>
+                                <span class="text-sm text-gray-500">6 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 2 -->
+                    <article class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 animate-on-scroll">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-medium px-2 py-1 bg-green-100 text-green-600 rounded-full">Design</span>
+                                <span class="text-sm text-gray-500">May 10, 2023</span>
+                            </div>
+                            <h2 class="text-xl md:text-2xl font-bold mb-3"><a href="#" class="hover:text-indigo-600 transition">Minimalist Design Principles for Modern Websites</a></h2>
+                            <p class="text-gray-600 mb-4">Discover how minimalist design can improve user experience and conversion rates on your website.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Author" class="w-8 h-8 rounded-full">
+                                    <span class="text-sm font-medium">Michael Chen</span>
+                                </div>
+                                <span class="text-sm text-gray-500">9 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Article 3 -->
+                    <article class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 animate-on-scroll">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-medium px-2 py-1 bg-blue-100 text-blue-600 rounded-full">Development</span>
+                                <span class="text-sm text-gray-500">May 8, 2023</span>
+                            </div>
+                            <h2 class="text-xl md:text-2xl font-bold mb-3"><a href="#" class="hover:text-indigo-600 transition">Building Scalable APIs with GraphQL and Node.js</a></h2>
+                            <p class="text-gray-600 mb-4">A comprehensive guide to building efficient and scalable APIs using GraphQL and Node.js for your next project.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Author" class="w-8 h-8 rounded-full">
+                                    <span class="text-sm font-medium">Jessica Williams</span>
+                                </div>
+                                <span class="text-sm text-gray-500">11 min read</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Pagination -->
+                <div class="mt-12 flex justify-center animate-on-scroll">
+                    <nav class="flex items-center space-x-2">
+                        <a href="#" class="px-3 py-2 rounded-lg bg-indigo-600 text-white font-medium">1</a>
+                        <a href="#" class="px-3 py-2 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200">2</a>
+                        <a href="#" class="px-3 py-2 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200">3</a>
+                        <a href="#" class="px-3 py-2 rounded-lg bg-gray-100 text-gray-700 font-medium hover:bg-gray-200">Next &raquo;</a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="lg:w-4/12 space-y-8">
+                <!-- Search Widget -->
+                <div class="bg-white p-6 rounded-xl shadow-sm animate-on-scroll">
+                    <h3 class="font-bold text-lg mb-4">Search</h3>
+                    <div class="relative">
+                        <input type="text" placeholder="Search articles..." class="w-full bg-gray-100 px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                        <button class="absolute right-3 top-3 text-gray-500">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Author Bio -->
+                <div class="bg-white p-6 rounded-xl shadow-sm text-center animate-on-scroll">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Author" class="w-24 h-24 rounded-full mx-auto mb-4">
+                    <h3 class="font-bold text-lg">Alex Morgan</h3>
+                    <p class="text-gray-600 text-sm mb-4">Senior Web Developer & Content Creator</p>
+                    <p class="text-gray-700 mb-4">I write about web development, JavaScript frameworks, and productivity tips for developers.</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="text-gray-500 hover:text-indigo-600"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-indigo-600"><i class="fab fa-github"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-indigo-600"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-indigo-600"><i class="fab fa-dev"></i></a>
+                    </div>
+                </div>
+
+                <!-- Related Posts -->
+                <div class="bg-white p-6 rounded-xl shadow-sm animate-on-scroll">
+                    <h3 class="font-bold text-lg mb-4">Related Posts</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex-shrink-0 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Related post" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm"><a href="#" class="hover:text-indigo-600">Next.js 13 Features You Need to Know</a></h4>
+                                <p class="text-xs text-gray-500">May 5, 2023</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex-shrink-0 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=464&q=80" alt="Related post" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm"><a href="#" class="hover:text-indigo-600">JavaScript Performance Optimization Tips</a></h4>
+                                <p class="text-xs text-gray-500">Apr 28, 2023</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-16 h-16 bg-gray-200 rounded-lg flex-shrink-0 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Related post" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm"><a href="#" class="hover:text-indigo-600">CSS Grid vs Flexbox: When to Use Which</a></h4>
+                                <p class="text-xs text-gray-500">Apr 22, 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-600 p-6 rounded-xl text-white animate-on-scroll">
+                    <h3 class="font-bold text-lg mb-4">Subscribe to Newsletter</h3>
+                    <p class="text-sm mb-4 opacity-90">Get the latest posts delivered right to your inbox.</p>
+                    <form>
+                        <input type="email" placeholder="Your email address" class="w-full bg-white/20 px-4 py-3 rounded-lg placeholder:text-white/70 focus:outline-none focus:ring-2 focus:ring-white mb-3">
+                        <button type="submit" class="w-full bg-white text-indigo-600 font-semibold px-4 py-3 rounded-lg hover:bg-gray-100 transition">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-bold mb-4">BlogSphere</h4>
+                    <p class="text-gray-400">A modern blog platform sharing insights on web development, design, and technology.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Categories</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Technology</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Design</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Business</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-github"></i></a>
+                    </div>
+                    <p class="text-gray-400">© 2023 BlogSphere. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button id="scrollToTop" class="fixed bottom-6 right-6 bg-indigo-600 text-white p-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend);
+            };
+            
+            const displayScrollElement = (element) => {
+                element.classList.add('is-visible');
+            };
+            
+            const hideScrollElement = (element) => {
+                element.classList.remove('is-visible');
+            };
+            
+            const handleScrollAnimation = () => {
+                scrollElements.forEach((el) => {
+                    if (elementInView(el, 1.2)) {
+                        displayScrollElement(el);
+                    } else {
+                        hideScrollElement(el);
+                    }
+                });
+            };
+            
+            window.addEventListener('scroll', () => {
+                handleScrollAnimation();
+                
+                // Scroll to top button
+                const scrollToTopBtn = document.getElementById('scrollToTop');
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0');
+                    scrollToTopBtn.classList.add('opacity-100');
+                } else {
+                    scrollToTopBtn.classList.remove('opacity-100');
+                    scrollToTopBtn.classList.add('opacity-0');
+                }
+            });
+            
+            // Initial check on page load
+            handleScrollAnimation();
+            
+            // Scroll to top functionality
+            document.getElementById('scrollToTop').addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

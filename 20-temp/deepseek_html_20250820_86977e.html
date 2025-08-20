@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Adventures | Explore the World</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#f97316',
+                        dark: '#0f172a',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .package-card {
+            transition: transform 0.3s ease;
+        }
+        .package-card:hover {
+            transform: translateY(-5px);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(4, 100px);
+            gap: 1rem;
+        }
+        .gallery-item:nth-child(1) {
+            grid-column: 1 / 7;
+            grid-row: 1 / 3;
+        }
+        .gallery-item:nth-child(2) {
+            grid-column: 7 / 10;
+            grid-row: 1 / 2;
+        }
+        .gallery-item:nth-child(3) {
+            grid-column: 10 / 13;
+            grid-row: 1 / 2;
+        }
+        .gallery-item:nth-child(4) {
+            grid-column: 1 / 4;
+            grid-row: 3 / 5;
+        }
+        .gallery-item:nth-child(5) {
+            grid-column: 4 / 7;
+            grid-row: 3 / 4;
+        }
+        .gallery-item:nth-child(6) {
+            grid-column: 7 / 13;
+            grid-row: 2 / 5;
+        }
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-rows: repeat(6, 150px);
+            }
+            .gallery-item:nth-child(n) {
+                grid-column: 1 / 13;
+            }
+            .gallery-item:nth-child(1) {
+                grid-row: 1 / 3;
+            }
+            .gallery-item:nth-child(2) {
+                grid-row: 3 / 4;
+            }
+            .gallery-item:nth-child(3) {
+                grid-row: 4 / 5;
+            }
+            .gallery-item:nth-child(4) {
+                grid-row: 5 / 7;
+            }
+            .gallery-item:nth-child(5) {
+                grid-row: 7 / 8;
+            }
+            .gallery-item:nth-child(6) {
+                grid-row: 8 / 10;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-light text-dark">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <span class="text-primary text-2xl font-bold">Wanderlust</span>
+                    <span class="text-secondary text-2xl font-bold">Adventures</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-10">
+                    <a href="#destinations" class="hover:text-primary transition">Destinations</a>
+                    <a href="#packages" class="hover:text-primary transition">Packages</a>
+                    <a href="#reviews" class="hover:text-primary transition">Reviews</a>
+                    <a href="#blog" class="hover:text-primary transition">Blog</a>
+                    <a href="#contact" class="hover:text-primary transition">Contact</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-dark">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pt-2 pb-4">
+            <a href="#destinations" class="block py-2 hover:text-primary">Destinations</a>
+            <a href="#packages" class="block py-2 hover:text-primary">Packages</a>
+            <a href="#reviews" class="block py-2 hover:text-primary">Reviews</a>
+            <a href="#blog" class="block py-2 hover:text-primary">Blog</a>
+            <a href="#contact" class="block py-2 hover:text-primary">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Parallax -->
+    <section class="parallax h-screen flex items-center justify-center" style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');">
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        <div class="text-center text-white z-10 px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Discover the Beauty of Our World</h1>
+            <p class="text-xl md:text-2xl mb-8">Explore breathtaking destinations with our expertly crafted tours</p>
+            <a href="#packages" class="bg-primary hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105 inline-block">
+                Explore Tours
+            </a>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section id="destinations" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Featured Destinations</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Destination 1 -->
+                <div class="rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Swiss Alps</h3>
+                        <p class="text-gray-600">Experience the majestic beauty of the Alps with our guided mountain tours.</p>
+                        <a href="#" class="inline-block mt-4 text-primary font-semibold">Explore <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Destination 2 -->
+                <div class="rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1537984822447-72f5f2450b61?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Bali Beaches</h3>
+                        <p class="text-gray-600">Relax on pristine beaches and immerse yourself in Balinese culture.</p>
+                        <a href="#" class="inline-block mt-4 text-primary font-semibold">Explore <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Destination 3 -->
+                <div class="rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Santorini</h3>
+                        <p class="text-gray-600">Discover the iconic white and blue architecture of this Greek paradise.</p>
+                        <a href="#" class="inline-block mt-4 text-primary font-semibold">Explore <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Packages -->
+    <section id="packages" class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Popular Tour Packages</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">Choose from our carefully curated selection of tours designed to provide unforgettable experiences.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Package 1 -->
+                <div class="package-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="h-56 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1596443970790-6a7bd508f5ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-primary text-white text-sm font-semibold px-3 py-1 rounded-full">7 Days</span>
+                            <span class="text-2xl font-bold text-primary">$1,299</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">European Capitals Explorer</h3>
+                        <p class="text-gray-600 mb-4">Visit Paris, Rome, and Amsterdam in one incredible tour.</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600">4.5 (128 reviews)</span>
+                        </div>
+                        <a href="#" class="block w-full bg-secondary hover:bg-orange-600 text-white text-center font-bold py-3 px-4 rounded transition">View Details</a>
+                    </div>
+                </div>
+                
+                <!-- Package 2 -->
+                <div class="package-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="h-56 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-primary text-white text-sm font-semibold px-3 py-1 rounded-full">10 Days</span>
+                            <span class="text-2xl font-bold text-primary">$2,499</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Asian Cultural Journey</h3>
+                        <p class="text-gray-600 mb-4">Explore the rich cultures of Japan, Thailand, and Vietnam.</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600">4.9 (95 reviews)</span>
+                        </div>
+                        <a href="#" class="block w-full bg-secondary hover:bg-orange-600 text-white text-center font-bold py-3 px-4 rounded transition">View Details</a>
+                    </div>
+                </div>
+                
+                <!-- Package 3 -->
+                <div class="package-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <div class="h-56 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506970840772-503770eb8c51?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-primary text-white text-sm font-semibold px-3 py-1 rounded-full">5 Days</span>
+                            <span class="text-2xl font-bold text-primary">$899</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Tropical Paradise Getaway</h3>
+                        <p class="text-gray-600 mb-4">Relax on the beautiful beaches of Maldives and Mauritius.</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600">4.2 (76 reviews)</span>
+                        </div>
+                        <a href="#" class="block w-full bg-secondary hover:bg-orange-600 text-white text-center font-bold py-3 px-4 rounded transition">View Details</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-white hover:bg-gray-200 text-primary font-bold py-3 px-8 rounded-full border border-primary transition duration-300">
+                    View All Packages
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Package Detail Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">European Capitals Explorer</h2>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-2/3">
+                    <div class="rounded-lg overflow-hidden shadow-lg mb-8">
+                        <div class="h-96 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1596443970790-6a7bd508f5ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-4">Itinerary</h3>
+                    
+                    <div class="space-y-8">
+                        <!-- Day 1 -->
+                        <div class="flex">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg">1</div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-semibold">Paris Arrival</h4>
+                                <p class="text-gray-600">Arrive at Charles de Gaulle Airport, transfer to hotel, and enjoy a welcome dinner with Eiffel Tower views.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Day 2 -->
+                        <div class="flex">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg">2</div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-semibold">Paris Exploration</h4>
+                                <p class="text-gray-600">Louvre Museum tour, Seine River cruise, and free time to explore Montmartre.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Day 3 -->
+                        <div class="flex">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg">3</div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-semibold">Travel to Rome</h4>
+                                <p class="text-gray-600">Morning flight to Rome, check into hotel, and afternoon Colosseum tour.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold my-8">Gallery</h3>
+                    
+                    <div class="gallery-grid mb-8">
+                        <div class="gallery-item bg-cover bg-center rounded-lg" style="background-image: url('https://images.unsplash.com/photo-1543349689-9a4d426bee8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="gallery-item bg-cover bg-center rounded-lg" style="background-image: url('https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="gallery-item bg-cover bg-center rounded-lg" style="background-image: url('https://images.unsplash.com/photo-1552832230-c019704d6d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="gallery-item bg-cover bg-center rounded-lg" style="background-image: url('https://images.unsplash.com/photo-1588614959065-4d0ef531ab45?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="gallery-item bg-cover bg-center rounded-lg" style="background-image: url('https://images.unsplash.com/photo-1596484552835-50cdf0e6f83b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="gallery-item bg-cover bg-center rounded-lg" style="background-image: url('https://images.unsplash.com/photo-1596436889106-be35e8433c10?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/3">
+                    <div class="bg-gray-100 p-8 rounded-lg shadow-lg sticky top-24">
+                        <h3 class="text-2xl font-bold mb-6">Book This Tour</h3>
+                        
+                        <form>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="name">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="email">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-2" for="date">Preferred Travel Date</label>
+                                <input type="date" id="date" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 mb-2" for="guests">Number of Guests</label>
+                                <select id="guests" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option>1 Guest</option>
+                                    <option>2 Guests</option>
+                                    <option>3 Guests</option>
+                                    <option>4 Guests</option>
+                                    <option>5+ Guests</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-secondary hover:bg-orange-600 text-white font-bold py-3 px-4 rounded transition">
+                                Request to Book
+                            </button>
+                            
+                            <p class="text-sm text-gray-600 mt-4">By submitting this form, you agree to our Terms and Conditions and Privacy Policy.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews & Testimonials -->
+    <section id="reviews" class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">What Our Travelers Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"The European Capitals tour exceeded all my expectations. The guides were knowledgeable, the accommodations were excellent, and the itinerary was perfectly balanced."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-cover bg-center rounded-full mr-4" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                        <div>
+                            <h4 class="font-bold">Michael Johnson</h4>
+                            <p class="text-gray-600 text-sm">London, UK</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"The Asian Cultural Journey was a life-changing experience. I felt completely immersed in each culture and made memories that will last a lifetime."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-cover bg-center rounded-full mr-4" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                        <div>
+                            <h4 class="font-bold">Sarah Williams</h4>
+                            <p class="text-gray-600 text-sm">Toronto, Canada</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"The Tropical Paradise Getaway was exactly what we needed for our honeymoon. The resorts were luxurious and the beaches were even more beautiful than in the pictures."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-cover bg-center rounded-full mr-4" style="background-image: url('https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
+                        <div>
+                            <h4 class="font-bold">James & Lisa Taylor</h4>
+                            <p class="text-gray-600 text-sm">Sydney, Australia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Tips Blog -->
+    <section id="blog" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Travel Tips & Insights</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">Get the latest travel advice, destination highlights, and tips to make your next journey unforgettable.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog 1 -->
+                <div class="rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="h-56 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="p-6">
+                        <span class="text-primary font-semibold">June 15, 2023</span>
+                        <h3 class="text-xl font-bold my-2">10 Essential Items for Long Haul Flights</h3>
+                        <p class="text-gray-600">Make your long flight more comfortable with these must-have items.</p>
+                        <a href="#" class="inline-block mt-4 text-primary font-semibold">Read More <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Blog 2 -->
+                <div class="rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="h-56 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="p-6">
+                        <span class="text-primary font-semibold">May 28, 2023</span>
+                        <h3 class="text-xl font-bold my-2">Hidden Gems of Southeast Asia</h3>
+                        <p class="text-gray-600">Discover less-traveled destinations that offer authentic experiences.</p>
+                        <a href="#" class="inline-block mt-4 text-primary font-semibold">Read More <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Blog 3 -->
+                <div class="rounded-lg overflow-hidden shadow-lg transform transition duration-300 hover:scale-105">
+                    <div class="h-56 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1505832018823-50331d70d237?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="p-6">
+                        <span class="text-primary font-semibold">April 10, 2023</span>
+                        <h3 class="text-xl font-bold my-2">Sustainable Travel: How to Explore Responsibly</h3>
+                        <p class="text-gray-600">Learn how to minimize your environmental impact while traveling.</p>
+                        <a href="#" class="inline-block mt-4 text-primary font-semibold">Read More <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-primary hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition duration-300">
+                    View All Articles
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-primary text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Stay Inspired</h2>
+            <p class="text-xl mb-8">Subscribe to our newsletter for exclusive travel offers, tips, and destination insights.</p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
+                <input type="email" placeholder="Your email address" class="flex-grow px-6 py-4 rounded-full text-dark focus:outline-none focus:ring-2 focus:ring-white">
+                <button type="submit" class="bg-secondary hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-full transition duration-300 whitespace-nowrap">
+                    Subscribe Now
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <span class="text-primary text-2xl font-bold">Wanderlust</span>
+                        <span class="text-secondary text-2xl font-bold">Adventures</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Creating unforgettable travel experiences since 2005. Our mission is to inspire and enable people to explore the world.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Destinations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Tour Packages</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Travel Guides</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">123 Adventure Ave, Travel City, TC 12345</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">info@wanderlustadventures.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Awards & Recognition</h3>
+                    <div class="flex flex-col space-y-4">
+                        <img src="https://via.placeholder.com/120x60" alt="Award" class="h-12 w-auto">
+                        <img src="https://via.placeholder.com/120x60" alt="Award" class="h-12 w-auto">
+                        <img src="https://via.placeholder.com/120x60" alt="Award" class="h-12 w-auto">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Wanderlust Adventures. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        // Simple parallax effect
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax');
+            
+            parallaxElements.forEach(function(el) {
+                const speed = 0.5;
+                el.style.backgroundPositionY = -(scrolled * speed) + 'px';
+            });
+        });
+    </script>
+</body>
+</html>

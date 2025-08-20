@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Online Education Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .course-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+        .testimonial-card {
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+        .testimonial-card:hover {
+            opacity: 1;
+        }
+        .faq-item {
+            transition: background-color 0.3s ease;
+        }
+        .instructor-card:hover .instructor-overlay {
+            opacity: 1;
+        }
+        .calendar-day:hover {
+            background-color: #4F46E5;
+            color: white;
+        }
+        .resource-download:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+                    <i class="fas fa-graduation-cap text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-dark">LearnHub</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-dark hover:text-primary font-medium">Home</a>
+                <a href="#courses" class="text-dark hover:text-primary font-medium">Courses</a>
+                <a href="#instructors" class="text-dark hover:text-primary font-medium">Instructors</a>
+                <a href="#testimonials" class="text-dark hover:text-primary font-medium">Testimonials</a>
+                <a href="#faq" class="text-dark hover:text-primary font-medium">FAQ</a>
+                <a href="#resources" class="text-dark hover:text-primary font-medium">Resources</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-dark hover:text-primary">
+                    <i class="fas fa-search"></i>
+                </a>
+                <a href="#" class="text-dark hover:text-primary">
+                    <i class="fas fa-user-circle text-xl"></i>
+                </a>
+                <a href="#enroll" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors hidden md:block">
+                    Enroll Now
+                </a>
+                <button class="md:hidden text-dark">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-indigo-700 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Expand Your Knowledge From Anywhere</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of students learning with our expert instructors and advance your career.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#courses" class="bg-white text-primary px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors">Browse Courses</a>
+                <a href="#enroll" class="bg-secondary text-white px-6 py-3 rounded-lg font-medium hover:bg-emerald-500 transition-colors">Free Trial</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Catalog -->
+    <section id="courses" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">Popular Courses</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course Card 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden course-card">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Web Development" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 right-4 bg-secondary text-white text-sm px-3 py-1 rounded-full">Bestseller</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded">Beginner</span>
+                            <span class="mx-3 text-gray-400">|</span>
+                            <span class="text-gray-600"><i class="far fa-clock mr-1"></i> 8 weeks</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-2">Complete Web Development Bootcamp</h3>
+                        <p class="text-gray-600 mb-4">Learn to build modern web applications from scratch using the latest technologies.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">$89.99</span>
+                            <a href="#" class="text-primary hover:text-indigo-700 font-medium">View Details <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Course Card 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden course-card">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Data Science" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded">Intermediate</span>
+                            <span class="mx-3 text-gray-400">|</span>
+                            <span class="text-gray-600"><i class="far fa-clock mr-1"></i> 12 weeks</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-2">Data Science & Machine Learning</h3>
+                        <p class="text-gray-600 mb-4">Master data analysis, visualization, and predictive modeling with Python.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">$119.99</span>
+                            <a href="#" class="text-primary hover:text-indigo-700 font-medium">View Details <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Course Card 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden course-card">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Digital Marketing" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 right-4 bg-primary text-white text-sm px-3 py-1 rounded-full">New</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-primary text-white text-xs px-2 py-1 rounded">All Levels</span>
+                            <span class="mx-3 text-gray-400">|</span>
+                            <span class="text-gray-600"><i class="far fa-clock mr-1"></i> 6 weeks</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-2">Digital Marketing Masterclass</h3>
+                        <p class="text-gray-600 mb-4">Learn SEO, social media marketing, email campaigns, and analytics.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">$79.99</span>
+                            <a href="#" class="text-primary hover:text-indigo-700 font-medium">View Details <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-white text-primary border-2 border-primary px-6 py-3 rounded-lg font-medium hover:bg-primary hover:text-white transition-colors">View All Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructor Profiles -->
+    <section id="instructors" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">Meet Our Instructors</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Instructor 1 -->
+                <div class="text-center instructor-card relative">
+                    <div class="relative mb-4 overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Instructor" class="w-full h-64 object-cover">
+                        <div class="instructor-overlay absolute inset-0 bg-primary bg-opacity-70 opacity-0 transition-opacity flex items-center justify-center">
+                            <div class="text-center text-white px-4">
+                                <p class="mb-4">10+ years experience in web development and cloud architecture.</p>
+                                <div class="flex justify-center space-x-4">
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark">Michael Chen</h3>
+                    <p class="text-gray-600">Web Development Expert</p>
+                    <div class="flex items-center justify-center mt-2">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600">4.8/5</span>
+                    </div>
+                </div>
+                
+                <!-- Instructor 2 -->
+                <div class="text-center instructor-card relative">
+                    <div class="relative mb-4 overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Instructor" class="w-full h-64 object-cover">
+                        <div class="instructor-overlay absolute inset-0 bg-primary bg-opacity-70 opacity-0 transition-opacity flex items-center justify-center">
+                            <div class="text-center text-white px-4">
+                                <p class="mb-4">Data scientist with PhD in Machine Learning and AI research background.</p>
+                                <div class="flex justify-center space-x-4">
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark">Sarah Johnson</h3>
+                    <p class="text-gray-600">Data Science Specialist</p>
+                    <div class="flex items-center justify-center mt-2">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600">4.9/5</span>
+                    </div>
+                </div>
+                
+                <!-- Instructor 3 -->
+                <div class="text-center instructor-card relative">
+                    <div class="relative mb-4 overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Instructor" class="w-full h-64 object-cover">
+                        <div class="instructor-overlay absolute inset-0 bg-primary bg-opacity-70 opacity-0 transition-opacity flex items-center justify-center">
+                            <div class="text-center text-white px-4">
+                                <p class="mb-4">Former marketing director with expertise in growth strategies and brand development.</p>
+                                <div class="flex justify-center space-x-4">
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark">David Wilson</h3>
+                    <p class="text-gray-600">Digital Marketing Strategist</p>
+                    <div class="flex items-center justify-center mt-2">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600">4.6/5</span>
+                    </div>
+                </div>
+                
+                <!-- Instructor 4 -->
+                <div class="text-center instructor-card relative">
+                    <div class="relative mb-4 overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Instructor" class="w-full h-64 object-cover">
+                        <div class="instructor-overlay absolute inset-0 bg-primary bg-opacity-70 opacity-0 transition-opacity flex items-center justify-center">
+                            <div class="text-center text-white px-4">
+                                <p class="mb-4">UX designer with background in psychology and human-computer interaction.</p>
+                                <div class="flex justify-center space-x-4">
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="text-white hover:text-gray-200"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark">Elena Rodriguez</h3>
+                    <p class="text-gray-600">UI/UX Design Expert</p>
+                    <div class="flex items-center justify-center mt-2">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600">4.7/5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment CTA -->
+    <section id="enroll" class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Start Your Learning Journey Today</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join over 200,000 students who have advanced their careers with our courses.</p>
+            
+            <div class="max-w-4xl mx-auto bg-white text-dark rounded-xl shadow-lg p-8 md:p-12">
+                <h3 class="text-2xl font-bold mb-6">Enroll in a Course</h3>
+                
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                    <div>
+                        <label for="name" class="block text-gray-700 mb-2">Full Name</label>
+                        <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                        <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    
+                    <div>
+                        <label for="course" class="block text-gray-700 mb-2">Select Course</label>
+                        <select id="course" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option>Complete Web Development Bootcamp</option>
+                            <option>Data Science & Machine Learning</option>
+                            <option>Digital Marketing Masterclass</option>
+                            <option>UI/UX Design Fundamentals</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="phone" class="block text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full bg-primary text-white py-3 px-6 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Enroll Now</button>
+                    </div>
+                </form>
+                
+                <p class="mt-6 text-gray-600">By enrolling, you agree to our <a href="#" class="text-primary hover:underline">Terms of Service</a> and <a href="#" class="text-primary hover:underline">Privacy Policy</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">What Our Students Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md testimonial-card">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"The web development course completely transformed my career. I went from knowing nothing about coding to landing a job as a junior developer in just 5 months!"</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-dark">James Thompson</h4>
+                            <p class="text-gray-600">Web Development Student</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md testimonial-card">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"The instructors are incredibly knowledgeable and the course material is up-to-date with industry standards. The projects helped me build a portfolio that impressed employers."</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-dark">Maria Garcia</h4>
+                            <p class="text-gray-600">Data Science Student</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md testimonial-card">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"The flexibility to learn at my own pace while having access to instructor support was perfect for my busy schedule. I've already recommended LearnHub to all my colleagues!"</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-dark">Robert Kim</h4>
+                            <p class="text-gray-600">Digital Marketing Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule/Calendar Preview -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">Upcoming Course Schedule</h2>
+            
+            <div class="max-w-4xl mx-auto bg-light rounded-xl shadow-md p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-dark">October 2023</h3>
+                    <div class="flex space-x-2">
+                        <button class="p-2 rounded-full hover:bg-gray-200">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="p-2 rounded-full hover:bg-gray-200">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-7 gap-2 mb-4">
+                    <div class="text-center text-gray-500 font-medium">Sun</div>
+                    <div class="text-center text-gray-500 font-medium">Mon</div>
+                    <div class="text-center text-gray-500 font-medium">Tue</div>
+                    <div class="text-center text-gray-500 font-medium">Wed</div>
+                    <div class="text-center text-gray-500 font-medium">Thu</div>
+                    <div class="text-center text-gray-500 font-medium">Fri</div>
+                    <div class="text-center text-gray-500 font-medium">Sat</div>
+                </div>
+                
+                <div class="grid grid-cols-7 gap-2">
+                    <div class="text-center py-2 text-gray-400">24</div>
+                    <div class="text-center py-2 text-gray-400">25</div>
+                    <div class="text-center py-2 text-gray-400">26</div>
+                    <div class="text-center py-2 text-gray-400">27</div>
+                    <div class="text-center py-2 text-gray-400">28</div>
+                    <div class="text-center py-2 text-gray-400">29</div>
+                    <div class="text-center py-2 text-gray-400">30</div>
+                    
+                    <!-- Week 1 -->
+                    <div class="text-center py-2 calendar-day rounded-lg">1</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">2</div>
+                    <div class="text-center py-2 calendar-day rounded-lg bg-primary bg-opacity-10 text-primary font-medium">3</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">4</div>
+                    <div class="text-center py-2 calendar-day rounded-lg bg-secondary bg-opacity-10 text-secondary font-medium">5</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">6</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">7</div>
+                    
+                    <!-- Week 2 -->
+                    <div class="text-center py-2 calendar-day rounded-lg">8</div>
+                    <div class="text-center py-2 calendar-day rounded-lg bg-primary bg-opacity-10 text-primary font-medium">9</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">10</div>
+                    <div class="text-center py-2 calendar-day rounded-lg bg-secondary bg-opacity-10 text-secondary font-medium">11</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">12</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">13</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">14</div>
+                    
+                    <!-- Week 3 -->
+                    <div class="text-center py-2 calendar-day rounded-lg bg-primary bg-opacity-10 text-primary font-medium">15</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">16</div>
+                    <div class="text-center py-2 calendar-day rounded-lg bg-secondary bg-opacity-10 text-secondary font-medium">17</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">18</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">19</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">20</div>
+                    <div class="text-center py-2 calendar-day rounded-lg bg-primary bg-opacity-10 text-primary font-medium">21</div>
+                    
+                    <!-- Week 4 -->
+                    <div class="text-center py-2 calendar-day rounded-lg">22</div>
+                    <div class="text-center py-2 calendar-day rounded-lg bg-secondary bg-opacity-10 text-secondary font-medium">23</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">24</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">25</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">26</div>
+                    <div class="text-center py-2 calendar-day rounded-lg bg-primary bg-opacity-10 text-primary font-medium">27</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">28</div>
+                    
+                    <!-- Week 5 -->
+                    <div class="text-center py-2 calendar-day rounded-lg bg-secondary bg-opacity-10 text-secondary font-medium">29</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">30</div>
+                    <div class="text-center py-2 calendar-day rounded-lg">31</div>
+                    <div class="text-center py-2 text-gray-400">1</div>
+                    <div class="text-center py-2 text-gray-400">2</div>
+                    <div class="text-center py-2 text-gray-400">3</div>
+                    <div class="text-center py-2 text-gray-400">4</div>
+                </div>
+                
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <div class="flex items-center mb-2">
+                        <div class="w-3 h-3 rounded-full bg-primary mr-2"></div>
+                        <span class="text-sm">Web Development Courses</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 rounded-full bg-secondary mr-2"></div>
+                        <span class="text-sm">Data Science Courses</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Downloads -->
+    <section id="resources" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">Learning Resources</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Resource 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md resource-download">
+                    <div class="w-12 h-12 rounded-lg bg-primary bg-opacity-10 flex items-center justify-center mb-4">
+                        <i class="fas fa-file-pdf text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark mb-2">Web Development E-Book</h3>
+                    <p class="text-gray-600 text-sm mb-4">Complete guide to modern web development practices and technologies.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        <span>Download</span>
+                        <i class="fas fa-download ml-2 text-xs"></i>
+                    </a>
+                </div>
+                
+                <!-- Resource 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md resource-download">
+                    <div class="w-12 h-12 rounded-lg bg-primary bg-opacity-10 flex items-center justify-center mb-4">
+                        <i class="fas fa-file-video text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark mb-2">Data Cheat Sheets</h3>
+                    <p class="text-gray-600 text-sm mb-4">Collection of cheat sheets for Python, R, SQL, and data visualization.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        <span>Download</span>
+                        <i class="fas fa-download ml-2 text-xs"></i>
+                    </a>
+                </div>
+                
+                <!-- Resource 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md resource-download">
+                    <div class="w-12 h-12 rounded-lg bg-primary bg-opacity-10 flex items-center justify-center mb-4">
+                        <i class="fas fa-file-excel text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark mb-2">Marketing Templates</h3>
+                    <p class="text-gray-600 text-sm mb-4">Ready-to-use templates for social media, email campaigns, and SEO.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        <span>Download</span>
+                        <i class="fas fa-download ml-2 text-xs"></i>
+                    </a>
+                </div>
+                
+                <!-- Resource 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md resource-download">
+                    <div class="w-12 h-12 rounded-lg bg-primary bg-opacity-10 flex items-center justify-center mb-4">
+                        <i class="fas fa-file-audio text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark mb-2">UX Design Toolkit</h3>
+                    <p class="text-gray-600 text-sm mb-4">UI kits, icon sets, and prototyping resources for designers.</p>
+                    <a href="#" class="text-primary font-medium flex items-center">
+                        <span>Download</span>
+                        <i class="fas fa-download ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-dark mb-12">Frequently Asked Questions</h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- FAQ Item 1 -->
+                <div class="mb-4 rounded-lg border border-gray-200 overflow-hidden">
+                    <button class="w-full text-left py-4 px-6 bg-light faq-item hover:bg-gray-100 focus:outline-none flex justify-between items-center">
+                        <span class="font-medium">How do I access my courses after enrolling?</span>
+                        <i class="fas fa-chevron-down text-primary"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-white">
+                        <p class="text-gray-600">After enrolling, you'll receive a confirmation email with instructions to access your student dashboard. From there, you can view all your courses, track progress, and access course materials.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="mb-4 rounded-lg border border-gray-200 overflow-hidden">
+                    <button class="w-full text-left py-4 px-6 bg-light faq-item hover:bg-gray-100 focus:outline-none flex justify-between items-center">
+                        <span class="font-medium">Are there any prerequisites for the courses?</span>
+                        <i class="fas fa-chevron-down text-primary"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-white">
+                        <p class="text-gray-600">Most beginner courses have no prerequisites. Intermediate and advanced courses may require foundational knowledge, which will be clearly listed in the course requirements section.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="mb-4 rounded-lg border border-gray-200 overflow-hidden">
+                    <button class="w-full text-left py-4 px-6 bg-light faq-item hover:bg-gray-100 focus:outline-none flex justify-between items-center">
+                        <span class="font-medium">Can I learn at my own pace?</span>
+                        <i class="fas fa-chevron-down text-primary"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-white">
+                        <p class="text-gray-600">Yes, all courses are self-paced. You can access the materials 24/7 and progress through the course according to your schedule. Some courses also offer instructor support with scheduled office hours.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="mb-4 rounded-lg border border-gray-200 overflow-hidden">
+                    <button class="w-full text-left py-4 px-6 bg-light faq-item hover:bg-gray-100 focus:outline-none flex justify-between items-center">
+                        <span class="font-medium">What if I need help during the course?</span>
+                        <i class="fas fa-chevron-down text-primary"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-white">
+                        <p class="text-gray-600">We provide multiple support channels including discussion forums, Q&A sessions with instructors, and a dedicated student support team. Many courses also include peer-to-peer learning communities.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div class="mb-4 rounded-lg border border-gray-200 overflow-hidden">
+                    <button class="w-full text-left py-4 px-6 bg-light faq-item hover:bg-gray-100 focus:outline-none flex justify-between items-center">
+                        <span class="font-medium">Do you offer certificates upon completion?</span>
+                        <i class="fas fa-chevron-down text-primary"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-white">
+                        <p class="text-gray-600">Yes, you'll receive a certificate of completion for each course you finish. Our certificates are recognized by industry partners and can be shared on LinkedIn and other professional platforms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <a href="#" class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold">LearnHub</span>
+                    </a>
+                    <p class="text-gray-400 mb-6">Empowering students worldwide to achieve their educational and career goals through high-quality online courses.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#courses" class="text-gray-400 hover:text-white">Courses</a></li>
+                        <li><a href="#instructors" class="text-gray-400 hover:text-white">Instructors</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white">Testimonials</a></li>
+                        <li><a href="#faq" class="text-gray-400 hover:text-white">FAQ</a></li>
+                        <li><a href="#resources" class="text-gray-400 hover:text-white">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">123 Education Street, Learning City, 10101</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">info@learnhub.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for course updates and learning tips.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 w-full rounded-l-lg focus:outline-none">
+                        <button type="submit" class="bg-primary px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 LearnHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ toggle functionality
+        document.querySelectorAll('#faq button').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                if (content.style.display === 'block') {
+                    content.style.display = 'none';
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    content.style.display = 'block';
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

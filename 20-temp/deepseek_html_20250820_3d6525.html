@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Center | Your Trusted Healthcare Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        blue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Animation for emergency button */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Form focus styles */
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #0d9488;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-teal-50 text-gray-800">
+    <!-- Header with navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center">
+                    <i class="fas fa-heartbeat text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-teal-800">MediCare Center</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#services" class="hover:text-teal-600 transition-colors">Services</a>
+                <a href="#doctors" class="hover:text-teal-600 transition-colors">Our Doctors</a>
+                <a href="#testimonials" class="hover:text-teal-600 transition-colors">Testimonials</a>
+                <a href="#insurance" class="hover:text-teal-600 transition-colors">Insurance</a>
+                <a href="#faq" class="hover:text-teal-600 transition-colors">FAQ</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <a href="#appointment" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg transition-colors hidden md:inline-block">Book Appointment</a>
+                <button class="md:hidden text-teal-800">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero section with emergency CTA -->
+    <section class="relative bg-gradient-to-r from-teal-700 to-blue-800 text-white">
+        <div class="container mx-auto px-4 py-16 md:py-24 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Your Health is Our Priority</h1>
+                <p class="text-xl mb-8">Comprehensive healthcare with compassion and excellence. We're here for you and your family.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#appointment" class="bg-white text-teal-700 hover:bg-teal-50 px-6 py-3 rounded-lg font-semibold text-center transition-colors">Schedule an Appointment</a>
+                    <a href="tel:911" class="bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg font-semibold text-center pulse transition-colors">Emergency Help</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://placehold.co/600x400/0d9488/ffffff?text=Healthcare+Professionals" alt="Healthcare professionals" class="rounded-lg shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Specialties section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-teal-800">Our Services & Specialties</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-teal-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 rounded-full bg-teal-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-heartbeat text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-teal-800">Cardiology</h3>
+                    <p class="text-gray-600">Comprehensive heart health services including diagnostics, treatment, and preventive care.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-teal-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 rounded-full bg-teal-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-baby text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-teal-800">Pediatrics</h3>
+                    <p class="text-gray-600">Specialized care for children from infancy through adolescence with compassionate approach.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-teal-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 rounded-full bg-teal-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-bone text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-teal-800">Orthopedics</h3>
+                    <p class="text-gray-600">Treatment of musculoskeletal conditions with advanced surgical and non-surgical approaches.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="bg-teal-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 rounded-full bg-teal-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-brain text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-teal-800">Neurology</h3>
+                    <p class="text-gray-600">Expert diagnosis and treatment for disorders of the nervous system and brain.</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="bg-teal-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 rounded-full bg-teal-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-teeth text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-teal-800">Dentistry</h3>
+                    <p class="text-gray-600">Complete dental care services for the whole family with state-of-the-art technology.</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="bg-teal-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 rounded-full bg-teal-100 flex items-center justify-center mb-4">
+                        <i class="fas fa-laptop-medical text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-teal-800">Telemedicine</h3>
+                    <p class="text-gray-600">Virtual consultations with our specialists from the comfort of your home.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor profiles section -->
+    <section id="doctors" class="py-16 bg-teal-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-teal-800">Meet Our Doctors</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Doctor 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <img src="https://placehold.co/400x400/0d9488/ffffff?text=Dr.+Smith" alt="Dr. Sarah Smith" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-teal-800">Dr. Sarah Smith</h3>
+                        <p class="text-teal-600 mb-2">Cardiologist</p>
+                        <p class="text-gray-600 text-sm">Board-certified cardiologist with over 15 years of experience in heart health.</p>
+                        <div class="mt-4 flex space-x-2">
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded">MD</span>
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded">FACC</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Doctor 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <img src="https://placehold.co/400x400/0d9488/ffffff?text=Dr.+Johnson" alt="Dr. Michael Johnson" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-teal-800">Dr. Michael Johnson</h3>
+                        <p class="text-teal-600 mb-2">Pediatrician</p>
+                        <p class="text-gray-600 text-sm">Specializing in child healthcare and development with a gentle approach.</p>
+                        <div class="mt-4 flex space-x-2">
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded">MD</span>
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded">FAAP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Doctor 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <img src="https://placehold.co/400x400/0d9488/ffffff?text=Dr.+Lee" alt="Dr. Jennifer Lee" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-teal-800">Dr. Jennifer Lee</h3>
+                        <p class="text-teal-600 mb-2">Orthopedic Surgeon</p>
+                        <p class="text-gray-600 text-sm">Expert in minimally invasive procedures and sports medicine.</p>
+                        <div class="mt-4 flex space-x-2">
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded">MD</span>
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded">FAAOS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Doctor 4 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <img src="https://placehold.co/400x400/0d9488/ffffff?text=Dr.+Patel" alt="Dr. Raj Patel" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-teal-800">Dr. Raj Patel</h3>
+                        <p class="text-teal-600 mb-2">Neurologist</p>
+                        <p class="text-gray-600 text-sm">Specializing in treatment of migraines, epilepsy, and neurodegenerative diseases.</p>
+                        <div class="mt-4 flex space-x-2">
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded">MD</span>
+                            <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded">FAAN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment booking UI (mock) -->
+    <section id="appointment" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-teal-800">Book an Appointment</h2>
+            
+            <div class="max-w-2xl mx-auto bg-teal-50 p-8 rounded-lg shadow-md">
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="first-name" class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                            <input type="text" id="first-name" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label for="last-name" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                            <input type="text" id="last-name" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" id="email" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                            <input type="tel" id="phone" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="department" class="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                        <select id="department" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <option value="">Select a department</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="pediatrics">Pediatrics</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="dentistry">Dentistry</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="date" class="block text-sm font-medium text-gray-700 mb-1">Preferred Date</label>
+                            <input type="date" id="date" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label for="time" class="block text-sm font-medium text-gray-700 mb-1">Preferred Time</label>
+                            <select id="time" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                <option value="">Select a time</option>
+                                <option value="9:00 AM">9:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="1:00 PM">1:00 PM</option>
+                                <option value="2:00 PM">2:00 PM</option>
+                                <option value="3:00 PM">3:00 PM</option>
+                                <option value="4:00 PM">4:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+                    </div>
+                    
+                    <div>
+                        <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors">Request Appointment</button>
+                    </div>
+                    
+                    <p class="text-sm text-gray-600 text-center">We'll confirm your appointment via email or phone within 24 hours.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient testimonials section -->
+    <section id="testimonials" class="py-16 bg-teal-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-teal-800">Patient Testimonials</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-teal-600 text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">"The care I received at MediCare Center was exceptional. Dr. Smith took the time to explain everything and made me feel comfortable throughout my treatment."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center mr-4">
+                            <span class="text-teal-800 font-semibold">JD</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-teal-800">John Doe</h4>
+                            <p class="text-sm text-gray-500">Cardiology Patient</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-teal-600 text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Dr. Johnson is amazing with kids! My daughter used to be afraid of doctors, but now she actually looks forward to her check-ups. The whole staff is wonderful."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center mr-4">
+                            <span class="text-teal-800 font-semibold">SR</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-teal-800">Sarah Roberts</h4>
+                            <p class="text-sm text-gray-500">Parent of Pediatric Patient</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-teal-600 text-2xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">"After my knee surgery, I wasn't sure if I'd ever get back to playing tennis. Thanks to Dr. Lee and the physical therapy team, I'm back on the court and feeling great!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center mr-4">
+                            <span class="text-teal-800 font-semibold">MJ</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-teal-800">Michael Johnson</h4>
+                            <p class="text-sm text-gray-500">Orthopedics Patient</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insurance information section -->
+    <section id="insurance" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-teal-800">Insurance Information</h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <p class="text-lg text-gray-700 mb-8 text-center">We accept most major insurance plans to make healthcare accessible for our patients. Below is a list of insurance providers we work with.</p>
+                
+                <div class="bg-teal-50 p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-xl font-semibold text-teal-800 mb-4">Accepted Insurance Providers</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="bg-white p-3 rounded shadow-sm text-center">Aetna</div>
+                        <div class="bg-white p-3 rounded shadow-sm text-center">Blue Cross Blue Shield</div>
+                        <div class="bg-white p-3 rounded shadow-sm text-center">Cigna</div>
+                        <div class="bg-white p-3 rounded shadow-sm text-center">UnitedHealthcare</div>
+                        <div class="bg-white p-3 rounded shadow-sm text-center">Humana</div>
+                        <div class="bg-white p-3 rounded shadow-sm text-center">Medicare</div>
+                    </div>
+                </div>
+                
+                <div class="bg-blue-50 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-blue-800 mb-4">Verification of Benefits</h3>
+                    <p class="text-gray-700 mb-4">We recommend contacting your insurance provider to verify your coverage before your visit. Please have your insurance card ready when you call.</p>
+                    <p class="text-gray-700">For questions about billing or insurance, please contact our billing department at <a href="tel:+15551234567" class="text-teal-600 hover:text-teal-800 font-medium">(555) 123-4567</a> or <a href="mailto:billing@medicarecenter.com" class="text-teal-600 hover:text-teal-800 font-medium">billing@medicarecenter.com</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ section -->
+    <section id="faq" class="py-16 bg-teal-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-teal-800">Frequently Asked Questions</h2>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ 1 -->
+                <details class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <summary class="p-6 cursor-pointer font-semibold text-teal-800 text-lg">How do I schedule an appointment?</summary>
+                    <div class="px-6 pb-6">
+                        <p class="text-gray-700">You can schedule an appointment by calling our front desk at (555) 123-4567, using our online booking system, or by visiting our clinic during business hours.</p>
+                    </div>
+                </details>
+                
+                <!-- FAQ 2 -->
+                <details class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <summary class="p-6 cursor-pointer font-semibold text-teal-800 text-lg">What should I bring to my first appointment?</summary>
+                    <div class="px-6 pb-6">
+                        <p class="text-gray-700">Please bring your insurance card, photo ID, a list of current medications, and any relevant medical records or test results from previous providers.</p>
+                    </div>
+                </details>
+                
+                <!-- FAQ 3 -->
+                <details class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <summary class="p-6 cursor-pointer font-semibold text-teal-800 text-lg">Do you offer telemedicine appointments?</summary>
+                    <div class="px-6 pb-6">
+                        <p class="text-gray-700">Yes, we offer telehealth services for many types of appointments. Please call our office to determine if your visit can be conducted virtually.</p>
+                    </div>
+                </details>
+                
+                <!-- FAQ 4 -->
+                <details class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <summary class="p-6 cursor-pointer font-semibold text-teal-800 text-lg">How do I get a prescription refill?</summary>
+                    <div class="px-6 pb-6">
+                        <p class="text-gray-700">Please contact your pharmacy directly for prescription refills. They will send us a request for approval. Allow 48 hours for prescription refill requests to be processed.</p>
+                    </div>
+                </details>
+                
+                <!-- FAQ 5 -->
+                <details class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <summary class="p-6 cursor-pointer font-semibold text-teal-800 text-lg">What is your cancellation policy?</summary>
+                    <div class="px-6 pb-6">
+                        <p class="text-gray-700">We require at least 24 hours notice for appointment cancellations. Late cancellations or no-shows may be subject to a fee. Please call us as soon as possible if you need to reschedule.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-teal-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">MediCare Center</h3>
+                    <p class="text-teal-100">Providing quality healthcare with compassion and excellence since 2005.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Contact Us</h3>
+                    <address class="not-italic text-teal-100">
+                        <p>123 Healthcare Ave</p>
+                        <p>Medical Center, CA 12345</p>
+                        <p class="mt-2">Phone: <a href="tel:+15551234567" class="hover:text-teal-300">(555) 123-4567</a></p>
+                        <p>Email: <a href="mailto:info@medicarecenter.com" class="hover:text-teal-300">info@medicarecenter.com</a></p>
+                    </address>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="text-teal-100 hover:text-teal-300">Services</a></li>
+                        <li><a href="#doctors" class="text-teal-100 hover:text-teal-300">Our Doctors</a></li>
+                        <li><a href="#appointment" class="text-teal-100 hover:text-teal-300">Book Appointment</a></li>
+                        <li><a href="#insurance" class="text-teal-100 hover:text-teal-300">Insurance</a></li>
+                        <li><a href="#faq" class="text-teal-100 hover:text-teal-300">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Hours</h3>
+                    <ul class="space-y-2 text-teal-100">
+                        <li class="flex justify-between"><span>Monday - Friday:</span> <span>8:00 AM - 6:00 PM</span></li>
+                        <li class="flex justify-between"><span>Saturday:</span> <span>9:00 AM - 2:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sunday:</span> <span>Closed</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-teal-700 mt-8 pt-8 text-center text-teal-200">
+                <p>&copy; 2023 MediCare Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

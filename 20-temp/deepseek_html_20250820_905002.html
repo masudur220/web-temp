@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchFlow - Convert Visitors into Customers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4361EE',
+                        secondary: '#3A0CA3',
+                        accent: '#F72585',
+                        dark: '#212936',
+                        light: '#F9FAFB',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.7s ease-out forwards',
+                        'scale-in': 'scaleIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        body {
+            font-family: 'Inter', sans-serif;
+            opacity: 0;
+        }
+        .loaded {
+            opacity: 1;
+            transition: opacity 0.5s ease-in;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 text-gray-800">
+    <!-- Header/Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm animate-fade-in">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white font-bold mr-2">LF</div>
+                <span class="text-xl font-bold text-dark">Launch<span class="text-primary">Flow</span></span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-10">
+                <a href="#features" class="font-medium hover:text-primary transition-colors">Features</a>
+                <a href="#testimonials" class="font-medium hover:text-primary transition-colors">Testimonials</a>
+                <a href="#pricing" class="font-medium hover:text-primary transition-colors">Pricing</a>
+                <a href="#faq" class="font-medium hover:text-primary transition-colors">FAQ</a>
+            </nav>
+            
+            <a href="#pricing" class="bg-primary hover:bg-secondary text-white font-medium py-2 px-6 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                Get Started
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 px-4">
+        <div class="container mx-auto max-w-6xl flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0 animate-slide-up">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-dark leading-tight mb-6">
+                    Convert Visitors into <span class="text-primary">Customers</span> with Ease
+                </h1>
+                <p class="text-xl text-gray-600 mb-8">
+                    Our AI-powered landing page builder increases conversion rates by an average of 42%. Start seeing results in minutes, not weeks.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#pricing" class="bg-primary hover:bg-secondary text-white text-lg font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl text-center">
+                        Start Free Trial
+                    </a>
+                    <a href="#demo" class="border-2 border-gray-300 hover:border-primary text-dark text-lg font-semibold py-4 px-8 rounded-lg transition-all duration-300 text-center">
+                        Watch Demo
+                    </a>
+                </div>
+                <div class="mt-8 flex items-center space-x-2 text-gray-500">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Free 14-day trial · No credit card required</span>
+                </div>
+            </div>
+            <div class="md:w-1/2 animate-scale-in delay-300">
+                <div class="bg-white rounded-2xl shadow-2xl p-2 transform rotate-2">
+                    <div class="rounded-xl overflow-hidden border-8 border-white">
+                        <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Dashboard showing analytics" class="w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <p class="text-center text-gray-500 mb-8">Trusted by industry leaders</p>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 items-center opacity-70">
+                <div class="w-24 h-10 bg-gray-300 rounded animate-fade-in delay-100"></div>
+                <div class="w-28 h-10 bg-gray-300 rounded animate-fade-in delay-200"></div>
+                <div class="w-32 h-10 bg-gray-300 rounded animate-fade-in delay-300"></div>
+                <div class="w-24 h-10 bg-gray-300 rounded animate-fade-in delay-400"></div>
+                <div class="w-28 h-10 bg-gray-300 rounded animate-fade-in delay-500"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-16 md:py-24 px-4 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Why Choose LaunchFlow?</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">We've engineered every aspect of our platform to maximize your conversion rates and grow your business.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-light p-8 rounded-2xl shadow-md hover:shadow-lg transition-shadow animate-on-scroll">
+                    <div class="w-14 h-14 rounded-lg bg-blue-100 text-primary flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Lightning Fast</h3>
+                    <p class="text-gray-600">Pages load in under 1.3 seconds on average, reducing bounce rates and increasing engagement.</p>
+                </div>
+                
+                <div class="bg-light p-8 rounded-2xl shadow-md hover:shadow-lg transition-shadow animate-on-scroll">
+                    <div class="w-14 h-14 rounded-lg bg-purple-100 text-secondary flex items-center justify-center mb-6">
+                        <i class="fas fa-sliders-h text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Smart Optimization</h3>
+                    <p class="text-gray-600">Our AI analyzes visitor behavior and automatically optimizes your page for maximum conversions.</p>
+                </div>
+                
+                <div class="bg-light p-8 rounded-2xl shadow-md hover:shadow-lg transition-shadow animate-on-scroll">
+                    <div class="w-14 h-14 rounded-lg bg-pink-100 text-accent flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Fully Responsive</h3>
+                    <p class="text-gray-600">Perfect experience on any device. Mobile-responsive designs that convert on all screen sizes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Sections -->
+    <section id="features" class="py-16 md:py-24 px-4 bg-gradient-to-b from-white to-blue-50">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Powerful Features</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Everything you need to create high-converting landing pages without touching code.</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center mb-16">
+                <div class="md:w-1/2 mb-8 md:mb-0 animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1115&q=80" alt="Analytics dashboard" class="rounded-2xl shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2 md:pl-16 animate-on-scroll">
+                    <h3 class="text-2xl md:text-3xl font-bold text-dark mb-4">Advanced Analytics</h3>
+                    <p class="text-gray-600 mb-6">Track conversions, bounce rates, and user engagement with our built-in analytics dashboard. Make data-driven decisions to optimize your pages.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-3"></i> Real-time conversion tracking</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-3"></i> Heatmaps and session recordings</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-3"></i> A/B testing results</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row-reverse items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Templates showcase" class="rounded-2xl shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2 md:pr-16 animate-on-scroll">
+                    <h3 class="text-2xl md:text-3xl font-bold text-dark mb-4">Professional Templates</h3>
+                    <p class="text-gray-600 mb-6">Choose from 100+ professionally designed templates optimized for conversion across various industries and use cases.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-3"></i> Industry-specific designs</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-3"></i> Mobile-optimized layouts</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-primary mr-3"></i> Easy customization options</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Testimonials -->
+    <section id="testimonials" class="py-16 md:py-24 px-4 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Loved by Businesses</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">See what our customers are saying about their experience with LaunchFlow.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-light p-8 rounded-2xl shadow-md animate-on-scroll">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <p class="text-gray-500">Marketing Director</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Since switching to LaunchFlow, our conversion rates have increased by 47%. The A/B testing features alone are worth it!"</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-light p-8 rounded-2xl shadow-md animate-on-scroll">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                        <div>
+                            <h4 class="font-bold">Michael Chen</h4>
+                            <p class="text-gray-500">E-commerce Manager</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"The templates are stunning and the analytics helped us identify bottlenecks we didn't even know existed. Highly recommended!"</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-light p-8 rounded-2xl shadow-md animate-on-scroll">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                        <div>
+                            <h4 class="font-bold">Jessica Williams</h4>
+                            <p class="text-gray-500">Startup Founder</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"As a non-technical founder, I was able to create beautiful, high-converting landing pages in hours instead of weeks. Game changer!"</p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Tiers -->
+    <section id="pricing" class="py-16 md:py-24 px-4 bg-gradient-to-b from-blue-50 to-white">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Choose the plan that works best for you. All plans include a 14-day free trial.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-gray-100 transform hover:scale-105 transition-transform duration-300 animate-on-scroll">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-dark mb-2">Starter</h3>
+                        <p class="text-gray-600">Perfect for small businesses and freelancers</p>
+                    </div>
+                    <div class="mb-8">
+                        <div class="flex items-baseline">
+                            <span class="text-4xl font-bold text-dark">$29</span>
+                            <span class="text-gray-500 ml-2">/month</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> 1 Website</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> 5,000 Visitors/mo</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> Basic Analytics</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> 10 Templates</li>
+                        <li class="flex items-center"><i class="fas fa-times text-gray-400 mr-3"></i> A/B Testing</li>
+                    </ul>
+                    <a href="#" class="block w-full bg-gray-100 hover:bg-gray-200 text-dark font-semibold py-3 px-6 rounded-lg text-center transition-colors">Start Free Trial</a>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-2xl border-2 border-primary relative transform hover:scale-105 transition-transform duration-300 animate-on-scroll">
+                    <div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-4 py-1 rounded-bl-lg">MOST POPULAR</div>
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-dark mb-2">Professional</h3>
+                        <p class="text-gray-600">Ideal for growing businesses and agencies</p>
+                    </div>
+                    <div class="mb-8">
+                        <div class="flex items-baseline">
+                            <span class="text-4xl font-bold text-dark">$79</span>
+                            <span class="text-gray-500 ml-2">/month</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> 5 Websites</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> 25,000 Visitors/mo</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> Advanced Analytics</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> All Templates</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> A/B Testing</li>
+                    </ul>
+                    <a href="#" class="block w-full bg-primary hover:bg-secondary text-white font-semibold py-3 px-6 rounded-lg text-center transition-colors">Start Free Trial</a>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-gray-100 transform hover:scale-105 transition-transform duration-300 animate-on-scroll">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-dark mb-2">Enterprise</h3>
+                        <p class="text-gray-600">For large organizations with high traffic</p>
+                    </div>
+                    <div class="mb-8">
+                        <div class="flex items-baseline">
+                            <span class="text-4xl font-bold text-dark">$199</span>
+                            <span class="text-gray-500 ml-2">/month</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> Unlimited Websites</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> 100,000 Visitors/mo</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> Premium Analytics</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> All Templates</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-3"></i> Advanced A/B Testing</li>
+                    </ul>
+                    <a href="#" class="block w-full bg-gray-100 hover:bg-gray-200 text-dark font-semibold py-3 px-6 rounded-lg text-center transition-colors">Start Free Trial</a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 text-gray-600 animate-on-scroll">
+                <p>Need a custom plan? <a href="#" class="text-primary font-medium hover:underline">Contact us</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 md:py-24 px-4 bg-white">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Get answers to the most common questions about LaunchFlow.</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-light rounded-2xl p-6 animate-on-scroll">
+                    <h3 class="text-xl font-bold mb-2 flex justify-between items-center cursor-pointer">
+                        <span>How does the free trial work?</span>
+                        <i class="fas fa-plus text-primary"></i>
+                    </h3>
+                    <p class="text-gray-600 mt-4">Our free trial gives you full access to all features of the Professional plan for 14 days. No credit card is required to sign up, and you can cancel at any time during the trial period without being charged.</p>
+                </div>
+                
+                <div class="bg-light rounded-2xl p-6 animate-on-scroll">
+                    <h3 class="text-xl font-bold mb-2 flex justify-between items-center cursor-pointer">
+                        <span>Can I switch plans later?</span>
+                        <i class="fas fa-plus text-primary"></i>
+                    </h3>
+                    <p class="text-gray-600 mt-4">Yes, you can upgrade or downgrade your plan at any time. When upgrading, the new rate will be applied immediately. When downgrading, the new rate will apply at the start of your next billing cycle.</p>
+                </div>
+                
+                <div class="bg-light rounded-2xl p-6 animate-on-scroll">
+                    <h3 class="text-xl font-bold mb-2 flex justify-between items-center cursor-pointer">
+                        <span>Do you offer discounts for nonprofits?</span>
+                        <i class="fas fa-plus text-primary"></i>
+                    </h3>
+                    <p class="text-gray-600 mt-4">Yes, we offer a 30% discount for registered nonprofit organizations. Please contact our support team with proof of your nonprofit status to apply this discount to your account.</p>
+                </div>
+                
+                <div class="bg-light rounded-2xl p-6 animate-on-scroll">
+                    <h3 class="text-xl font-bold mb-2 flex justify-between items-center cursor-pointer">
+                        <span>What happens if I exceed my visitor limit?</span>
+                        <i class="fas fa-plus text-primary"></i>
+                    </h3>
+                    <p class="text-gray-600 mt-4">If you exceed your monthly visitor limit, we won't shut down your site. Instead, we'll automatically add additional visitor packs to your account at a rate of $5 per 1,000 visitors. You can also upgrade your plan at any time.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 animate-on-scroll">
+                <p class="text-gray-600">Still have questions? <a href="#" class="text-primary font-medium hover:underline">Contact our support team</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-16 md:py-24 px-4 bg-primary text-white">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 animate-on-scroll">Ready to boost your conversions?</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto animate-on-scroll">Join thousands of businesses that use LaunchFlow to create high-converting landing pages.</p>
+            <a href="#pricing" class="inline-block bg-white text-primary text-lg font-semibold py-4 px-10 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl animate-on-scroll">
+                Start Your Free Trial
+            </a>
+            <p class="mt-6 text-blue-100 animate-on-scroll">No credit card required · 14-day free trial · Cancel anytime</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 bg-dark text-gray-300">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white font-bold mr-2">LF</div>
+                        <span class="text-xl font-bold text-white">Launch<span class="text-primary">Flow</span></span>
+                    </div>
+                    <p class="mb-6">The all-in-one platform for creating high-converting landing pages without code.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Product</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Templates</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Integrations</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Guides</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-sm text-gray-400">
+                <p>© 2023 LaunchFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to handle animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add loaded class to body to trigger fade-in
+            document.body.classList.add('loaded');
+            
+            // Function to check if element is in viewport
+            function isInViewport(element) {
+                const rect = element.getBoundingClientRect();
+                return (
+                    rect.top >= 0 &&
+                    rect.left >= 0 &&
+                    rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+                );
+            }
+            
+            // Function to handle scroll animations
+            function handleScroll() {
+                const elements = document.querySelectorAll('.animate-on-scroll');
+                elements.forEach(element => {
+                    if (isInViewport(element)) {
+                        element.classList.add('is-visible');
+                    }
+                });
+            }
+            
+            // Initial check on page load
+            handleScroll();
+            
+            // Listen for scroll events
+            window.addEventListener('scroll', handleScroll);
+            
+            // Simple FAQ toggle functionality
+            const faqItems = document.querySelectorAll('#faq h3');
+            faqItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const content = item.nextElementSibling;
+                    const icon = item.querySelector('i');
+                    
+                    if (content.style.display === 'block') {
+                        content.style.display = 'none';
+                        icon.classList.remove('fa-minus');
+                        icon.classList.add('fa-plus');
+                    } else {
+                        content.style.display = 'block';
+                        icon.classList.remove('fa-plus');
+                        icon.classList.add('fa-minus');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

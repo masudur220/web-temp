@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HarmonyStream - Music & Video Streaming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1DB954',
+                        dark: '#121212',
+                        lightDark: '#181818',
+                        lighterDark: '#282828',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #121212;
+            color: #fff;
+            scroll-behavior: smooth;
+        }
+        
+        .carousel-item {
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .content-card {
+            transition: all 0.3s ease;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .play-button {
+            opacity: 0;
+            transition: all 0.3s ease;
+            bottom: 10px;
+            right: 10px;
+        }
+        
+        .content-card:hover .play-button {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background-color: #535353;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #1DB954;
+            border-radius: 2px;
+            width: 30%;
+        }
+        
+        .progress-handle {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        
+        .progress-bar:hover .progress-handle {
+            opacity: 1;
+        }
+        
+        .volume-bar {
+            width: 80px;
+            height: 4px;
+            background-color: #535353;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        
+        .volume-level {
+            height: 100%;
+            background-color: #fff;
+            border-radius: 2px;
+            width: 70%;
+        }
+        
+        .carousel-control {
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-control:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+            transform: scale(1.1);
+        }
+        
+        .artist-card:hover .artist-image {
+            transform: scale(1.05);
+        }
+        
+        .trending-badge {
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+        }
+        
+        /* Animation for play/pause button */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .playing .fa-play {
+            animation: pulse 1s infinite;
+        }
+    </style>
+</head>
+<body class="bg-dark min-h-screen flex flex-col">
+    <!-- Navigation Bar -->
+    <nav class="bg-lightDark py-4 px-6 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center">
+            <h1 class="text-2xl font-bold text-primary mr-10">HarmonyStream</h1>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-primary transition">Home</a>
+                <a href="#" class="hover:text-primary transition">Browse</a>
+                <a href="#" class="hover:text-primary transition">Library</a>
+                <a href="#" class="hover:text-primary transition">Search</a>
+            </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+            <button class="bg-lighterDark p-2 rounded-full hover:text-primary transition">
+                <i class="fas fa-bell"></i>
+            </button>
+            <button class="bg-primary text-white px-4 py-2 rounded-full hover:bg-green-500 transition font-medium">
+                Sign In
+            </button>
+        </div>
+    </nav>
+
+    <main class="flex-1 container mx-auto px-4 py-6">
+        <!-- Featured Carousel -->
+        <section class="mb-12 relative">
+            <h2 class="text-2xl font-bold mb-6">Featured Content</h2>
+            <div class="relative overflow-hidden rounded-xl h-80">
+                <div class="absolute inset-0 bg-gradient-to-r from-black to-transparent z-10"></div>
+                <div class="carousel-item absolute inset-0 bg-cover bg-center" style="background-image: url('https://source.unsplash.com/random/1600x900/?concert')">
+                    <div class="absolute bottom-0 left-0 p-8 z-20 w-full md:w-2/3">
+                        <span class="bg-primary text-xs uppercase px-2 py-1 rounded font-semibold">New Album</span>
+                        <h3 class="text-4xl font-bold my-3">Summer Hits 2023</h3>
+                        <p class="text-gray-300">The hottest tracks for your summer vibes. Curated by top DJs and producers.</p>
+                        <div class="mt-6 flex space-x-4">
+                            <button class="bg-primary text-white px-6 py-2 rounded-full flex items-center hover:bg-green-500 transition">
+                                <i class="fas fa-play mr-2"></i> Play Now
+                            </button>
+                            <button class="bg-white bg-opacity-20 text-white px-6 py-2 rounded-full hover:bg-opacity-30 transition">
+                                <i class="fas fa-plus mr-2"></i> Add to Library
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute right-4 bottom-4 z-30 flex space-x-2">
+                <button class="carousel-control text-white">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-control text-white">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Trending Now</h2>
+                <a href="#" class="text-gray-400 hover:text-primary transition">View all</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <!-- Trending Item 1 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,1" alt="Trending track" class="w-full aspect-square object-cover">
+                        <span class="trending-badge absolute text-xs font-bold px-2 py-1 rounded">#1 Trending</span>
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Dance Monkey</h3>
+                        <p class="text-gray-400 text-sm">Tones and I</p>
+                    </div>
+                </div>
+                
+                <!-- Trending Item 2 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,2" alt="Trending track" class="w-full aspect-square object-cover">
+                        <span class="trending-badge absolute text-xs font-bold px-2 py-1 rounded">#2 Trending</span>
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Blinding Lights</h3>
+                        <p class="text-gray-400 text-sm">The Weeknd</p>
+                    </div>
+                </div>
+                
+                <!-- Trending Item 3 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,3" alt="Trending track" class="w-full aspect-square object-cover">
+                        <span class="trending-badge absolute text-xs font-bold px-2 py-1 rounded">#3 Trending</span>
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Don't Start Now</h3>
+                        <p class="text-gray-400 text-sm">Dua Lipa</p>
+                    </div>
+                </div>
+                
+                <!-- Trending Item 4 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,4" alt="Trending track" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Watermelon Sugar</h3>
+                        <p class="text-gray-400 text-sm">Harry Styles</p>
+                    </div>
+                </div>
+                
+                <!-- Trending Item 5 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,5" alt="Trending track" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Savage Love</h3>
+                        <p class="text-gray-400 text-sm">Jason Derulo</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Grid - Recently Played -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Recently Played</h2>
+                <a href="#" class="text-gray-400 hover:text-primary transition">Show all</a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                <!-- Repeat this block for each content item -->
+                <!-- Content Item 1 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,6" alt="Recently played" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Bad Guy</h3>
+                        <p class="text-gray-400 text-sm">Billie Eilish</p>
+                    </div>
+                </div>
+                
+                <!-- Content Item 2 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,7" alt="Recently played" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Levitating</h3>
+                        <p class="text-gray-400 text-sm">Dua Lipa</p>
+                    </div>
+                </div>
+                
+                <!-- Content Item 3 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,8" alt="Recently played" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Shape of You</h3>
+                        <p class="text-gray-400 text-sm">Ed Sheeran</p>
+                    </div>
+                </div>
+                
+                <!-- Content Item 4 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,9" alt="Recently played" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Uptown Funk</h3>
+                        <p class="text-gray-400 text-sm">Mark Ronson</p>
+                    </div>
+                </div>
+                
+                <!-- Content Item 5 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,10" alt="Recently played" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Happy</h3>
+                        <p class="text-gray-400 text-sm">Pharrell Williams</p>
+                    </div>
+                </div>
+                
+                <!-- Content Item 6 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?album,music,11" alt="Recently played" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Despacito</h3>
+                        <p class="text-gray-400 text-sm">Luis Fonsi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artist Profiles -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Popular Artists</h2>
+                <a href="#" class="text-gray-400 hover:text-primary transition">View all</a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                <!-- Artist 1 -->
+                <div class="artist-card text-center group">
+                    <div class="relative rounded-full overflow-hidden mb-3">
+                        <img src="https://source.unsplash.com/random/300x300/?singer,1" alt="Artist" class="w-full aspect-square object-cover transition-transform duration-300">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold">Taylor Swift</h3>
+                    <p class="text-gray-400 text-sm">12.5M followers</p>
+                </div>
+                
+                <!-- Artist 2 -->
+                <div class="artist-card text-center group">
+                    <div class="relative rounded-full overflow-hidden mb-3">
+                        <img src="https://source.unsplash.com/random/300x300/?singer,2" alt="Artist" class="w-full aspect-square object-cover transition-transform duration-300">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold">The Weeknd</h3>
+                    <p class="text-gray-400 text-sm">10.2M followers</p>
+                </div>
+                
+                <!-- Artist 3 -->
+                <div class="artist-card text-center group">
+                    <div class="relative rounded-full overflow-hidden mb-3">
+                        <img src="https://source.unsplash.com/random/300x300/?singer,3" alt="Artist" class="w-full aspect-square object-cover transition-transform duration-300">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold">Billie Eilish</h3>
+                    <p class="text-gray-400 text-sm">9.8M followers</p>
+                </div>
+                
+                <!-- Artist 4 -->
+                <div class="artist-card text-center group">
+                    <div class="relative rounded-full overflow-hidden mb-3">
+                        <img src="https://source.unsplash.com/random/300x300/?singer,4" alt="Artist" class="w-full aspect-square object-cover transition-transform duration-300">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold">Drake</h3>
+                    <p class="text-gray-400 text-sm">15.3M followers</p>
+                </div>
+                
+                <!-- Artist 5 -->
+                <div class="artist-card text-center group">
+                    <div class="relative rounded-full overflow-hidden mb-3">
+                        <img src="https://source.unsplash.com/random/300x300/?singer,5" alt="Artist" class="w-full aspect-square object-cover transition-transform duration-300">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold">Ariana Grande</h3>
+                    <p class="text-gray-400 text-sm">11.7M followers</p>
+                </div>
+                
+                <!-- Artist 6 -->
+                <div class="artist-card text-center group">
+                    <div class="relative rounded-full overflow-hidden mb-3">
+                        <img src="https://source.unsplash.com/random/300x300/?singer,6" alt="Artist" class="w-full aspect-square object-cover transition-transform duration-300">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-semibold">Ed Sheeran</h3>
+                    <p class="text-gray-400 text-sm">13.1M followers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Playlists Section -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Made For You</h2>
+                <a href="#" class="text-gray-400 hover:text-primary transition">Show all</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <!-- Playlist 1 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?playlist,1" alt="Playlist" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Daily Mix 1</h3>
+                        <p class="text-gray-400 text-sm">By HarmonyStream</p>
+                    </div>
+                </div>
+                
+                <!-- Playlist 2 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?playlist,2" alt="Playlist" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Discover Weekly</h3>
+                        <p class="text-gray-400 text-sm">By HarmonyStream</p>
+                    </div>
+                </div>
+                
+                <!-- Playlist 3 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?playlist,3" alt="Playlist" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Release Radar</h3>
+                        <p class="text-gray-400 text-sm">By HarmonyStream</p>
+                    </div>
+                </div>
+                
+                <!-- Playlist 4 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?playlist,4" alt="Playlist" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Chill Vibes</h3>
+                        <p class="text-gray-400 text-sm">By HarmonyStream</p>
+                    </div>
+                </div>
+                
+                <!-- Playlist 5 -->
+                <div class="content-card bg-lighterDark rounded-lg overflow-hidden relative group">
+                    <div class="relative">
+                        <img src="https://source.unsplash.com/random/300x300/?playlist,5" alt="Playlist" class="w-full aspect-square object-cover">
+                        <button class="play-button absolute bg-primary rounded-full p-3 text-white">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">Workout Energy</h3>
+                        <p class="text-gray-400 text-sm">By HarmonyStream</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Player UI Mockup -->
+    <footer class="bg-lighterDark border-t border-gray-800 py-3 px-6 sticky bottom-0 z-50">
+        <div class="flex items-center justify-between">
+            <!-- Currently playing -->
+            <div class="flex items-center w-1/4">
+                <img src="https://source.unsplash.com/random/80x80/?album,music,12" alt="Now playing" class="w-14 h-14 rounded mr-3">
+                <div>
+                    <h3 class="font-medium text-sm">Dance Monkey</h3>
+                    <p class="text-gray-400 text-xs">Tones and I</p>
+                </div>
+                <button class="ml-4 text-gray-400 hover:text-white">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+            
+            <!-- Player controls -->
+            <div class="flex flex-col items-center w-2/4">
+                <div class="flex items-center space-x-6 mb-2">
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="bg-white text-black rounded-full p-2 hover:scale-105 transition">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="fas fa-repeat"></i>
+                    </button>
+                </div>
+                <div class="flex items-center w-full">
+                    <span class="text-xs text-gray-400 mr-2">1:24</span>
+                    <div class="progress-bar">
+                        <div class="progress relative">
+                            <div class="progress-handle absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full"></div>
+                        </div>
+                    </div>
+                    <span class="text-xs text-gray-400 ml-2">3:45</span>
+                </div>
+            </div>
+            
+            <!-- Volume and other controls -->
+            <div class="flex items-center justify-end w-1/4">
+                <button class="text-gray-400 hover:text-white mr-3">
+                    <i class="fas fa-list"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white mr-3">
+                    <i class="fas fa-laptop"></i>
+                </button>
+                <div class="flex items-center">
+                    <button class="text-gray-400 hover:text-white mr-2">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <div class="volume-bar">
+                        <div class="volume-level"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactivity for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            // Play button functionality
+            const playButtons = document.querySelectorAll('.play-button');
+            const mainPlayButton = document.querySelector('.bg-white.text-black.rounded-full');
+            
+            playButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    
+                    if (icon.classList.contains('fa-play')) {
+                        icon.classList.remove('fa-play');
+                        icon.classList.add('fa-pause');
+                        this.classList.add('playing');
+                    } else {
+                        icon.classList.remove('fa-pause');
+                        icon.classList.add('fa-play');
+                        this.classList.remove('playing');
+                    }
+                });
+            });
+            
+            // Main player play button
+            if (mainPlayButton) {
+                mainPlayButton.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    
+                    if (icon.classList.contains('fa-play')) {
+                        icon.classList.remove('fa-play');
+                        icon.classList.add('fa-pause');
+                        this.classList.add('playing');
+                    } else {
+                        icon.classList.remove('fa-pause');
+                        icon.classList.add('fa-play');
+                        this.classList.remove('playing');
+                    }
+                });
+            }
+            
+            // Progress bar click
+            const progressBars = document.querySelectorAll('.progress-bar');
+            
+            progressBars.forEach(bar => {
+                bar.addEventListener('click', function(e) {
+                    const width = this.clientWidth;
+                    const clickX = e.offsetX;
+                    const progress = this.querySelector('.progress');
+                    progress.style.width = `${(clickX / width) * 100}%`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
